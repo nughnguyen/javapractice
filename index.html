@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Java Online Judge — Lộ trình CSE201: Luyện cú pháp & Giải quyết vấn đề</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ea; --surface:#fffdf8; --surface2:#ece7db; --ink:#1c2320; --muted:#68706a; --line:#ddd5c3;
+  --accent:#0f766e; --accent2:#b45309; --accent-ink:#fff;
+  --code-bg:#141a18; --code-ink:#e8f0e9; --good:#15803d; --good-bg:#dcfce7; --bad:#b91c1c; --bad-bg:#fee2e2; --warn-bg:#fef3c7;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101412; --surface:#1a1f1c; --surface2:#242a26; --ink:#eef2ee; --muted:#a7b0a8; --line:#333a35; --code-bg:#0b0e0c; --good-bg:#14301d; --bad-bg:#3a1717; --warn-bg:#332a10; }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+button,input,select,textarea{font:inherit}
+button{min-height:40px;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 56px}
+.hero{display:flex;gap:20px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;margin:6px 0 18px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 8px;font-weight:900;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin:0;color:var(--muted);max-width:680px;font-size:15px}
+.scoreboard{display:flex;gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:104px;text-align:center}
+.stat b{display:block;font-size:24px;line-height:1}
+.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:14px 0 18px}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+.jumpbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.jumpbar a{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13.5px;text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+.jumpbar a:hover{border-color:var(--accent)}
+.phase{margin:28px 0 6px}
+.phase-head{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+.phase-badge{font-weight:900;font-size:12.5px;color:#fff;background:var(--accent);border-radius:10px;padding:9px 12px;white-space:nowrap;letter-spacing:.03em}
+.phase-badge.p2{background:var(--accent2)}
+.phase-head h2{margin:0;font-size:clamp(21px,3.4vw,27px);line-height:1.2}
+.phase-head p{margin:4px 0 0;color:var(--muted);font-size:14px;max-width:780px}
+.phase-count{margin-left:auto;font-weight:800;font-size:13px;color:var(--muted);white-space:nowrap;padding-top:8px}
+details.lesson{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:8px 0;padding:2px 16px}
+details.lesson summary{cursor:pointer;font-weight:800;font-size:15px;padding:11px 0;min-height:40px}
+details.lesson .lesson-body{padding:0 0 12px;font-size:14.5px}
+details.lesson .lesson-body p{margin:6px 0}
+details.lesson table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+details.lesson th,details.lesson td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+details.lesson th{background:var(--surface2)}
+details.lesson td:first-child{font-family:"JetBrains Mono",monospace;font-size:12.5px;white-space:nowrap}
+.problem-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.pill{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13.5px;display:inline-flex;gap:8px;align-items:center;min-height:40px}
+.pill.active{border-color:var(--accent);background:var(--accent);color:#fff}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:#cbd5e1;flex:none}
+.pill.solved .dot{background:#22c55e}
+.pill.active .dot{background:#fff}
+.diff{font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px;background:var(--warn-bg);color:var(--accent2)}
+.kind{font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px;background:var(--surface2);color:var(--accent)}
+.pill.active .kind{background:rgba(255,255,255,.22);color:#fff}
+.chapter-label{width:100%;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent2);margin:12px 0 0}
+.chapter-label:first-child{margin-top:2px}
+.layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start;margin-top:18px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h2{margin:0 0 4px;font-size:22px;line-height:1.25}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.tag{font-size:12px;font-weight:700;background:var(--surface2);border-radius:99px;padding:4px 10px}
+.card h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:18px 0 6px}
+.card p,.card li{font-size:14.5px}
+.card ul{padding-left:20px;margin:6px 0}
+code{font-family:"JetBrains Mono",monospace;font-size:.92em;background:var(--surface2);padding:1px 5px;border-radius:5px}
+pre.sample{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:12px 14px;overflow-x:auto;white-space:pre;margin:6px 0;line-height:1.5}
+.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.io-grid{grid-template-columns:1fr}}
+table.tests{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+table.tests th,table.tests td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.tests th{background:var(--surface2);font-size:12px}
+table.tests td{font-family:"JetBrains Mono",monospace;font-size:12px;white-space:pre-wrap;word-break:break-word}
+table.tests td.verdict{font-family:"Be Vietnam Pro",sans-serif;font-weight:800}
+.hintbox{display:none;background:var(--warn-bg);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:10px}
+.hintbox.open{display:block}
+.editor-card{padding:0;overflow:hidden}
+.ide-titlebar{display:flex;align-items:center;gap:10px;background:#0e1311;padding:9px 12px;border-bottom:1px solid #26302a}
+.ide-dots{display:flex;gap:7px;flex:none}
+.ide-dots i{width:12px;height:12px;border-radius:50%;display:block}
+.ide-dots i:nth-child(1){background:#f87171}.ide-dots i:nth-child(2){background:#fbbf24}.ide-dots i:nth-child(3){background:#34d399}
+.ide-titlebar span{color:#8fa396;font-size:12px;font-family:"JetBrains Mono",monospace}
+.ide-tabbar{display:flex;align-items:flex-end;gap:4px;background:#111714;padding:6px 8px 0;flex-wrap:wrap}
+.ide-tab{display:inline-flex;align-items:center;gap:8px;background:var(--code-bg);color:#e8f0e9;font-family:"JetBrains Mono",monospace;font-size:12.5px;padding:8px 14px;border-radius:8px 8px 0 0;border:1px solid #26302a;border-bottom:0}
+.ide-tab .jdot{width:8px;height:8px;border-radius:50%;background:#f59e0b;flex:none}
+.ide-tab .dirty{width:8px;height:8px;border-radius:50%;background:#fbbf24;display:none;flex:none}
+.ide-tab.modified .dirty{display:block}
+.ide-tab.modified .jdot{display:none}
+.ide-toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 10px;background:var(--surface2);border-bottom:1px solid var(--line)}
+.ide-toolbar .btn{min-height:34px;padding:6px 11px;font-size:12.5px;border-radius:8px}
+.ide-toolbar .sep{width:1px;height:22px;background:var(--line);margin:0 2px}
+.ide-toolbar .lbl{font-size:11.5px;font-weight:700;color:var(--muted)}
+.findbar{display:none;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.findbar.open{display:flex}
+.findbar input{flex:1;min-width:110px;min-height:36px;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--surface);color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:13px}
+.findbar .btn{min-height:36px;padding:6px 11px;font-size:12.5px}
+.findbar .fcount{font-size:12px;color:var(--muted);font-weight:700;min-width:64px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.editor-wrap{display:flex;background:var(--code-bg);height:540px;position:relative;touch-action:manipulation}
+@media(max-width:640px){.editor-wrap{height:min(64vh,560px);min-height:460px}}
+.linenos{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:400;font-size:var(--edfs,15px);line-height:1.75;color:#7e9079;text-align:right;user-select:none;-webkit-user-select:none;overflow:hidden;background:#101613;border-right:1px solid #26302a;min-width:56px;flex:none}
+#linenosInner{white-space:pre;padding:16px 10px 16px 14px;will-change:transform}
+.linenos .cur{color:#fbbf24;font-weight:400}
+.code-stack{flex:1;position:relative;min-width:0}
+pre#hl{position:absolute;inset:0;margin:0;padding:0;border:0;overflow:hidden;pointer-events:none;background:transparent}
+#hlCode{display:block;min-width:100%;min-height:100%;box-sizing:border-box;padding:16px 18px;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:400;font-size:var(--edfs,15px);line-height:1.75;letter-spacing:0;tab-size:4;-moz-tab-size:4;white-space:pre;color:var(--code-ink);will-change:transform;font-variant-ligatures:none;-webkit-text-size-adjust:100%}
+pre#hl.wrap-on #hlCode{white-space:pre-wrap;word-break:break-word}
+textarea#code{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;background:transparent;border:0;border-radius:0;outline:none;resize:none;color:transparent;-webkit-text-fill-color:transparent;caret-color:#fbbf24;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:400;font-size:var(--edfs,15px);line-height:1.75;letter-spacing:0;padding:16px 18px;tab-size:4;-moz-tab-size:4;white-space:pre;overflow:auto;-webkit-appearance:none;appearance:none;font-variant-ligatures:none;-webkit-text-size-adjust:100%;overscroll-behavior:contain}
+textarea#code.wrap-on{white-space:pre-wrap;word-break:break-word}
+.editor-wrap.plain pre#hl{display:none}
+.editor-wrap.plain textarea#code{color:var(--code-ink);-webkit-text-fill-color:var(--code-ink)}
+textarea#code::selection{background:rgba(251,191,36,.38)}
+@media(pointer:coarse){.ide-toolbar .btn,.findbar .btn{min-height:44px;padding:9px 14px;font-size:13.5px}.actions .btn{min-height:48px}.ide-status{font-size:12.5px}}
+.tok-kw{color:#d2a8ff;font-weight:400}.tok-type{color:#7dd3fc;font-weight:400}.tok-str{color:#a5d6a7;font-weight:400}.tok-chr{color:#a5d6a7;font-weight:400}.tok-num{color:#f78c6c;font-weight:400}.tok-com{color:#8fa892;font-style:italic;font-weight:400}.tok-ann{color:#ffcb6b;font-weight:400}.tok-fn{color:#82aaff;font-weight:400}
+.ide-status{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:#0f766e;color:#fff;font-family:"JetBrains Mono",monospace;font-size:12px;padding:7px 12px}
+.ide-status .grow{flex:1}
+.ide-status button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:6px;padding:3px 9px;font-family:inherit;font-size:12px;min-height:26px;cursor:pointer}
+.actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line)}
+.btn{border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;font-weight:800;font-size:14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.submit{background:#b45309;border-color:#b45309;color:#fff}
+.btn:disabled{opacity:.55;cursor:wait}
+.console{padding:0 14px 14px}
+.console label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);display:block;margin:12px 0 5px}
+textarea#customIn{width:100%;min-height:74px;font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+pre#consoleOut{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:12px 14px;white-space:pre-wrap;word-break:break-word;min-height:64px;margin:0;line-height:1.55}
+.verdict-banner{display:none;border-radius:10px;padding:12px 14px;font-weight:800;margin:12px 14px 0}
+.verdict-banner.show{display:block}
+.verdict-banner.ac{background:var(--good-bg);color:var(--good)}
+.verdict-banner.wa{background:var(--bad-bg);color:var(--bad)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.src-note{font-size:12.5px;color:var(--muted);margin-top:6px}
+.src-note a{color:var(--accent);font-weight:700}
+.howto{margin-top:16px}
+.howto ol{padding-left:20px;font-size:14.5px}
+footer{margin-top:22px;color:var(--muted);font-size:12.5px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1>Java Online Judge<br><em>Lộ trình CSE201</em> theo 2 giai đoạn</h1>
+      <p>Trước hết <strong>giai đoạn 1</strong> luyện cú pháp cho chắc tay: viết code theo mẫu, điền chỗ trống, sửa lỗi cú pháp. Sau đó <strong>giai đoạn 2</strong> mới làm bài tập giải quyết vấn đề, xếp theo đúng thứ tự chương của giáo trình CSE201. Mọi bài đều được biên dịch và chạy thật trên máy chấm, đối chiếu toàn bộ testcase — đúng hết mới được AC.</p>
+    </div>
+    <div class="scoreboard">
+      <div class="stat"><b id="solvedCount">0/24</b><span>Bài đã AC</span></div>
+      <div class="stat"><b id="submitCount">0</b><span>Lượt chấm</span></div>
+    </div>
+  </header>
+  <div class="progress"><i id="progressBar"></i></div>
+  <div class="jumpbar">
+    <a href="#phase1">⬇ Giai đoạn 1 · Luyện cú pháp</a>
+    <a href="#phase2">⬇ Giai đoạn 2 · Giải quyết vấn đề (theo giáo trình)</a>
+  </div>
+
+  <section class="phase" id="phase1">
+    <div class="phase-head">
+      <span class="phase-badge">GIAI ĐOẠN 1</span>
+      <div>
+        <h2>Luyện cú pháp — chắc tay trước đã</h2>
+        <p>Ba dạng bài luân phiên: <strong>viết theo mẫu</strong> (nhìn code mẫu rồi viết bài tương tự), <strong>điền chỗ trống</strong> (khung code có sẵn, bạn điền đúng tên hàm/chỗ còn thiếu) và <strong>sửa lỗi cú pháp</strong> (code cố tình sai vài chỗ, bạn tìm và sửa hết). Chưa cần nghĩ thuật toán — chỉ cần viết đúng cú pháp là qua.</p>
+      </div>
+      <span class="phase-count" id="p1Count"></span>
+    </div>
+
+    <details class="lesson">
+      <summary>Lý thuyết 1.1 · Biến, kiểu dữ liệu, Scanner và in kết quả (Chương 2)</summary>
+      <div class="lesson-body">
+        <p>Java là ngôn ngữ kiểu tĩnh: mọi biến phải khai báo kiểu trước khi dùng. Các kiểu nguyên thủy hay gặp: <code>int</code>, <code>long</code>, <code>double</code>, <code>char</code>, <code>boolean</code>. Khi đưa vào các collection như ArrayList thì phải dùng <strong>wrapper class</strong>: <code>Integer</code>, <code>Double</code>, <code>Character</code> — viết <code>ArrayList&lt;int&gt;</code> là lỗi biên dịch.</p>
+        <pre class="sample">Scanner sc = new Scanner(System.in);
+String ten = sc.next();     // doc 1 tu (khong co khoang trang)
+int diem = sc.nextInt();    // doc 1 so nguyen
+String dong = sc.nextLine(); // doc ca dong (can than: sau nextInt phai goi nextLine() bo dong thua truoc)
+
+System.out.println("Ten = " + ten);
+System.out.println(String.format("trung binh = %.1f", 8.75));</pre>
+        <p>Ba bẫy kinh điển của Chương 2: (1) chia hai số <code>int</code> cho nhau thì ra kết quả nguyên — muốn ra số thập phân phải ép kiểu <code>(double)</code>; (2) so sánh String bằng <code>==</code> là sai, phải dùng <code>.equals()</code>; (3) <code>nextLine()</code> ngay sau <code>nextInt()</code> sẽ đọc phải dòng trống còn sót lại.</p>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary>Lý thuyết 1.2 · Điều kiện và vòng lặp</summary>
+      <div class="lesson-body">
+        <pre class="sample">if (diem &gt;= 5) {
+    System.out.println("Dau");
+} else {
+    System.out.println("Rot");
+}
+
+for (int i = 0; i &lt; n; i++) {   // biet truoc so lan lap
+    // than vong lap
+}
+
+while (!ds.isEmpty()) {          // lap khi dieu kien con dung
+    // ...
+}
+
+for (int x : ds) {               // for-each: chi doc, khong can index
+    System.out.println(x);
+}</pre>
+        <p>Quy tắc chọn: cần vị trí (index) thì dùng <code>for</code> thường; chỉ đọc giá trị thì <code>for-each</code> ngắn gọn hơn; chưa biết số lần lặp thì <code>while</code>. Nhớ: index bắt đầu từ 0, và đừng bao giờ xóa phần tử khỏi list trong lúc đang duyệt xuôi bằng for-each.</p>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary>Lý thuyết 1.3 · ArrayList trong 5 phút (Chương 2)</summary>
+      <div class="lesson-body">
+        <p>ArrayList là danh sách có kích thước tự co giãn — thêm bao nhiêu phần tử cũng được, khác với mảng cố định. Khai báo: <code>ArrayList&lt;Integer&gt; ds = new ArrayList&lt;&gt;();</code> (nhớ <code>import java.util.*;</code>).</p>
+        <table>
+          <tr><th>Hàm</th><th>Dùng để</th></tr>
+          <tr><td>add(x)</td><td>Thêm x vào cuối danh sách</td></tr>
+          <tr><td>add(i, x)</td><td>Chèn x vào vị trí i</td></tr>
+          <tr><td>get(i)</td><td>Lấy phần tử ở vị trí i</td></tr>
+          <tr><td>set(i, x)</td><td>Đổi phần tử ở vị trí i thành x</td></tr>
+          <tr><td>remove(i)</td><td>Xóa theo <em>vị trí</em> i</td></tr>
+          <tr><td>remove(Integer.valueOf(x))</td><td>Xóa theo <em>giá trị</em> x (với list số nguyên)</td></tr>
+          <tr><td>size()</td><td>Số phần tử — luôn có dấu ngoặc ()</td></tr>
+          <tr><td>contains(x) / indexOf(x)</td><td>Kiểm tra có x không / vị trí đầu tiên của x (−1 nếu không có)</td></tr>
+          <tr><td>isEmpty() / clear()</td><td>Kiểm tra rỗng / xóa toàn bộ</td></tr>
+        </table>
+        <p>Sắp xếp: <code>Collections.sort(ds)</code> tăng dần, <code>Collections.sort(ds, Collections.reverseOrder())</code> giảm dần. In cả list bằng <code>System.out.println(ds)</code> sẽ ra đúng dạng <code>[1, 2, 3]</code>.</p>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary>Lý thuyết 1.4 · Class tự định nghĩa — cú pháp cơ bản (Chương 2 &amp; 5)</summary>
+      <div class="lesson-body">
+        <pre class="sample">class SinhVien {
+    String ten;              // thuoc tinh (field)
+    int diem;
+
+    SinhVien(String ten, int diem) {   // constructor: trung ten class, khong co kieu tra ve
+        this.ten = ten;      // this. de phan biet field voi tham so trung ten
+        this.diem = diem;
+    }
+
+    boolean dau() {          // phuong thuc (method)
+        return diem &gt;= 5;
+    }
+}
+
+SinhVien sv = new SinhVien("An", 9);   // tao object bang new
+System.out.println(sv.ten + " " + sv.dau());</pre>
+        <p>Bốn lỗi cú pháp hay gặp với class: tên constructor gõ sai hoa/thường (Java phân biệt), quên <code>this.</code> khi tham số trùng tên field, quên kiểu trả về của method, và gọi method mà thiếu <code>()</code>. Bài Sửa lỗi 2 ở dưới cho bạn tự tay sửa đúng những lỗi này.</p>
+      </div>
+    </details>
+
+    <nav class="problem-nav" id="navPhase1" aria-label="Bài luyện cú pháp"></nav>
+  </section>
+
+  <section class="phase" id="phase2">
+    <div class="phase-head">
+      <span class="phase-badge p2">GIAI ĐOẠN 2</span>
+      <div>
+        <h2>Giải quyết vấn đề — theo giáo trình CSE201</h2>
+        <p>Bài tập xếp theo đúng thứ tự chương của giáo trình <em>CSE 201 — Data Structures and Algorithms</em>: Chương 2 (Java Toolkit) → Chương 3 (mẫu giải quyết vấn đề) → Chương 4 (ADT &amp; Collections) → Chương 5 (mô hình hóa dữ liệu) → Chương 6 (thiết kế cấu trúc dữ liệu) → Chương 7 (sắp xếp) → Chương 8 (tìm kiếm) → Chương 9 (cấu trúc lồng nhau) → bài tổng hợp. Mỗi chương có mục lý thuyết tương ứng ngay bên dưới.</p>
+        <p class="src-note">Nguồn giáo trình: <a href="https://programming.eiu.com.vn/cse201" target="_blank" rel="noopener">programming.eiu.com.vn/cse201</a></p>
+      </div>
+      <span class="phase-count" id="p2Count"></span>
+    </div>
+
+    <details class="lesson">
+      <summary>Lý thuyết 2.1 · Chương 1 &amp; 3 — Tư duy giải quyết vấn đề và Big-O</summary>
+      <div class="lesson-body">
+        <p>Quy trình chuẩn khi gặp một bài OJ (Chương 1): đọc kỹ đề → xác định input/output → nghĩ cách giải đơn giản nhất (baseline) → kiểm tra các trường hợp biên (danh sách rỗng, n = 1, số âm, giá trị trùng) → mới code. Phần lớn điểm WA đến từ trường hợp biên chứ không phải thuật toán sai.</p>
+        <p><strong>Big-O</strong> (Chương 3) đo tốc độ tăng của thời gian chạy theo n: vòng lặp đơn là O(n), hai vòng lồng nhau là O(n²), sort thư viện là O(n log n). Ba mẫu (pattern) cốt lõi của chương này: <strong>Prefix Sum</strong> — tiền tính tổng dồn để trả lời tổng đoạn [l, r] trong O(1); <strong>Two Pointers</strong> — hai con trỏ di chuyển có kỷ luật trên mảng đã sắp xếp; <strong>Binary Search</strong> — chặt đôi khoảng tìm kiếm trên dữ kiện đơn điệu. Nhận diện đúng pattern quan trọng hơn thuộc code mẫu.</p>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary>Lý thuyết 2.2 · Chương 2 — Java Toolkit: đếm tần suất, khử trùng, nhập/xuất nhanh</summary>
+      <div class="lesson-body">
+        <p><strong>Đếm tần suất</strong>: giá trị nhỏ và biết trước miền thì dùng mảng tần suất; giá trị tùy ý thì dùng <code>HashMap</code> với mẫu <code>map.put(x, map.getOrDefault(x, 0) + 1)</code>. <strong>Khử trùng giữ thứ tự</strong> (đúng mục 5.5 của chương): duyệt danh sách gốc, phần tử nào chưa <code>contains</code> trong danh sách mới thì mới thêm — hoặc gọn hơn bằng <code>LinkedHashSet</code>. <strong>Nhập/xuất nhanh</strong>: khi dữ liệu lớn, <code>Scanner</code> trở thành nút thắt — giáo trình dùng <code>BufferedReader</code> + <code>StringTokenizer</code> để đọc và <code>StringBuilder</code> để gom output rồi in một lần. Các bài ở web này dữ liệu nhỏ nên Scanner vẫn đủ, nhưng hãy biết lý do Scanner chậm.</p>
+        <p><strong>Sắp xếp bằng Comparator</strong> (mục 6 của chương): <code>ds.sort((a, b) -&gt; b.diem - a.diem)</code> xếp giảm dần theo điểm; sắp nhiều khóa thì so khóa chính trước, bằng nhau mới so khóa phụ. Đây là nền cho bài Xếp sinh viên ở Chương 7.</p>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary>Lý thuyết 2.3 · Chương 4 — ADT &amp; Collections: Stack, Queue, Map, Set, PriorityQueue</summary>
+      <div class="lesson-body">
+        <table>
+          <tr><th>Cấu trúc</th><th>Nguyên tắc</th><th>Hàm chính</th><th>Dùng khi</th></tr>
+          <tr><td>Stack</td><td>LIFO — vào sau ra trước</td><td>push / pop / peek</td><td>Khớp ngoặc, đảo ngược, mô phỏng quá trình lồng nhau</td></tr>
+          <tr><td>Queue</td><td>FIFO — vào trước ra trước</td><td>offer / poll / peek</td><td>Hàng đợi phục vụ, BFS, xử lý theo thứ tự đến</td></tr>
+          <tr><td>HashMap</td><td>Khóa → giá trị, tra cứu O(1)</td><td>put / get / getOrDefault</td><td>Đếm tần suất, tra cứu theo mã</td></tr>
+          <tr><td>HashSet</td><td>Chỉ chứa giá trị phân biệt</td><td>add / contains</td><td>Kiểm tra tồn tại, khử trùng</td></tr>
+          <tr><td>PriorityQueue</td><td>Phần tử nhỏ nhất (hoặc theo Comparator) luôn ở đầu</td><td>offer / poll / peek</td><td>Top-K, luôn lấy phần tử ưu tiên nhất</td></tr>
+        </table>
+        <p><strong>Khớp ngoặc bằng Stack</strong> (mục 3.2 của chương): gặp ngoặc mở thì push, gặp ngoặc đóng thì pop và kiểm tra có khớp loại không; cuối cùng stack phải rỗng. Với Queue, nhớ bộ ba <code>offer/poll/peek</code> trả <code>null</code> khi rỗng, còn <code>add/remove/element</code> thì ném exception — trong bài tập nên dùng nhóm trả null cho an toàn.</p>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary>Lý thuyết 2.4 · Chương 5 — Mô hình hóa dữ liệu: UDT, Comparable &amp; Comparator</summary>
+      <div class="lesson-body">
+        <p>Một <strong>user-defined type</strong> tốt (mục 1.2 của chương) gồm: field mô tả đúng dữ kiện, constructor ép dữ liệu hợp lệ ngay từ đầu (invariant), và ghi đè <code>toString()</code> để in ra đúng định dạng đề yêu cầu — in object mà không có <code>toString()</code> sẽ ra chuỗi dạng <code>SinhVien@1a2b3c</code>.</p>
+        <p><strong>Comparable vs Comparator</strong>: <code>Comparable</code> (method <code>compareTo</code>) là thứ tự <em>tự nhiên duy nhất</em> cài sẵn trong class; <code>Comparator</code> là thứ tự <em>bên ngoài</em>, một bài có thể có nhiều Comparator khác nhau. <code>compareTo</code> trả số âm nếu "mình nhỏ hơn", 0 nếu bằng, dương nếu lớn hơn. Bẫy kinh điển (mục 5.7): trừ hai số <code>double</code> rồi ép về int để so sánh sẽ sai khi hiệu nhỏ hơn 1 — hãy dùng <code>Double.compare(a, b)</code>. Với bài toán Top-K có hòa (mục 6), phải đọc kỹ đề xem có lấy cả nhóm bằng điểm ở vị trí cắt hay không.</p>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary>Lý thuyết 2.5 · Chương 6 — Designing Data Structures: tự thiết kế cấu trúc dữ liệu</summary>
+      <div class="lesson-body">
+        <p>Chương 5 dạy bạn <em>mô hình hóa</em> dữ liệu bằng class; Chương 6 đi xa hơn một bước: <strong>tự thiết kế một cấu trúc dữ liệu</strong> — tức tự quyết định bên trong lưu bằng gì, bên ngoài cho phép thao tác nào, và bất biến (invariant) nào phải luôn đúng. Đây chính là cách các thư viện như <code>Stack</code> hay <code>ArrayList</code> được tạo ra.</p>
+        <p><strong>Ba quyết định khi thiết kế:</strong> (1) <em>Chọn ruột (representation)</em> — lưu bằng mảng, <code>ArrayList</code>, <code>HashMap</code> hay kết hợp nhiều cấu trúc, tùy thao tác nào cần nhanh nhất; (2) <em>Đóng gói (encapsulation)</em> — field để <code>private</code>, bên ngoài chỉ chạm vào qua method, để không ai phá vỡ dữ liệu từ bên ngoài; (3) <em>Bất biến (invariant)</em> — tính chất phải đúng ở mọi thời điểm, ví dụ số dư tài khoản không bao giờ âm, số lượng tồn kho không bao giờ âm — method nào có nguy cơ phá vỡ bất biến thì phải kiểm tra và từ chối thao tác đó.</p>
+        <p><strong>Ví dụ tư duy:</strong> cần một "kho hàng" tra cứu số lượng theo mã sản phẩm thật nhanh → ruột là <code>HashMap&lt;String, Integer&gt;</code>; method <code>xuat(ma, sl)</code> phải kiểm tra tồn kho trước, thiếu thì không trừ. Cần một "tài khoản ngân hàng" → field <code>soDu</code> để private, chỉ nạp/rút qua method, rút quá số dư thì từ chối. Hai bài tập của chương này cho bạn tự tay thiết kế đúng hai cấu trúc đó.</p>
+        <p>Bẫy hay gặp: để field <code>public</code> rồi code bên ngoài gán bừa làm hỏng bất biến; chọn sai ruột (ví dụ dùng List cho bài toán tra cứu theo mã khiến mỗi lần tìm là O(n)); và quên xử lý thao tác không hợp lệ (rút quá tiền, xuất quá tồn kho) thay vì âm thầm cho số âm.</p>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary>Lý thuyết 2.6 · Chương 7 — Các thuật toán sắp xếp</summary>
+      <div class="lesson-body">
+        <table>
+          <tr><th>Thuật toán</th><th>Ý tưởng</th><th>Độ phức tạp</th><th>Ổn định?</th></tr>
+          <tr><td>Bubble Sort</td><td>So sánh từng cặp kề, đổi chỗ nếu sai thứ tự; phần tử lớn "nổi" về cuối sau mỗi lượt</td><td>O(n²)</td><td>Có</td></tr>
+          <tr><td>Selection Sort</td><td>Mỗi lượt chọn phần tử nhỏ nhất của phần chưa xếp rồi đưa về đầu</td><td>O(n²)</td><td>Không</td></tr>
+          <tr><td>Insertion Sort</td><td>Lớn dần một tiền tố đã xếp, chèn phần tử mới vào đúng vị trí trong tiền tố</td><td>O(n²), gần O(n) khi gần như đã xếp</td><td>Có</td></tr>
+          <tr><td>Merge Sort</td><td>Chia đôi, xếp từng nửa, trộn hai nửa đã xếp</td><td>O(n log n)</td><td>Có</td></tr>
+          <tr><td>Quick Sort</td><td>Chọn pivot, phân hoạch nhỏ hơn/lớn hơn quanh pivot, đệ quy hai phía</td><td>Trung bình O(n log n)</td><td>Không</td></tr>
+        </table>
+        <p>Số lần hoán đổi của Bubble Sort đúng bằng số cặp nghịch thế (inversion) trong mảng — bài Bubble Sort ở dưới bắt bạn đếm con số này. Trong thực tế, <code>Collections.sort</code> của Java dùng TimSort O(n log n) và ổn định, nên khi làm bài toán thật hãy dùng thư viện; học các thuật toán O(n²) là để hiểu bản chất và trace được từng bước như giáo trình yêu cầu.</p>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary>Lý thuyết 2.7 · Chương 8 — Tìm kiếm: Binary Search và tìm biên</summary>
+      <div class="lesson-body">
+        <p>Chương 8 tập trung vào <strong>Binary Search</strong>: không chỉ tìm một giá trị chính xác trong mảng đã sắp xếp (mỗi bước loại bỏ nửa khoảng, O(log n)), mà còn tìm <em>biên</em> — vị trí đầu tiên (lower bound) hoặc cuối cùng (upper bound) thỏa một điều kiện — và xa hơn là tìm kiếm trên <em>không gian đáp án</em> khi tính chất cần tìm đơn điệu (sai… sai… đúng… đúng: một khi đã đúng thì đúng mãi).</p>
+        <p>Khung chuẩn cần thuộc: duy trì khoảng <code>[lo, hi]</code> chắc chắn chứa đáp án, lấy <code>mid = lo + (hi - lo) / 2</code> (viết vậy để tránh tràn số), so sánh rồi thu hẹp đúng một phía. Đếm số lần xuất hiện của một giá trị = upper bound − lower bound. Điều kiện tiên quyết luôn là dữ kiện phải có thứ tự hoặc đơn điệu — chưa có thì sắp xếp trước, không có tính đơn điệu thì đừng dùng.</p>
+        <p>Bẫy kinh điển: vòng lặp vô hạn vì thu hẹp khoảng sai một phía, tràn số khi viết <code>(lo + hi) / 2</code> với số lớn, và quên rằng mảng chưa sort thì kết quả binary search là vô nghĩa.</p>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary>Lý thuyết 2.8 · Chương 9 — Cấu trúc dữ liệu lồng nhau &amp; tổng hợp</summary>
+      <div class="lesson-body">
+        <p>Chương 9 ghép các cấu trúc đã học thành cấu trúc lồng nhau để mô hình hóa dữ liệu nhiều cấp: <code>Map&lt;String, List&lt;SinhVien&gt;&gt;</code> (mỗi lớp → danh sách sinh viên của lớp đó), <code>Map&lt;String, Map&lt;String, Integer&gt;&gt;</code> (mỗi cửa hàng → mỗi sản phẩm → số lượng tồn). Mẫu thao tác cốt lõi là <code>computeIfAbsent</code> / kiểm tra khóa chưa có thì tạo nhóm rỗng trước khi thêm phần tử vào nhóm.</p>
+        <p>Nguyên tắc thiết kế: xuất phát từ câu hỏi bài toán cần trả lời, chọn khóa chính là thứ cần tra cứu nhanh nhất; khi cần in ra có thứ tự ổn định thì dùng <code>TreeMap</code> (khóa tự sort) hoặc sort danh sách khóa trước khi in. Bài Gộp hai danh sách ở cuối lộ trình là bài tổng hợp: gộp, khử trùng và sắp xếp dữ liệu từ hai nguồn.</p>
+      </div>
+    </details>
+
+    <nav class="problem-nav" id="navPhase2" aria-label="Bài giải quyết vấn đề"></nav>
+  </section>
+
+  <div class="layout">
+    <section class="card" id="problemCard" aria-live="polite"></section>
+
+    <section class="card editor-card" aria-label="Trình soạn code kiểu IDE">
+      <div class="ide-titlebar"><span class="ide-dots"><i></i><i></i><i></i></span><span>workspace — Java Online Judge</span></div>
+      <div class="ide-tabbar">
+        <span class="ide-tab" id="fileTab"><span class="jdot"></span>Main.java<span class="dirty" title="Chưa khớp khung mẫu"></span></span>
+      </div>
+      <div class="ide-toolbar">
+        <button class="btn" id="formatBtn" type="button" title="Tự động thụt lề lại (Ctrl+S)">✨ Format</button>
+        <button class="btn" id="findBtn" type="button" title="Tìm / thay thế (Ctrl+F)">🔍 Tìm</button>
+        <span class="sep"></span>
+        <span class="lbl">Cỡ chữ</span>
+        <button class="btn" id="fontMinus" type="button" title="Giảm cỡ chữ">A−</button>
+        <button class="btn" id="fontPlus" type="button" title="Tăng cỡ chữ">A+</button>
+        <button class="btn" id="wrapBtn" type="button" title="Bật/tắt tự xuống dòng">↩ Wrap: Tắt</button>
+        <button class="btn" id="plainBtn" type="button" title="Tắt tô màu: chữ trơn một lớp, con trỏ khớp tuyệt đối — dùng khi tablet bị lệch con trỏ">🎨 Tô màu: Bật</button>
+        <span class="sep"></span>
+        <button class="btn" id="resetBtn" type="button">↺ Khôi phục khung</button>
+        <button class="btn" id="downloadBtn" type="button">⬇ Tải Main.java</button>
+      </div>
+      <div class="findbar" id="findBar">
+        <input id="findInput" type="text" placeholder="Tìm…" aria-label="Từ cần tìm">
+        <input id="replaceInput" type="text" placeholder="Thay bằng…" aria-label="Từ thay thế">
+        <button class="btn" id="findPrev" type="button">↑ Trước</button>
+        <button class="btn" id="findNext" type="button">↓ Tiếp</button>
+        <button class="btn" id="replaceBtn" type="button">Thay 1</button>
+        <button class="btn" id="replaceAllBtn" type="button">Thay hết</button>
+        <span class="fcount" id="findCount"></span>
+        <button class="btn" id="findClose" type="button">✕ Đóng</button>
+      </div>
+      <div class="editor-wrap" id="editorWrap">
+        <div class="linenos" id="linenos"><div id="linenosInner">1</div></div>
+        <div class="code-stack">
+          <pre id="hl" aria-hidden="true"><code id="hlCode"></code></pre>
+          <textarea id="code" spellcheck="false" aria-label="Trình soạn code Java" autocomplete="off" autocapitalize="off"></textarea>
+        </div>
+      </div>
+      <div class="ide-status">
+        <span id="cursorPos">Ln 1, Col 1</span>
+        <span id="selInfo"></span>
+        <span class="grow"></span>
+        <span id="charCount">0 ký tự</span>
+        <span>Spaces: 4</span>
+        <span>UTF-8</span>
+        <button type="button" id="langBadge" title="Ngôn ngữ hiện tại">Java ☕</button>
+      </div>
+      <p class="note" style="padding:0 14px">Phím tắt kiểu IDE: <strong>Tab / Shift+Tab</strong> thụt lề cả vùng chọn · <strong>Ctrl+/</strong> comment cả dòng · <strong>Ctrl+S</strong> format · <strong>Ctrl+F</strong> tìm kiếm · gõ ngoặc mở sẽ tự đóng ngoặc, nhấn Enter tự thụt lề theo block. Lớp tô màu và ô nhập đã được căn khớp từng pixel; nếu trên tablet vẫn thấy con trỏ lệch, bấm nút <strong>🎨 Tô màu</strong> ở thanh công cụ để chuyển sang chế độ chữ trơn một lớp — gõ ở đâu, sửa đúng ở đó.</p>
+      <div class="verdict-banner" id="verdictBanner"></div>
+      <div class="actions">
+        <button class="btn primary" id="runBtn" type="button">▶ Chạy thử</button>
+        <button class="btn submit" id="submitBtn" type="button">⚖ Chấm bài (tất cả test)</button>
+        <button class="btn" id="judgeTestBtn" type="button">🩺 Kiểm tra máy chấm</button>
+        <span class="note" id="runStatus">Chạy thử = chạy với input tự nhập ở dưới. Chấm bài = chạy lần lượt mọi testcase.</span>
+      </div>
+      <div class="console">
+        <label for="customIn">Input tự nhập (stdin)</label>
+        <textarea id="customIn" spellcheck="false"></textarea>
+        <label>Kết quả chạy</label>
+        <pre id="consoleOut">Chưa chạy lần nào. Viết code xong bấm “Chạy thử” nhé.</pre>
+      </div>
+    </section>
+  </div>
+
+  <section class="card howto">
+    <h2 style="font-size:18px">Cách hệ thống chấm</h2>
+    <ol>
+      <li>Code của bạn được gửi tới máy chấm, biên dịch bằng <code>javac</code> — lỗi biên dịch sẽ hiện nguyên văn để bạn sửa.</li>
+      <li>Mỗi testcase, máy chấm nạp input vào stdin, chạy chương trình và so output của bạn với đáp án, bỏ qua khác biệt khoảng trắng ở cuối mỗi dòng.</li>
+      <li>Kết quả từng test hiện trong bảng testcase của đề: <strong>AC</strong> (đúng), <strong>WA</strong> (sai đáp án), <strong>CE</strong> (lỗi biên dịch), <strong>RE</strong> (lỗi khi chạy, ví dụ IndexOutOfBounds).</li>
+      <li>Test ẩn chỉ hiện input/đáp án sau khi bạn đã chấm — trước đó chỉ thấy trạng thái, để bạn tự suy luận như đi thi.</li>
+      <li>Trang có 3 máy chấm độc lập: Wandbox, Judge0 và Judge0 Extra. Máy nào lỗi mạng, quá tải hoặc bị mạng đang dùng chặn thì hệ thống tự chuyển sang máy kế tiếp, bạn không cần làm gì thêm. Bấm nút <strong>Kiểm tra máy chấm</strong> để xem ngay máy nào đang sống từ thiết bị &amp; mạng của bạn.</li>
+    </ol>
+  </section>
+  <footer>Máy chấm: Wandbox (OpenJDK 21) · Judge0 (OpenJDK 17) · Judge0 Extra (OpenJDK 14) — hệ thống tự chuyển máy khi một máy lỗi; cần có mạng khi bấm chạy/chấm. Tiến độ AC chỉ tính trong phiên đang mở.</footer>
+</div>
+<script>
+var CHAPTERS = {
+  CH02:"Chương 2 · Java Toolkit for Algorithmic Problem Solving",
+  CH03:"Chương 3 · Algorithm Analysis & Core Patterns",
+  CH04:"Chương 4 · ADTs and Java Collections in Practice",
+  CH05:"Chương 5 · Practical Data Modeling",
+  CH06:"Chương 6 · Designing Data Structures",
+  CH07:"Chương 7 · Sorting, Ordering and Selection",
+  CH08:"Chương 8 · Searching",
+  CH09:"Chương 9 · Nested & Composite Data Structures",
+  TONGHOP:"Tổng hợp cuối lộ trình"
+};
+var PROBLEMS = [
+{
+ id:"MAU1", phase:1, kind:"Viết theo mẫu", title:"Mẫu 1 · Khai báo biến & in kết quả", diff:"Dễ", tags:["khai báo biến","Scanner","println"],
+ desc:"<p>Dưới đây là một chương trình mẫu hoàn chỉnh — đọc tên môn học và sĩ số rồi in ra:</p><pre class=\"sample\">import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String mon = sc.next();\n        int siSo = sc.nextInt();\n        System.out.println(\"Mon = \" + mon);\n        System.out.println(\"Si so = \" + siSo);\n    }\n}</pre><p><strong>Bài của bạn:</strong> viết chương trình tương tự — đọc vào một từ (tên học sinh) và một số nguyên (điểm), rồi in đúng 2 dòng như phần Output.</p><h3>Input</h3><ul><li>Một dòng gồm: tên (1 từ, không có khoảng trắng) và điểm (số nguyên), cách nhau bởi dấu cách.</li></ul><h3>Output</h3><ul><li>Dòng 1: <code>Ten = </code> kèm tên.</li><li>Dòng 2: <code>Diem = </code> kèm điểm.</li></ul>",
+ hint:"Cứ bám sát chương trình mẫu: đổi kiểu và tên biến cho khớp bài mới (String cho tên, int cho điểm), giữ nguyên khung Scanner và cách nối chuỗi bằng dấu + khi in.",
+ sampleIn:"An 9",
+ sampleOut:"Ten = An\nDiem = 9",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // TODO 1: khai bao bien ten (String) va diem (int)\n        // TODO 2: doc du lieu bang sc.next() va sc.nextInt()\n        // TODO 3: in 2 dong theo dung dinh dang de bai\n    }\n}",
+ tests:[
+  {input:"An 9", expected:"Ten = An\nDiem = 9", hidden:false},
+  {input:"Binh 7", expected:"Ten = Binh\nDiem = 7", hidden:false},
+  {input:"Chi 10", expected:"Ten = Chi\nDiem = 10", hidden:true}
+ ]
+},
+{
+ id:"TRONG1", phase:1, kind:"Điền chỗ trống", title:"Điền trống 1 · ArrayList: add, get, size", diff:"Dễ", tags:["add","get","size()","điền tên hàm"],
+ desc:"<p>Khung code trong editor gần như đã hoàn chỉnh, chỉ còn <strong>3 chỗ trống</strong> ký hiệu <code>___</code> — mỗi chỗ trống là một tên hàm của ArrayList bị lấy đi. Nhiệm vụ của bạn: điền đúng tên hàm vào từng chỗ (xem chú thích <code>CHO TRONG 1/2/3</code> trong code) để chương trình chạy đúng.</p><p>Chương trình cần làm: đọc <code>n</code> và <code>n</code> số nguyên vào một ArrayList, in danh sách ra, rồi in tổng các phần tử với nhãn <code>tong = </code>.</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code>.</li><li>Dòng 2: <code>n</code> số nguyên.</li></ul><h3>Output</h3><ul><li>Dòng 1: danh sách, định dạng ArrayList.</li><li>Dòng 2: <code>tong = </code> kèm tổng.</li></ul><p>Để nguyên <code>___</code> mà bấm chấm thì sẽ bị CE (lỗi biên dịch) — đó là dấu hiệu bạn chưa điền hết.</p>",
+ hint:"Ba hàm cần điền chính là ba hàm cơ bản nhất của ArrayList: thêm phần tử vào cuối, lấy số phần tử, lấy phần tử tại một vị trí. Xem lại bảng hàm ở Lý thuyết 1.3 nếu bí.",
+ sampleIn:"4\n1 2 3 4",
+ sampleOut:"[1, 2, 3, 4]\ntong = 10",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        ArrayList<Integer> ds = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            int x = sc.nextInt();\n            ds.___(x);              // CHO TRONG 1: them x vao cuoi ds\n        }\n        int tong = 0;\n        for (int i = 0; i < ds.___(); i++) {   // CHO TRONG 2: so phan tu cua ds\n            tong += ds.___(i);      // CHO TRONG 3: lay phan tu tai vi tri i\n        }\n        System.out.println(ds);\n        System.out.println(\"tong = \" + tong);\n    }\n}",
+ tests:[
+  {input:"4\n1 2 3 4", expected:"[1, 2, 3, 4]\ntong = 10", hidden:false},
+  {input:"3\n5 5 5", expected:"[5, 5, 5]\ntong = 15", hidden:false},
+  {input:"5\n-1 0 1 2 3", expected:"[-1, 0, 1, 2, 3]\ntong = 5", hidden:true}
+ ]
+},
+{
+ id:"LOI1", phase:1, kind:"Sửa lỗi", title:"Sửa lỗi 1 · ArrayList<int>, dấu chấm phẩy, size() và chia nguyên", diff:"Dễ", tags:["sửa lỗi biên dịch","wrapper class","ép kiểu double"],
+ desc:"<p>Code trong editor chạy không được — nó chứa đúng <strong>4 lỗi</strong> đã được đánh dấu <code>LOI 1</code> đến <code>LOI 4</code> trong phần chú thích. Hãy sửa cả 4 lỗi để chương trình chạy đúng. Ba lỗi đầu là lỗi biên dịch (CE), lỗi cuối là lỗi logic: chương trình biên dịch được nhưng in sai định dạng.</p><p>Chương trình đúng phải: đọc <code>n</code> và <code>n</code> điểm vào ArrayList, in danh sách, rồi in trung bình cộng với nhãn <code>trung binh = </code> và đúng <strong>1 chữ số thập phân</strong> (dùng <code>String.format(\"%.1f\", ...)</code>).</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code>.</li><li>Dòng 2: <code>n</code> số nguyên.</li></ul><h3>Output</h3><ul><li>Dòng 1: danh sách điểm, định dạng ArrayList.</li><li>Dòng 2: <code>trung binh = </code> kèm trung bình, 1 chữ số thập phân.</li></ul>",
+ hint:"Lỗi 1: ArrayList chỉ chứa kiểu đối tượng — int phải thay bằng wrapper class tương ứng. Lỗi 2: mỗi câu lệnh phải kết thúc bằng dấu chấm phẩy. Lỗi 3: size là method nên phải có (). Lỗi 4: tổng chia cho số phần tử đều là int nên bị chia nguyên — ép (double) và dùng String.format(\"%.1f\", ...) để in đúng 1 chữ số thập phân.",
+ sampleIn:"3\n8 9 10",
+ sampleOut:"[8, 9, 10]\ntrung binh = 9.0",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        ArrayList<int> diem = new ArrayList<>();      // LOI 1: ArrayList khong chua duoc kieu nguyen thuy\n        for (int i = 0; i < n; i++) {\n            diem.add(sc.nextInt())                    // LOI 2: thieu dau cham phay\n        }\n        int tong = 0;\n        for (int i = 0; i < diem.size; i++) {          // LOI 3: size la method\n            tong += diem.get(i);\n        }\n        System.out.println(diem);\n        System.out.println(\"trung binh = \" + tong / n);  // LOI 4: chia nguyen + chua lam tron 1 chu so thap phan\n    }\n}",
+ tests:[
+  {input:"3\n8 9 10", expected:"[8, 9, 10]\ntrung binh = 9.0", hidden:false},
+  {input:"4\n5 6 7 8", expected:"[5, 6, 7, 8]\ntrung binh = 6.5", hidden:false},
+  {input:"5\n1 2 3 4 5", expected:"[1, 2, 3, 4, 5]\ntrung binh = 3.0", hidden:true}
+ ]
+},
+{
+ id:"MAU2", phase:1, kind:"Viết theo mẫu", title:"Mẫu 2 · Vòng lặp for & tích lũy", diff:"Dễ", tags:["for","biến tích lũy","lọc số chẵn"],
+ desc:"<p>Chương trình mẫu dưới đây duyệt các số từ 1 tới <code>n</code>, gom những số lẻ vào một ArrayList và cộng dồn tổng của chúng:</p><pre class=\"sample\">int tongLe = 0;\nArrayList&lt;Integer&gt; le = new ArrayList&lt;&gt;();\nfor (int i = 1; i &lt;= n; i++) {\n    if (i % 2 != 0) {\n        le.add(i);\n        tongLe += i;\n    }\n}\nSystem.out.println(le);\nSystem.out.println(\"tong le = \" + tongLe);</pre><p><strong>Bài của bạn:</strong> làm tương tự nhưng với <strong>số chẵn</strong>: đọc <code>n</code>, gom các số chẵn từ 1 tới <code>n</code> vào ArrayList, tính tổng của chúng rồi in kết quả.</p><h3>Input</h3><ul><li>Một số nguyên <code>n</code>.</li></ul><h3>Output</h3><ul><li>Dòng 1: danh sách các số chẵn, định dạng ArrayList (không có số chẵn nào thì in <code>[]</code>).</li><li>Dòng 2: <code>tong chan = </code> kèm tổng.</li></ul>",
+ hint:"Bám sát mẫu, chỉ đổi điều kiện lọc: số chẵn là số chia 2 dư 0, tức i % 2 == 0. Biến tích lũy tổng phải khai báo bằng 0 trước vòng lặp và cộng dồn bên trong vòng lặp.",
+ sampleIn:"6",
+ sampleOut:"[2, 4, 6]\ntong chan = 12",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        // TODO 1: khai bao ArrayList chua so chan va bien tong = 0\n        // TODO 2: for i tu 1 toi n, i chan thi add vao list va cong vao tong\n        // TODO 3: in list va dong \"tong chan = ...\"\n    }\n}",
+ tests:[
+  {input:"6", expected:"[2, 4, 6]\ntong chan = 12", hidden:false},
+  {input:"5", expected:"[2, 4]\ntong chan = 6", hidden:false},
+  {input:"1", expected:"[]\ntong chan = 0", hidden:false},
+  {input:"10", expected:"[2, 4, 6, 8, 10]\ntong chan = 30", hidden:true}
+ ]
+},
+{
+ id:"TRONG2", phase:1, kind:"Điền chỗ trống", title:"Điền trống 2 · Stack: push, pop, isEmpty", diff:"Dễ", tags:["Stack","push","pop","điền tên hàm"],
+ desc:"<p>Khung code trong editor dùng <code>Stack</code> để in ngược thứ tự các số vừa nhập, nhưng còn <strong>3 chỗ trống</strong> <code>___</code> là tên hàm của Stack bị lấy đi. Điền đúng tên hàm vào từng chỗ (xem chú thích <code>CHO TRONG 1/2/3</code>) để chương trình chạy đúng.</p><p>Nguyên tắc của Stack là LIFO — phần tử đưa vào sau cùng sẽ được lấy ra đầu tiên, nên cứ push hết vào rồi pop ra lần lượt là được dãy đảo ngược.</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code>.</li><li>Dòng 2: <code>n</code> số nguyên.</li></ul><h3>Output</h3><ul><li>Một dòng: các số theo thứ tự ngược lại, cách nhau bởi dấu cách.</li></ul>",
+ hint:"Ba hàm của Stack cần điền: đẩy một phần tử lên đỉnh, kiểm tra stack có rỗng không, và lấy phần tử trên đỉnh ra. Xem bảng Stack ở Lý thuyết 2.3 nếu bí — vòng while chạy chừng nào stack chưa rỗng.",
+ sampleIn:"4\n1 2 3 4",
+ sampleOut:"4 3 2 1",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        Stack<Integer> st = new Stack<>();\n        for (int i = 0; i < n; i++) {\n            st.___(sc.nextInt());        // CHO TRONG 1: day phan tu len dinh stack\n        }\n        while (!st.___()) {              // CHO TRONG 2: stack con phan tu thi lap\n            System.out.print(st.___() + \" \");  // CHO TRONG 3: lay phan tu tren dinh ra\n        }\n        System.out.println();\n    }\n}",
+ tests:[
+  {input:"4\n1 2 3 4", expected:"4 3 2 1", hidden:false},
+  {input:"3\n7 8 9", expected:"9 8 7", hidden:false},
+  {input:"1\n5", expected:"5", hidden:true}
+ ]
+},
+{
+ id:"LOI2", phase:1, kind:"Sửa lỗi", title:"Sửa lỗi 2 · Class tự định nghĩa (constructor, return, gọi method)", diff:"Trung bình", tags:["sửa lỗi biên dịch","constructor","this","user-defined type"],
+ desc:"<p>Code trong editor định nghĩa class <code>HinhVuong</code> (user-defined type) nhưng chứa đúng <strong>3 lỗi biên dịch</strong> đã đánh dấu <code>LOI 1</code> đến <code>LOI 3</code>. Sửa cả 3 lỗi để chương trình chạy đúng.</p><p>Chương trình đúng phải: đọc cạnh của hình vuông, tạo object <code>HinhVuong</code>, in diện tích và chu vi.</p><h3>Input</h3><ul><li>Một số nguyên: độ dài cạnh.</li></ul><h3>Output</h3><ul><li>Dòng 1: <code>dien tich = </code> kèm diện tích.</li><li>Dòng 2: <code>chu vi = </code> kèm chu vi.</li></ul>",
+ hint:"Lỗi 1: tên constructor phải trùng khít tên class, kể cả hoa/thường — gõ sai là nó biến thành một method thiếu kiểu trả về. Lỗi 2: câu lệnh return phải có dấu chấm phẩy ở cuối. Lỗi 3: gọi method phải có cặp ngoặc (), kể cả khi method không có tham số.",
+ sampleIn:"5",
+ sampleOut:"dien tich = 25\nchu vi = 20",
+ template:"import java.util.*;\n\nclass HinhVuong {\n    int canh;\n    hinhVuong(int canh) {          // LOI 1: ten constructor phai trung khit ten class\n        this.canh = canh;\n    }\n    int dienTich() {\n        return canh * canh         // LOI 2: thieu dau cham phay\n    }\n    int chuVi() { return 4 * canh; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int c = sc.nextInt();\n        HinhVuong hv = new HinhVuong(c);\n        System.out.println(\"dien tich = \" + hv.dienTich);   // LOI 3: goi method phai co ()\n        System.out.println(\"chu vi = \" + hv.chuVi());\n    }\n}",
+ tests:[
+  {input:"5", expected:"dien tich = 25\nchu vi = 20", hidden:false},
+  {input:"3", expected:"dien tich = 9\nchu vi = 12", hidden:false},
+  {input:"10", expected:"dien tich = 100\nchu vi = 40", hidden:true}
+ ]
+},
+{
+ id:"DIEMSO", phase:2, chapter:"CH02", kind:"Bài toán", title:"Bài 1 · Quản lý điểm số", diff:"Dễ", tags:["add","remove theo giá trị","sort","tính trung bình"],
+ desc:"<p>Cho một danh sách điểm ban đầu. Hãy thêm một điểm mới vào cuối, xóa một điểm theo <strong>giá trị</strong> (chỉ xóa lần xuất hiện đầu tiên, nếu không có thì giữ nguyên), sắp xếp tăng dần, rồi in kết quả.</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code> — số điểm ban đầu.</li><li>Dòng 2: <code>n</code> số nguyên cách nhau bởi dấu cách.</li><li>Dòng 3: hai số nguyên <code>x y</code> — <code>x</code> là điểm cần thêm, <code>y</code> là giá trị cần xóa.</li></ul><h3>Output</h3><ul><li>Dòng 1: danh sách sau cùng, in đúng định dạng của ArrayList, ví dụ <code>[7, 8, 9]</code>.</li><li>Dòng 2: <code>size = </code> kèm số phần tử.</li><li>Dòng 3: <code>trung binh = </code> kèm trung bình cộng, làm tròn <strong>1 chữ số thập phân</strong> (dùng <code>String.format(\"%.1f\", avg)</code>).</li></ul>",
+ hint:"Nhớ remove(Integer.valueOf(y)) để xóa theo giá trị chứ không phải theo vị trí, size() có dấu ngoặc, và ép kiểu (double) trước khi chia để không bị chia nguyên.",
+ sampleIn:"5\n8 6 9 7 10\n10 6",
+ sampleOut:"[7, 8, 9, 10, 10]\nsize = 5\ntrung binh = 8.8",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        ArrayList<Integer> diem = new ArrayList<>();\n        for (int i = 0; i < n; i++) diem.add(sc.nextInt());\n        int x = sc.nextInt();\n        int y = sc.nextInt();\n\n        // TODO 1: them x vao cuoi danh sach\n        // TODO 2: xoa gia tri y (goi y: Integer.valueOf(y))\n        // TODO 3: sap xep tang dan bang Collections.sort\n        // TODO 4: tinh tong va trung binh (nho ep double!)\n        // TODO 5: in 3 dong theo dung dinh dang de bai\n    }\n}",
+ tests:[
+  {input:"5\n8 6 9 7 10\n10 6", expected:"[7, 8, 9, 10, 10]\nsize = 5\ntrung binh = 8.8", hidden:false},
+  {input:"3\n5 5 5\n5 99", expected:"[5, 5, 5, 5]\nsize = 4\ntrung binh = 5.0", hidden:false},
+  {input:"4\n10 2 8 4\n6 10", expected:"[2, 4, 6, 8]\nsize = 4\ntrung binh = 5.0", hidden:false},
+  {input:"1\n7\n3 7", expected:"[3]\nsize = 1\ntrung binh = 3.0", hidden:true},
+  {input:"6\n9 9 1 2 2 3\n100 9", expected:"[1, 2, 2, 3, 9, 100]\nsize = 6\ntrung binh = 19.5", hidden:true},
+  {input:"5\n4 4 4 4 4\n4 4", expected:"[4, 4, 4, 4, 4]\nsize = 5\ntrung binh = 4.0", hidden:true}
+ ]
+},
+{
+ id:"DISTINCT", phase:2, chapter:"CH02", kind:"Bài toán", title:"Bài 2 · Loại bỏ trùng lặp (bài CSE201)", diff:"Trung bình", tags:["contains","giữ thứ tự đầu tiên","distinct"],
+ desc:"<p>Đây là đúng ý đoạn <em>distinct</em> trong <code>Main.java</code> của nhóm CSE201 và đúng mục 5.5 của Chương 2 (khử trùng giữ thứ tự chèn): cho một danh sách số nguyên có thể trùng nhau, hãy tạo danh sách mới chỉ giữ <strong>lần xuất hiện đầu tiên</strong> của mỗi giá trị, giữ nguyên thứ tự.</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code>.</li><li>Dòng 2: <code>n</code> số nguyên cách nhau bởi dấu cách.</li></ul><h3>Output</h3><ul><li>Dòng 1: danh sách sau khi loại trùng, định dạng ArrayList, ví dụ <code>[1, 2, 3]</code>.</li><li>Dòng 2: <code>size = </code> kèm số phần tử.</li></ul>",
+ hint:"Duyệt danh sách gốc, phần tử nào danh sách mới chưa contains thì mới add vào. Đừng sort — đề yêu cầu giữ thứ tự xuất hiện đầu tiên.",
+ sampleIn:"7\n1 2 1 3 2 1 4",
+ sampleOut:"[1, 2, 3, 4]\nsize = 4",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        ArrayList<Integer> goc = new ArrayList<>();\n        for (int i = 0; i < n; i++) goc.add(sc.nextInt());\n        ArrayList<Integer> ketQua = new ArrayList<>();\n        // TODO: duyet goc, chua co trong ketQua thi add vao\n        // TODO: in ketQua va size\n    }\n}",
+ tests:[
+  {input:"7\n1 2 1 3 2 1 4", expected:"[1, 2, 3, 4]\nsize = 4", hidden:false},
+  {input:"5\n9 9 9 9 9", expected:"[9]\nsize = 1", hidden:false},
+  {input:"6\n5 4 3 2 1 0", expected:"[5, 4, 3, 2, 1, 0]\nsize = 6", hidden:false},
+  {input:"8\n3 1 3 1 2 2 3 1", expected:"[3, 1, 2]\nsize = 3", hidden:true},
+  {input:"1\n42", expected:"[42]\nsize = 1", hidden:true},
+  {input:"10\n0 -1 0 -1 5 5 -2 5 0 7", expected:"[0, -1, 5, -2, 7]\nsize = 5", hidden:true}
+ ]
+},
+{
+ id:"DAONGUOC", phase:2, chapter:"CH02", kind:"Bài toán", title:"Bài 3 · Đảo ngược danh sách từ vựng", diff:"Dễ", tags:["String","duyệt ngược","index"],
+ desc:"<p>Cho một danh sách các từ (không chứa khoảng trắng). Hãy in danh sách theo thứ tự <strong>đảo ngược</strong> mà <strong>không dùng</strong> <code>Collections.reverse</code> — tự duyệt ngược bằng index để luyện tay.</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code>.</li><li>Dòng 2: <code>n</code> từ cách nhau bởi dấu cách.</li></ul><h3>Output</h3><ul><li>Dòng 1: danh sách đã đảo ngược, định dạng ArrayList, ví dụ <code>[cam, tao, chuoi]</code>.</li></ul>",
+ hint:"Tạo list mới, cho i chạy từ size()-1 xuống 0 rồi add phần tử get(i) vào list mới. Hoặc in trực tiếp từng phần tử theo định dạng [a, b, c].",
+ sampleIn:"4\nchuoi tao cam xoai",
+ sampleOut:"[xoai, cam, tao, chuoi]",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        ArrayList<String> ds = new ArrayList<>();\n        for (int i = 0; i < n; i++) ds.add(sc.next());\n        ArrayList<String> dao = new ArrayList<>();\n        // TODO: duyet nguoc ds va add vao dao (khong dung Collections.reverse)\n        // TODO: in dao\n    }\n}",
+ tests:[
+  {input:"4\nchuoi tao cam xoai", expected:"[xoai, cam, tao, chuoi]", hidden:false},
+  {input:"1\njava", expected:"[java]", hidden:false},
+  {input:"5\na b c d e", expected:"[e, d, c, b, a]", hidden:true},
+  {input:"3\nArrayList la vui", expected:"[vui, la, ArrayList]", hidden:true}
+ ]
+},
+{
+ id:"PREFIX", phase:2, chapter:"CH03", kind:"Bài toán", title:"Bài 4 · Tổng đoạn bằng Prefix Sum", diff:"Trung bình", tags:["prefix sum","pattern Chương 3","truy vấn đoạn"],
+ desc:"<p>Đây là pattern <strong>Prefix Sum</strong> của Chương 3: cho một mảng số nguyên và nhiều truy vấn, mỗi truy vấn hỏi tổng các phần tử từ vị trí <code>l</code> đến <code>r</code> (đánh số từ 0, tính cả hai đầu). Hãy tiền tính mảng tổng dồn để mỗi truy vấn trả lời ngay, thay vì cộng lại từ đầu.</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code>.</li><li>Dòng 2: <code>n</code> số nguyên.</li><li>Dòng 3: số nguyên <code>q</code> — số truy vấn.</li><li><code>q</code> dòng tiếp theo, mỗi dòng hai số <code>l r</code>.</li></ul><h3>Output</h3><ul><li><code>q</code> dòng, mỗi dòng là tổng của đoạn tương ứng.</li></ul>",
+ hint:"Dựng mảng prefix có n+1 phần tử: prefix[0] = 0, prefix[i+1] = prefix[i] + a[i]. Khi đó tổng đoạn [l, r] = prefix[r+1] - prefix[l]. Cộng dồn một lần O(n), sau đó mỗi truy vấn chỉ tốn O(1).",
+ sampleIn:"5\n1 2 3 4 5\n3\n0 4\n1 3\n2 2",
+ sampleOut:"15\n9\n3",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        // TODO 1: dung mang prefix gom n+1 phan tu, prefix[0] = 0\n        // TODO 2: doc q, moi truy van doc l r va in tong doan [l, r]\n    }\n}",
+ tests:[
+  {input:"5\n1 2 3 4 5\n3\n0 4\n1 3\n2 2", expected:"15\n9\n3", hidden:false},
+  {input:"4\n5 5 5 5\n2\n0 0\n2 3", expected:"5\n10", hidden:false},
+  {input:"5\n-1 2 -3 4 0\n3\n0 2\n3 4\n0 4", expected:"-2\n4\n2", hidden:true},
+  {input:"1\n42\n1\n0 0", expected:"42", hidden:true}
+ ]
+},
+{
+ id:"NGOAC", phase:2, chapter:"CH04", kind:"Bài toán", title:"Bài 5 · Kiểm tra ngoặc cân bằng (Stack)", diff:"Trung bình", tags:["Stack","bracket matching","LIFO"],
+ desc:"<p>Đây là ứng dụng kinh điển của Stack ở mục 3.2 Chương 4: cho một chuỗi chỉ gồm các ký tự ngoặc <code>()[]{}</code>, hãy kiểm tra chuỗi ngoặc có <strong>cân bằng</strong> không — mọi ngoặc mở đều có ngoặc đóng đúng loại, đúng thứ tự lồng nhau.</p><h3>Input</h3><ul><li>Một dòng duy nhất: chuỗi ngoặc (độ dài ít nhất 1).</li></ul><h3>Output</h3><ul><li>In <code>Dung</code> nếu chuỗi cân bằng, <code>Sai</code> nếu không.</li></ul>",
+ hint:"Duyệt từng ký tự: ngoặc mở thì push lên Stack. Ngoặc đóng thì pop phần tử trên đỉnh ra và kiểm tra có khớp loại không — stack rỗng mà gặp ngoặc đóng, hoặc khớp sai loại, là Sai ngay. Duyệt hết chuỗi mà stack chưa rỗng cũng là Sai.",
+ sampleIn:"({[]})",
+ sampleOut:"Dung",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s = sc.nextLine();\n        Stack<Character> st = new Stack<>();\n        // TODO 1: duyet tung ky tu cua s\n        // TODO 2: ngoac mo -> push; ngoac dong -> pop va kiem tra khop loai\n        // TODO 3: in \"Dung\" hoac \"Sai\"\n    }\n}",
+ tests:[
+  {input:"({[]})", expected:"Dung", hidden:false},
+  {input:"([)]", expected:"Sai", hidden:false},
+  {input:"(((", expected:"Sai", hidden:false},
+  {input:"()[]{}", expected:"Dung", hidden:false},
+  {input:"(()())", expected:"Dung", hidden:true},
+  {input:"}{", expected:"Sai", hidden:true}
+ ]
+},
+{
+ id:"QUEUEPV", phase:2, chapter:"CH04", kind:"Bài toán", title:"Bài 6 · Hàng đợi phục vụ (Queue)", diff:"Dễ", tags:["Queue","FIFO","offer / poll"],
+ desc:"<p>Mô phỏng một hàng đợi theo nguyên tắc FIFO của Chương 4: có <code>n</code> người xếp hàng theo thứ tự cho trước, nhân viên phục vụ lần lượt <code>m</code> người ở đầu hàng. Hãy cho biết ai đã được phục vụ và ai còn đang chờ.</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code>.</li><li>Dòng 2: <code>n</code> tên (mỗi tên 1 từ), cách nhau bởi dấu cách — theo thứ tự xếp hàng.</li><li>Dòng 3: số nguyên <code>m</code> — số người được phục vụ (0 ≤ m ≤ n).</li></ul><h3>Output</h3><ul><li>Dòng 1: <code>da phuc vu = </code> kèm danh sách người đã phục vụ, định dạng ArrayList.</li><li>Dòng 2: <code>con lai = </code> kèm danh sách người còn chờ, định dạng ArrayList.</li></ul>",
+ hint:"Đưa hết tên vào Queue bằng offer theo đúng thứ tự nhập. Phục vụ m lần: mỗi lần poll() lấy người ở đầu hàng ra và add vào danh sách đã phục vụ. Những người còn trong Queue chính là danh sách còn lại — in bằng cách poll tiếp cho đến khi rỗng hoặc chuyển qua ArrayList.",
+ sampleIn:"5\nAn Binh Chi Dung Ha\n2",
+ sampleOut:"da phuc vu = [An, Binh]\ncon lai = [Chi, Dung, Ha]",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        Queue<String> q = new LinkedList<>();\n        for (int i = 0; i < n; i++) q.offer(sc.next());\n        int m = sc.nextInt();\n        // TODO 1: phuc vu m nguoi dau hang (poll) -> danh sach daPhucVu\n        // TODO 2: lay not nhung nguoi con trong Queue -> danh sach conLai\n        // TODO 3: in 2 dong theo de bai\n    }\n}",
+ tests:[
+  {input:"5\nAn Binh Chi Dung Ha\n2", expected:"da phuc vu = [An, Binh]\ncon lai = [Chi, Dung, Ha]", hidden:false},
+  {input:"3\nMot Hai Ba\n3", expected:"da phuc vu = [Mot, Hai, Ba]\ncon lai = []", hidden:false},
+  {input:"4\nA B C D\n0", expected:"da phuc vu = []\ncon lai = [A, B, C, D]", hidden:false},
+  {input:"6\nLan Mai Cuc Truc Dao Sen\n4", expected:"da phuc vu = [Lan, Mai, Cuc, Truc]\ncon lai = [Dao, Sen]", hidden:true}
+ ]
+},
+{
+ id:"HINHCN", phase:2, chapter:"CH05", kind:"Bài toán", title:"Bài 7 · Hình chữ nhật & xóa khi duyệt", diff:"Trung bình", tags:["ArrayList chứa object","for-each","duyệt ngược để xóa"],
+ desc:"<p>Cho danh sách các hình chữ nhật, mỗi hình có tọa độ <code>x y</code>, chiều rộng <code>w</code>, chiều cao <code>h</code> và một nhãn là ký tự in hoa. Hãy tính tổng diện tích của riêng các hình có nhãn <code>A</code>, sau đó xóa mọi hình có diện tích <strong>nhỏ hơn 4</strong> khỏi danh sách.</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code>.</li><li><code>n</code> dòng tiếp theo, mỗi dòng: <code>x y w h label</code> (label là 1 ký tự, ví dụ <code>A</code>).</li></ul><h3>Output</h3><ul><li>Dòng 1: <code>tong A = </code> kèm tổng diện tích nhãn A (tính <em>trước</em> khi xóa).</li><li>Dòng 2: <code>con lai = </code> kèm số hình còn lại sau khi xóa.</li><li>Dòng 3: các nhãn của hình còn lại theo thứ tự gốc, cách nhau bởi dấu cách. Nếu không còn hình nào, in dòng trống.</li></ul>",
+ hint:"Tính tổng A bằng for-each, gặp hình nào label == 'A' thì cộng w*h. Lúc xóa phải duyệt ngược từ size()-1 về 0 — duyệt xuôi mà xóa là bị sót phần tử. Khung code đã có sẵn class HinhChuNhat cho bạn.",
+ sampleIn:"4\n0 0 3 2 A\n3 0 2 2 B\n0 2 2 2 A\n5 5 1 1 C",
+ sampleOut:"tong A = 10\ncon lai = 3\nA B A",
+ template:"import java.util.*;\n\nclass HinhChuNhat {\n    int x, y, w, h;\n    char label;\n    HinhChuNhat(int x, int y, int w, int h, char label) {\n        this.x = x; this.y = y; this.w = w; this.h = h; this.label = label;\n    }\n    int dienTich() { return w * h; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        ArrayList<HinhChuNhat> ds = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            int x = sc.nextInt(), y = sc.nextInt();\n            int w = sc.nextInt(), h = sc.nextInt();\n            char label = sc.next().charAt(0);\n            ds.add(new HinhChuNhat(x, y, w, h, label));\n        }\n        // TODO 1: tinh tong dien tich cac hinh nhan 'A'\n        // TODO 2: xoa cac hinh dienTich() < 4 (duyet NGUOC!)\n        // TODO 3: in 3 dong theo de bai\n    }\n}",
+ tests:[
+  {input:"4\n0 0 3 2 A\n3 0 2 2 B\n0 2 2 2 A\n5 5 1 1 C", expected:"tong A = 10\ncon lai = 3\nA B A", hidden:false},
+  {input:"3\n0 0 1 1 B\n0 0 2 3 A\n0 0 5 1 C", expected:"tong A = 6\ncon lai = 2\nA C", hidden:false},
+  {input:"2\n0 0 1 1 A\n0 0 2 1 A", expected:"tong A = 3\ncon lai = 0\n", hidden:false},
+  {input:"5\n0 0 4 4 A\n0 0 1 3 B\n0 0 2 2 C\n0 0 3 3 A\n0 0 1 1 D", expected:"tong A = 25\ncon lai = 3\nA C A", hidden:true},
+  {input:"1\n2 2 2 2 A", expected:"tong A = 4\ncon lai = 1\nA", hidden:true}
+ ]
+},
+{
+ id:"SANPHAM", phase:2, chapter:"CH05", kind:"Bài toán", title:"Bài 8 · Sản phẩm đắt nhất (User-Defined Type)", diff:"Dễ", tags:["user-defined type","class","tìm max","tổng hợp"],
+ desc:"<p>Áp dụng mô hình hóa dữ liệu của Chương 5: định nghĩa class <code>SanPham</code> gồm tên và giá bán, đọc vào một danh sách sản phẩm, rồi tìm sản phẩm đắt nhất và tính tổng giá trị của cả danh sách. Nếu có nhiều sản phẩm cùng giá cao nhất, lấy sản phẩm <strong>xuất hiện đầu tiên</strong>.</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code>.</li><li><code>n</code> dòng tiếp theo, mỗi dòng: tên sản phẩm (1 từ) và giá (số nguyên), cách nhau bởi dấu cách.</li></ul><h3>Output</h3><ul><li>Dòng 1: <code>dat nhat = </code> kèm tên và giá của sản phẩm đắt nhất, ngăn cách bằng <code> - </code>.</li><li>Dòng 2: <code>tong = </code> kèm tổng giá.</li></ul>",
+ hint:"Duyệt danh sách một lần: vừa cộng dồn tổng, vừa giữ lại sản phẩm có giá lớn nhất. Chỉ thay sản phẩm đắt nhất khi gặp giá lớn hơn hẳn (>) chứ không phải lớn hơn hoặc bằng (>=) — như vậy khi hòa giá, sản phẩm xuất hiện đầu tiên vẫn được giữ.",
+ sampleIn:"3\nBut 5000\nVo 12000\nThuoc 3000",
+ sampleOut:"dat nhat = Vo - 12000\ntong = 20000",
+ template:"import java.util.*;\n\nclass SanPham {\n    String ten;\n    int gia;\n    SanPham(String ten, int gia) {\n        this.ten = ten;\n        this.gia = gia;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        ArrayList<SanPham> ds = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            ds.add(new SanPham(sc.next(), sc.nextInt()));\n        }\n        // TODO 1: tim san pham gia cao nhat (hoa gia thi lay san pham dau tien)\n        // TODO 2: tinh tong gia\n        // TODO 3: in 2 dong theo de bai\n    }\n}",
+ tests:[
+  {input:"3\nBut 5000\nVo 12000\nThuoc 3000", expected:"dat nhat = Vo - 12000\ntong = 20000", hidden:false},
+  {input:"1\nKeo 2000", expected:"dat nhat = Keo - 2000\ntong = 2000", hidden:false},
+  {input:"4\nA 100\nB 250\nC 250\nD 50", expected:"dat nhat = B - 250\ntong = 650", hidden:true}
+ ]
+},
+{
+ id:"TAIKHOAN", phase:2, chapter:"CH06", kind:"Bài toán", title:"Bài 9 · Thiết kế tài khoản ngân hàng (Chương 6)", diff:"Trung bình", tags:["designing data structures","encapsulation","invariant","class tự thiết kế"],
+ desc:"<p>Đây là bài thiết kế cấu trúc dữ liệu của Chương 6: hãy hoàn thiện class <code>TaiKhoan</code> theo đúng tinh thần đóng gói — số dư là dữ liệu riêng, bên ngoài chỉ nạp/rút qua method, và <strong>bất biến “số dư không bao giờ âm”</strong> phải luôn đúng: lệnh rút quá số dư hiện có phải bị <strong>từ chối</strong> (không trừ tiền) và ghi nhận là giao dịch thất bại.</p><h3>Input</h3><ul><li>Dòng 1: số dư ban đầu (số nguyên ≥ 0).</li><li>Dòng 2: số nguyên <code>q</code> — số giao dịch.</li><li><code>q</code> dòng tiếp theo, mỗi dòng: <code>NAP x</code> hoặc <code>RUT x</code> (x là số nguyên dương).</li></ul><h3>Output</h3><ul><li>Dòng 1: <code>so du = </code> kèm số dư cuối cùng.</li><li>Dòng 2: <code>that bai = </code> kèm số giao dịch rút bị từ chối.</li></ul>",
+ hint:"Giữ số dư trong class TaiKhoan, method rut(x) chỉ trừ khi x <= số dư hiện tại và trả về true/false cho biết thành công hay bị từ chối; main đếm số lần rut trả về false. Đừng để main tự trừ số dư trực tiếp — đó chính là phá vỡ đóng gói.",
+ sampleIn:"100\n4\nNAP 50\nRUT 30\nRUT 200\nNAP 10",
+ sampleOut:"so du = 130\nthat bai = 1",
+ template:"import java.util.*;\n\nclass TaiKhoan {\n    private int soDu;\n    TaiKhoan(int soDuBanDau) { this.soDu = soDuBanDau; }\n    void nap(int x) { soDu += x; }\n    boolean rut(int x) {\n        // TODO: chi tru tien khi x <= soDu, tra ve true; nguoc lai tu choi, tra ve false\n        return false;\n    }\n    int getSoDu() { return soDu; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        TaiKhoan tk = new TaiKhoan(sc.nextInt());\n        int q = sc.nextInt();\n        int thatBai = 0;\n        for (int i = 0; i < q; i++) {\n            String lenh = sc.next();\n            int x = sc.nextInt();\n            // TODO: NAP -> tk.nap(x); RUT -> tk.rut(x), neu false thi thatBai++\n        }\n        // TODO: in 2 dong theo de bai\n    }\n}",
+ tests:[
+  {input:"100\n4\nNAP 50\nRUT 30\nRUT 200\nNAP 10", expected:"so du = 130\nthat bai = 1", hidden:false},
+  {input:"0\n2\nRUT 5\nNAP 5", expected:"so du = 5\nthat bai = 1", hidden:false},
+  {input:"50\n3\nRUT 50\nRUT 1\nNAP 100", expected:"so du = 100\nthat bai = 1", hidden:false},
+  {input:"200\n4\nRUT 200\nRUT 200\nNAP 300\nRUT 300", expected:"so du = 0\nthat bai = 1", hidden:true}
+ ]
+},
+{
+ id:"KHOHANG", phase:2, chapter:"CH06", kind:"Bài toán", title:"Bài 10 · Thiết kế kho hàng bằng HashMap (Chương 6)", diff:"Trung bình", tags:["designing data structures","HashMap","chọn cấu trúc lưu trữ","invariant tồn kho"],
+ desc:"<p>Tiếp tục Chương 6: thiết kế một “kho hàng” mà thao tác chính là tra cứu và cập nhật số lượng theo <strong>mã sản phẩm</strong> thật nhanh — vì vậy ruột lưu trữ phải là <code>HashMap&lt;String, Integer&gt;</code> chứ không phải danh sách duyệt tuyến tính. Bất biến cần giữ: <strong>tồn kho không bao giờ âm</strong> — lệnh xuất quá số đang có thì chỉ xuất được đúng số đang có (tồn về 0), không cho âm.</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>q</code> — số lệnh.</li><li><code>q</code> dòng tiếp theo, mỗi dòng thuộc một trong ba dạng: <code>NHAP ma sl</code> (tăng tồn của ma thêm sl), <code>XUAT ma sl</code> (giảm tồn, tối đa bằng số đang có; mã chưa từng nhập thì tồn vẫn 0), <code>TON ma</code> (hỏi tồn hiện tại của ma).</li></ul><h3>Output</h3><ul><li>Với mỗi lệnh <code>TON</code>, in một dòng: <code>ma = </code> kèm số tồn tại thời điểm đó (mã chưa có thì 0).</li><li>Dòng cuối: <code>tong ton = </code> kèm tổng tồn của mọi sản phẩm.</li></ul>",
+ hint:"Dùng HashMap<String, Integer> và mẫu getOrDefault(ma, 0) cho mọi lần đọc. NHAP thì put(ma, tonHienTai + sl). XUAT thì put(ma, Math.max(0, tonHienTai - sl)) để giữ bất biến không âm. Cuối cùng duyệt values() của map để tính tổng tồn.",
+ sampleIn:"6\nNHAP A 10\nNHAP B 5\nTON A\nXUAT A 4\nTON A\nTON C",
+ sampleOut:"A = 10\nA = 6\nC = 0\ntong ton = 11",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int q = sc.nextInt();\n        HashMap<String, Integer> kho = new HashMap<>();\n        for (int i = 0; i < q; i++) {\n            String lenh = sc.next();\n            if (lenh.equals(\"NHAP\")) {\n                String ma = sc.next(); int sl = sc.nextInt();\n                // TODO: tang ton cua ma them sl (dung getOrDefault)\n            } else if (lenh.equals(\"XUAT\")) {\n                String ma = sc.next(); int sl = sc.nextInt();\n                // TODO: giam ton, khong cho am (Math.max(0, ...))\n            } else if (lenh.equals(\"TON\")) {\n                String ma = sc.next();\n                // TODO: in \"ma = ton\"\n            }\n        }\n        // TODO: tinh va in \"tong ton = ...\"\n    }\n}",
+ tests:[
+  {input:"6\nNHAP A 10\nNHAP B 5\nTON A\nXUAT A 4\nTON A\nTON C", expected:"A = 10\nA = 6\nC = 0\ntong ton = 11", hidden:false},
+  {input:"4\nNHAP X 3\nXUAT X 10\nTON X\nTON Y", expected:"X = 0\nY = 0\ntong ton = 0", hidden:false},
+  {input:"5\nNHAP A 2\nNHAP A 3\nNHAP B 1\nTON A\nTON B", expected:"A = 5\nB = 1\ntong ton = 6", hidden:true},
+  {input:"3\nXUAT Z 5\nTON Z\nNHAP Z 7", expected:"Z = 0\ntong ton = 7", hidden:true}
+ ]
+},
+{
+ id:"LOCCHAN", phase:2, chapter:"CH07", kind:"Bài toán", title:"Bài 11 · Lọc số chẵn, xếp giảm dần", diff:"Dễ", tags:["lọc điều kiện","reverseOrder","for-each"],
+ desc:"<p>Cho một danh sách số nguyên. Hãy lọc ra các số <strong>chẵn</strong> (kể cả số 0 và số chẵn âm), sắp xếp chúng <strong>giảm dần</strong>, rồi in kết quả.</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code>.</li><li>Dòng 2: <code>n</code> số nguyên cách nhau bởi dấu cách.</li></ul><h3>Output</h3><ul><li>Dòng 1: danh sách số chẵn sau khi xếp giảm dần, định dạng ArrayList. Không có số chẵn nào thì in <code>[]</code>.</li><li>Dòng 2: <code>count = </code> kèm số lượng số chẵn.</li></ul>",
+ hint:"Số chẵn là số chia 2 dư 0 — với số âm, trong Java -4 % 2 vẫn bằng 0 nên kiểm tra x % 2 == 0 là đủ. Xếp giảm dần dùng Collections.sort(list, Collections.reverseOrder()).",
+ sampleIn:"8\n1 4 3 8 5 2 7 6",
+ sampleOut:"[8, 6, 4, 2]\ncount = 4",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        ArrayList<Integer> chan = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            int x = sc.nextInt();\n            // TODO: x chan thi add vao chan\n        }\n        // TODO: sap xep giam dan\n        // TODO: in danh sach va count\n    }\n}",
+ tests:[
+  {input:"8\n1 4 3 8 5 2 7 6", expected:"[8, 6, 4, 2]\ncount = 4", hidden:false},
+  {input:"4\n1 3 5 7", expected:"[]\ncount = 0", hidden:false},
+  {input:"6\n-4 0 -3 10 -2 9", expected:"[10, 0, -2, -4]\ncount = 4", hidden:true},
+  {input:"5\n2 2 2 2 2", expected:"[2, 2, 2, 2, 2]\ncount = 5", hidden:true}
+ ]
+},
+{
+ id:"BUBBLE", phase:2, chapter:"CH07", kind:"Bài toán", title:"Bài 12 · Bubble Sort — đếm lần hoán đổi", diff:"Trung bình", tags:["bubble sort","thuật toán sắp xếp","đếm swap"],
+ desc:"<p>Tự cài đặt thuật toán <strong>Bubble Sort</strong> như Chương 7 (không dùng <code>Collections.sort</code>): liên tục so sánh từng cặp phần tử kề nhau và đổi chỗ nếu chúng sai thứ tự, lặp lại cho đến khi danh sách được sắp xếp tăng dần. Đồng thời <strong>đếm tổng số lần hoán đổi</strong> đã thực hiện.</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code>.</li><li>Dòng 2: <code>n</code> số nguyên.</li></ul><h3>Output</h3><ul><li>Dòng 1: danh sách đã sắp xếp tăng dần, định dạng ArrayList.</li><li>Dòng 2: <code>swap = </code> kèm tổng số lần hoán đổi.</li></ul>",
+ hint:"Hai vòng for lồng nhau: vòng ngoài là các lượt duyệt, vòng trong so sánh cặp kề a[j] và a[j+1], sai thứ tự thì đổi chỗ bằng một biến tạm và tăng biến đếm swap. Một kiến thức hay của Chương 7: số lần hoán đổi của Bubble Sort đúng bằng số cặp nghịch thế trong mảng ban đầu.",
+ sampleIn:"5\n5 1 4 2 3",
+ sampleOut:"[1, 2, 3, 4, 5]\nswap = 6",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        ArrayList<Integer> a = new ArrayList<>();\n        for (int i = 0; i < n; i++) a.add(sc.nextInt());\n        int swap = 0;\n        // TODO 1: cai dat Bubble Sort (2 vong for long nhau)\n        // TODO 2: moi lan doi cho 2 phan tu ke nhau thi swap++\n        // TODO 3: in danh sach da sort va dong \"swap = ...\"\n    }\n}",
+ tests:[
+  {input:"5\n5 1 4 2 3", expected:"[1, 2, 3, 4, 5]\nswap = 6", hidden:false},
+  {input:"4\n1 2 3 4", expected:"[1, 2, 3, 4]\nswap = 0", hidden:false},
+  {input:"4\n4 3 2 1", expected:"[1, 2, 3, 4]\nswap = 6", hidden:false},
+  {input:"6\n3 3 1 2 1 2", expected:"[1, 1, 2, 2, 3, 3]\nswap = 9", hidden:true}
+ ]
+},
+{
+ id:"SVSORT", phase:2, chapter:"CH07", kind:"Bài toán", title:"Bài 13 · Xếp sinh viên theo điểm (Comparator đa khóa)", diff:"Trung bình", tags:["Comparator","sắp xếp đa khóa","user-defined type"],
+ desc:"<p>Cho danh sách sinh viên, mỗi sinh viên có tên và điểm. Hãy sắp xếp danh sách theo quy tắc <strong>đa khóa</strong> của Chương 5/7: điểm <strong>giảm dần</strong> trước; nếu hai sinh viên bằng điểm thì xếp theo tên <strong>tăng dần</strong> (thứ tự bảng chữ cái).</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code>.</li><li><code>n</code> dòng tiếp theo, mỗi dòng: tên (1 từ) và điểm (số nguyên), cách nhau bởi dấu cách.</li></ul><h3>Output</h3><ul><li><code>n</code> dòng, mỗi dòng một sinh viên theo thứ tự đã sắp xếp, định dạng: <code>Ten - diem</code>.</li></ul>",
+ hint:"Dùng Comparator: so điểm trước — muốn giảm dần thì lấy điểm của người đứng sau trừ điểm của người đứng trước, hoặc dùng Integer.compare(b.diem, a.diem). Chỉ khi điểm bằng nhau mới so tiếp tên bằng a.ten.compareTo(b.ten). Đừng trừ hai số double kiểu này (ở bài này điểm là int nên trừ được, nhưng hãy tập thói quen dùng Integer.compare).",
+ sampleIn:"4\nAn 8\nBinh 9\nChi 9\nDung 7",
+ sampleOut:"Binh - 9\nChi - 9\nAn - 8\nDung - 7",
+ template:"import java.util.*;\n\nclass SinhVien {\n    String ten;\n    int diem;\n    SinhVien(String ten, int diem) {\n        this.ten = ten;\n        this.diem = diem;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        ArrayList<SinhVien> ds = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            ds.add(new SinhVien(sc.next(), sc.nextInt()));\n        }\n        // TODO 1: sap xep bang Comparator: diem giam dan, bang diem thi ten tang dan\n        // TODO 2: in moi sinh vien 1 dong \"Ten - diem\"\n    }\n}",
+ tests:[
+  {input:"4\nAn 8\nBinh 9\nChi 9\nDung 7", expected:"Binh - 9\nChi - 9\nAn - 8\nDung - 7", hidden:false},
+  {input:"3\nXuan 5\nHa 5\nThu 5", expected:"Ha - 5\nThu - 5\nXuan - 5", hidden:false},
+  {input:"5\nMai 10\nLan 3\nCuc 10\nDao 3\nSen 7", expected:"Cuc - 10\nMai - 10\nSen - 7\nDao - 3\nLan - 3", hidden:true}
+ ]
+},
+{
+ id:"BINSEARCH", phase:2, chapter:"CH08", kind:"Bài toán", title:"Bài 14 · Tìm kiếm nhị phân (Chương 8)", diff:"Trung bình", tags:["binary search","Chương 8","O(log n)"],
+ desc:"<p>Bài cốt lõi của Chương 8: cho một mảng số nguyên <strong>đã sắp xếp tăng dần</strong> (các giá trị phân biệt) và nhiều giá trị cần tìm. Với mỗi giá trị, hãy dùng <strong>Binary Search</strong> để cho biết vị trí của nó trong mảng (đánh số từ 0), hoặc <code>-1</code> nếu không có.</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code>.</li><li>Dòng 2: <code>n</code> số nguyên đã sắp xếp tăng dần.</li><li>Dòng 3: số nguyên <code>q</code> — số giá trị cần tìm.</li><li>Dòng 4: <code>q</code> số nguyên cần tìm.</li></ul><h3>Output</h3><ul><li><code>q</code> dòng, mỗi dòng là vị trí tìm được hoặc <code>-1</code>.</li></ul>",
+ hint:"Duy trì khoảng [lo, hi] với lo = 0, hi = n - 1. Mỗi bước lấy mid = lo + (hi - lo) / 2: bằng giá trị cần tìm thì xong, nhỏ hơn thì bỏ nửa trái (lo = mid + 1), lớn hơn thì bỏ nửa phải (hi = mid - 1). Hết khoảng mà chưa gặp là -1.",
+ sampleIn:"5\n1 3 5 7 9\n3\n5 4 9",
+ sampleOut:"2\n-1\n4",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        int q = sc.nextInt();\n        for (int t = 0; t < q; t++) {\n            int x = sc.nextInt();\n            // TODO: binary search x trong a, in vi tri hoac -1\n        }\n    }\n}",
+ tests:[
+  {input:"5\n1 3 5 7 9\n3\n5 4 9", expected:"2\n-1\n4", hidden:false},
+  {input:"4\n2 4 6 8\n4\n2 8 1 10", expected:"0\n3\n-1\n-1", hidden:false},
+  {input:"1\n42\n2\n42 7", expected:"0\n-1", hidden:true},
+  {input:"6\n-5 -1 0 3 8 12\n3\n-5 12 5", expected:"0\n5\n-1", hidden:true}
+ ]
+},
+{
+ id:"DEMXX", phase:2, chapter:"CH08", kind:"Bài toán", title:"Bài 15 · Đếm số lần xuất hiện bằng tìm biên (Chương 8)", diff:"Trung bình", tags:["lower bound","upper bound","binary search biên","Chương 8"],
+ desc:"<p>Nâng cao của Chương 8 — tìm <em>biên</em> bằng Binary Search: cho một mảng đã sắp xếp tăng dần (giá trị <strong>có thể trùng nhau</strong>) và nhiều giá trị cần hỏi. Với mỗi giá trị <code>x</code>, hãy đếm <strong>số lần xuất hiện</strong> của <code>x</code> trong mảng bằng hiệu của hai biên: vị trí đầu tiên ≥ x (lower bound) và vị trí đầu tiên &gt; x (upper bound).</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code>.</li><li>Dòng 2: <code>n</code> số nguyên đã sắp xếp tăng dần.</li><li>Dòng 3: số nguyên <code>q</code>.</li><li>Dòng 4: <code>q</code> số nguyên cần đếm.</li></ul><h3>Output</h3><ul><li><code>q</code> dòng, mỗi dòng là số lần xuất hiện của giá trị tương ứng (0 nếu không có).</li></ul>",
+ hint:"Viết hai hàm binary search biến thể trên khoảng [lo, hi) với hi khởi tạo bằng n: lower bound thu hẹp hi = mid khi a[mid] >= x, ngược lại lo = mid + 1; upper bound tương tự với điều kiện a[mid] > x. Đáp án mỗi truy vấn là upper - lower. Đừng duyệt tuyến tính đếm từng phần tử — bài này chấm đúng đáp án nhưng hãy tự cài binary search để luyện Chương 8.",
+ sampleIn:"7\n1 2 2 2 3 3 5\n3\n2 3 4",
+ sampleOut:"3\n2\n0",
+ template:"import java.util.*;\n\npublic class Main {\n    static int lowerBound(int[] a, int x) {\n        // TODO: vi tri dau tien i sao cho a[i] >= x (n neu khong co)\n        return a.length;\n    }\n    static int upperBound(int[] a, int x) {\n        // TODO: vi tri dau tien i sao cho a[i] > x (n neu khong co)\n        return a.length;\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        int[] a = new int[n];\n        for (int i = 0; i < n; i++) a[i] = sc.nextInt();\n        int q = sc.nextInt();\n        for (int t = 0; t < q; t++) {\n            int x = sc.nextInt();\n            // TODO: in upperBound(a, x) - lowerBound(a, x)\n        }\n    }\n}",
+ tests:[
+  {input:"7\n1 2 2 2 3 3 5\n3\n2 3 4", expected:"3\n2\n0", hidden:false},
+  {input:"5\n7 7 7 7 7\n2\n7 8", expected:"5\n0", hidden:false},
+  {input:"4\n1 2 3 4\n4\n1 2 3 4", expected:"1\n1\n1\n1", hidden:true},
+  {input:"6\n0 0 1 1 1 2\n3\n0 1 2", expected:"2\n3\n1", hidden:true}
+ ]
+},
+{
+ id:"NHOMLOP", phase:2, chapter:"CH09", kind:"Bài toán", title:"Bài 16 · Nhóm sinh viên theo lớp (Map → List, Chương 9)", diff:"Trung bình", tags:["Map<String, List>","cấu trúc lồng nhau","Chương 9","nhóm dữ liệu"],
+ desc:"<p>Bài đầu tiên của Chương 9 — cấu trúc lồng nhau <code>Map&lt;String, List&lt;String&gt;&gt;</code>: cho danh sách sinh viên, mỗi sinh viên thuộc một lớp. Hãy nhóm sinh viên theo lớp, rồi in kết quả với các lớp xếp theo <strong>thứ tự bảng chữ cái của tên lớp</strong>, tên sinh viên trong mỗi lớp giữ <strong>đúng thứ tự xuất hiện</strong> trong input.</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code>.</li><li><code>n</code> dòng tiếp theo, mỗi dòng: tên sinh viên (1 từ) và tên lớp (1 từ), cách nhau bởi dấu cách.</li></ul><h3>Output</h3><ul><li>Với mỗi lớp (theo thứ tự bảng chữ cái), in một dòng: <code>TenLop: </code> kèm danh sách sinh viên của lớp đó, định dạng ArrayList.</li></ul>",
+ hint:"Dùng TreeMap<String, ArrayList<String>> để khóa tự xếp theo bảng chữ cái. Với mỗi sinh viên: lớp chưa có trong map thì put một ArrayList rỗng trước (hoặc dùng computeIfAbsent), rồi add tên vào list của lớp đó. Cuối cùng duyệt entrySet() để in.",
+ sampleIn:"5\nAn CNTT1\nBinh CNTT2\nChi CNTT1\nDung CoKhi\nHa CNTT2",
+ sampleOut:"CNTT1: [An, Chi]\nCNTT2: [Binh, Ha]\nCoKhi: [Dung]",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        TreeMap<String, ArrayList<String>> nhom = new TreeMap<>();\n        for (int i = 0; i < n; i++) {\n            String ten = sc.next();\n            String lop = sc.next();\n            // TODO: lop chua co -> tao list rong; add ten vao list cua lop\n        }\n        // TODO: duyet nhom va in \"Lop: [ds]\" moi lop 1 dong\n    }\n}",
+ tests:[
+  {input:"5\nAn CNTT1\nBinh CNTT2\nChi CNTT1\nDung CoKhi\nHa CNTT2", expected:"CNTT1: [An, Chi]\nCNTT2: [Binh, Ha]\nCoKhi: [Dung]", hidden:false},
+  {input:"2\nMot A\nHai A", expected:"A: [Mot, Hai]", hidden:false},
+  {input:"4\nAn B\nBinh A\nChi B\nDung A", expected:"A: [Binh, Dung]\nB: [An, Chi]", hidden:true}
+ ]
+},
+{
+ id:"BANHANG", phase:2, chapter:"CH09", kind:"Bài toán", title:"Bài 17 · Tổng hợp bán hàng nhiều cửa hàng (Map lồng Map, Chương 9)", diff:"Khó", tags:["Map<String, Map>","cấu trúc lồng nhau 2 cấp","Chương 9","tổng hợp"],
+ desc:"<p>Đỉnh của Chương 9 — cấu trúc lồng nhau hai cấp <code>Map&lt;String, Map&lt;String, Integer&gt;&gt;</code>: mỗi cửa hàng bán nhiều sản phẩm, dữ liệu là các dòng đơn hàng rời rạc (cùng một cửa hàng–sản phẩm có thể xuất hiện nhiều lần và phải cộng dồn). Hãy tổng hợp và in báo cáo.</p><h3>Input</h3><ul><li>Dòng 1: số nguyên <code>n</code> — số dòng đơn hàng.</li><li><code>n</code> dòng tiếp theo, mỗi dòng: tên cửa hàng (1 từ), tên sản phẩm (1 từ), số lượng (số nguyên), cách nhau bởi dấu cách.</li></ul><h3>Output</h3><ul><li>Với mỗi cửa hàng (xếp theo thứ tự bảng chữ cái của tên cửa hàng), in một dòng: <code>TenCuaHang tong = </code> kèm tổng số lượng của cửa hàng đó.</li><li>Dòng cuối: <code>san pham ban chay = </code> kèm tên sản phẩm có tổng số lượng trên toàn hệ thống lớn nhất (cộng qua mọi cửa hàng; hòa nhau thì lấy tên nhỏ hơn theo bảng chữ cái) và tổng của nó, ngăn cách bằng <code> - </code>.</li></ul>",
+ hint:"Cấp 1 dùng TreeMap<String, HashMap<String,Integer>> để cửa hàng tự xếp theo tên. Mỗi dòng đơn: lấy (hoặc tạo mới) map con của cửa hàng, rồi cộng dồn số lượng cho sản phẩm bằng getOrDefault. Tính tổng từng cửa hàng bằng cách cộng values() của map con; đồng thời cộng dồn vào một HashMap<String,Integer> riêng cho tổng toàn hệ thống của từng sản phẩm để tìm sản phẩm bán chạy nhất ở cuối.",
+ sampleIn:"5\nCH1 But 3\nCH2 But 2\nCH1 Vo 4\nCH2 But 1\nCH1 But 2",
+ sampleOut:"CH1 tong = 9\nCH2 tong = 3\nsan pham ban chay = But - 8",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        TreeMap<String, HashMap<String, Integer>> data = new TreeMap<>();\n        HashMap<String, Integer> tongSP = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            String ch = sc.next();\n            String sp = sc.next();\n            int sl = sc.nextInt();\n            // TODO 1: lay/tao map con cua ch, cong don sl cho sp\n            // TODO 2: cong don sl vao tongSP cho sp\n        }\n        // TODO 3: in tong tung cua hang (theo thu tu TreeMap)\n        // TODO 4: tim san pham tong lon nhat trong tongSP (hoa -> ten nho hon) va in dong cuoi\n    }\n}",
+ tests:[
+  {input:"5\nCH1 But 3\nCH2 But 2\nCH1 Vo 4\nCH2 But 1\nCH1 But 2", expected:"CH1 tong = 9\nCH2 tong = 3\nsan pham ban chay = But - 8", hidden:false},
+  {input:"2\nA X 5\nA Y 5", expected:"A tong = 10\nsan pham ban chay = X - 5", hidden:false},
+  {input:"4\nB Keo 2\nA Keo 3\nB Bam 10\nA Keo 1", expected:"A tong = 4\nB tong = 12\nsan pham ban chay = Bam - 10", hidden:true}
+ ]
+},
+{
+ id:"GOPDS", phase:2, chapter:"TONGHOP", kind:"Bài toán", title:"Bài 18 · Gộp hai danh sách (bài tổng hợp)", diff:"Khó", tags:["gộp list","distinct","sort","tổng hợp"],
+ desc:"<p>Cho hai danh sách số nguyên A và B. Hãy gộp cả hai thành một danh sách duy nhất, loại bỏ các giá trị trùng, sắp xếp <strong>tăng dần</strong> và in ra cùng tổng của các phần tử.</p><h3>Input</h3><ul><li>Dòng 1: <code>n m</code> — số phần tử của A và B.</li><li>Dòng 2: <code>n</code> số nguyên của A.</li><li>Dòng 3: <code>m</code> số nguyên của B.</li></ul><h3>Output</h3><ul><li>Dòng 1: danh sách đã gộp, hết trùng, đã sort, định dạng ArrayList.</li><li>Dòng 2: <code>tong = </code> kèm tổng các phần tử trong danh sách kết quả.</li></ul>",
+ hint:"Gộp bằng addAll, sau đó làm distinct như Bài 2 (contains trước khi add), cuối cùng mới sort và tính tổng. Thứ tự làm: distinct trước hay sau sort đều được, miễn kết quả cuối đã sort tăng dần.",
+ sampleIn:"4 3\n3 1 3 2\n2 5 1",
+ sampleOut:"[1, 2, 3, 5]\ntong = 11",
+ template:"import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), m = sc.nextInt();\n        ArrayList<Integer> a = new ArrayList<>();\n        for (int i = 0; i < n; i++) a.add(sc.nextInt());\n        ArrayList<Integer> b = new ArrayList<>();\n        for (int i = 0; i < m; i++) b.add(sc.nextInt());\n        // TODO 1: gop a va b (addAll)\n        // TODO 2: loai trung (nhu Bai 2)\n        // TODO 3: sort tang dan, tinh tong, in ket qua\n    }\n}",
+ tests:[
+  {input:"4 3\n3 1 3 2\n2 5 1", expected:"[1, 2, 3, 5]\ntong = 11", hidden:false},
+  {input:"3 3\n1 1 1\n1 1 1", expected:"[1]\ntong = 1", hidden:false},
+  {input:"2 4\n10 -5\n-5 0 7 10", expected:"[-5, 0, 7, 10]\ntong = 12", hidden:true},
+  {input:"5 1\n9 8 7 6 5\n5", expected:"[5, 6, 7, 8, 9]\ntong = 35", hidden:true},
+  {input:"3 0\n4 2 4\n", expected:"[2, 4]\ntong = 6", hidden:true}
+ ]
+}
+];
+
+var current = 0;
+var codes = {};
+var verdicts = {}; // problemIdx -> array of 'AC'|'WA'|'CE'|'RE'|null
+var solved = {};
+var submits = 0;
+var revealed = {};
+PROBLEMS.forEach(function(p,i){ codes[i]=p.template; verdicts[i]=p.tests.map(function(){return null}); });
+
+var nav1El=document.getElementById('navPhase1');
+var nav2El=document.getElementById('navPhase2');
+var cardEl=document.getElementById('problemCard');
+var codeEl=document.getElementById('code');
+var linenosEl=document.getElementById('linenos');
+var linenosInnerEl=document.getElementById('linenosInner');
+var customInEl=document.getElementById('customIn');
+var outEl=document.getElementById('consoleOut');
+var bannerEl=document.getElementById('verdictBanner');
+var statusEl=document.getElementById('runStatus');
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function normalize(s){return (s||'').replace(/\r\n/g,'\n').split('\n').map(function(l){return l.replace(/\s+$/,'')}).join('\n').trim();}
+/* ===== IDE: syntax highlight + gutter + status bar ===== */
+var hlEl=document.getElementById('hl');
+var hlCodeEl=document.getElementById('hlCode');
+var cursorEl=document.getElementById('cursorPos');
+var selEl=document.getElementById('selInfo');
+var charEl=document.getElementById('charCount');
+var tabEl=document.getElementById('fileTab');
+var KW=/^(public|private|protected|class|interface|enum|static|final|void|int|long|double|float|char|boolean|byte|short|if|else|for|while|do|return|new|import|package|this|super|extends|implements|abstract|break|continue|switch|case|default|try|catch|finally|throw|throws|instanceof|var)$/;
+var TYPES=/^(String|Scanner|ArrayList|HashMap|HashSet|TreeMap|LinkedList|Stack|Queue|PriorityQueue|Collections|Integer|Double|Character|Boolean|Math|System|Object|Main|StringBuilder|BufferedReader|List|Map|Set)$/;
+function highlightJava(src){
+  var out='',i=0,n=src.length,ch,nxt;
+  function push(cls,txt){ out+= cls? '<span class="'+cls+'">'+esc(txt)+'</span>' : esc(txt); }
+  while(i<n){
+    ch=src[i]; nxt=src[i+1]||'';
+    if(ch==='/'&&nxt==='/'){ var e=src.indexOf('\n',i); if(e<0)e=n; push('tok-com',src.slice(i,e)); i=e; continue; }
+    if(ch==='/'&&nxt==='*'){ var e2=src.indexOf('*/',i+2); e2=e2<0?n:e2+2; push('tok-com',src.slice(i,e2)); i=e2; continue; }
+    if(ch==='"'||ch==="'"){ var q=ch,j=i+1; while(j<n){ if(src[j]==='\\'){j+=2;continue;} if(src[j]===q){j++;break;} if(src[j]==='\n')break; j++; } push(ch==='"'?'tok-str':'tok-chr',src.slice(i,j)); i=j; continue; }
+    if(ch==='@'){ var m0=src.slice(i).match(/^@[A-Za-z_][A-Za-z0-9_]*/); if(m0){push('tok-ann',m0[0]); i+=m0[0].length; continue;} }
+    if(/[0-9]/.test(ch)){ var m1=src.slice(i).match(/^[0-9][0-9_]*(\.[0-9]+)?[fFlL]?/); push('tok-num',m1[0]); i+=m1[0].length; continue; }
+    if(/[A-Za-z_$]/.test(ch)){ var m2=src.slice(i).match(/^[A-Za-z_$][A-Za-z0-9_$]*/); var w=m2[0]; var after=src.slice(i+w.length).match(/^\s*\(/);
+      if(KW.test(w)) push('tok-kw',w); else if(TYPES.test(w)||/^[A-Z]/.test(w)) push('tok-type',w); else if(after) push('tok-fn',w); else out+=esc(w);
+      i+=w.length; continue; }
+    out+=esc(ch); i++;
+  }
+  return out;
+}
+function curLineNum(){ var upto=codeEl.value.slice(0,codeEl.selectionStart); return upto.split('\n').length; }
+var lastHlVal=null;
+function updateLines(){
+  var lines=codeEl.value.split('\n'); var cur=curLineNum(); var t='';
+  for(var i=1;i<=lines.length;i++){ t+= (i===cur? '▶ ':'')+i+'\n'; }
+  linenosInnerEl.textContent=t;
+  // Chi to mau lai khi noi dung thay doi — tranh nhap nhay/lag tren tablet khi chi di chuyen con tro.
+  if(codeEl.value!==lastHlVal){ lastHlVal=codeEl.value; hlCodeEl.innerHTML=highlightJava(codeEl.value)+'\n'; }
+  syncScroll();
+  var upto2=codeEl.value.slice(0,codeEl.selectionStart).split('\n');
+  cursorEl.textContent='Ln '+upto2.length+', Col '+(upto2[upto2.length-1].length+1);
+  var selLen=Math.abs(codeEl.selectionEnd-codeEl.selectionStart);
+  selEl.textContent= selLen? ('Đã chọn '+selLen+' ký tự') : '';
+  charEl.textContent=codeEl.value.length+' ký tự · '+lines.length+' dòng';
+  tabEl.classList.toggle('modified', codeEl.value!==PROBLEMS[current].template);
+}
+/* Dong bo cuon bang transform (khong dung scrollTop tren phan tu overflow:hidden —
+   Safari/iPad xu ly cach do khong on dinh, gay lech con tro so voi chu hien thi).
+   Hai lop dung chung font/padding/tab-size/line-height nen glyph khop tung pixel. */
+function syncScroll(){
+  var x=codeEl.scrollLeft, y=codeEl.scrollTop;
+  hlCodeEl.style.transform='translate('+(-x)+'px,'+(-y)+'px)';
+  linenosInnerEl.style.transform='translateY('+(-y)+'px)';
+}
+codeEl.addEventListener('input',function(){codes[current]=codeEl.value;updateLines();});
+codeEl.addEventListener('scroll',syncScroll);
+codeEl.addEventListener('click',updateLines);
+codeEl.addEventListener('keyup',updateLines);
+codeEl.addEventListener('select',updateLines);
+var PAIRS={'(' : ')','[':']','{':'}','"':'"',"'":"'"};
+var CLOSERS={')':1,']':1,'}':1,'"':1,"'":1};
+codeEl.addEventListener('keydown',function(e){
+  var s=codeEl.selectionStart, en=codeEl.selectionEnd, val=codeEl.value;
+  if(e.key==='Tab'){
+    e.preventDefault();
+    var ls=val.lastIndexOf('\n',s-1)+1; var le=val.indexOf('\n',en); if(le<0)le=val.length;
+    if(s!==en||e.shiftKey){
+      var block=val.slice(ls,le); var lines=block.split('\n');
+      var nl=lines.map(function(L){ return e.shiftKey? L.replace(/^ {1,4}|^\t/,'') : '    '+L; }).join('\n');
+      codeEl.setRangeText(nl,ls,le,'end'); codeEl.selectionStart=ls; codeEl.selectionEnd=ls+nl.length;
+    } else { codeEl.setRangeText('    ',s,en,'end'); }
+    codes[current]=codeEl.value; updateLines(); return;
+  }
+  if((e.ctrlKey||e.metaKey)&&e.key==='/'){
+    e.preventDefault();
+    var ls2=val.lastIndexOf('\n',s-1)+1; var le2=val.indexOf('\n',en); if(le2<0)le2=val.length;
+    var block2=val.slice(ls2,le2);
+    var nl2=block2.split('\n').map(function(L){ var t=L.replace(/^\s+/,''); var ind=L.slice(0,L.length-t.length); return t.indexOf('//')===0? ind+t.slice(2).replace(/^ /,'') : ind+'// '+t; }).join('\n');
+    codeEl.setRangeText(nl2,ls2,le2,'end'); codeEl.selectionStart=ls2; codeEl.selectionEnd=ls2+nl2.length;
+    codes[current]=codeEl.value; updateLines(); return;
+  }
+  if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S')){ e.preventDefault(); document.getElementById('formatBtn').click(); return; }
+  if((e.ctrlKey||e.metaKey)&&(e.key==='f'||e.key==='F')){ e.preventDefault(); openFind(); return; }
+  if(e.key==='Enter'){
+    var lineStart=val.lastIndexOf('\n',s-1)+1; var curLine=val.slice(lineStart,s);
+    var indent=(curLine.match(/^\s*/)||[''])[0];
+    var extra=/\{\s*$/.test(curLine)? '    ':'';
+    var nextCh=val[en]||'';
+    e.preventDefault();
+    if(extra && nextCh==='}' && s===en){ codeEl.setRangeText('\n'+indent+extra+'\n'+indent,s,en,'end'); codeEl.selectionStart=s+1+indent.length+extra.length; codeEl.selectionEnd=codeEl.selectionStart; }
+    else codeEl.setRangeText('\n'+indent+extra,s,en,'end');
+    codes[current]=codeEl.value; updateLines(); return;
+  }
+  if(PAIRS[e.key] && !e.ctrlKey && !e.metaKey && !e.altKey){
+    var closeCh=PAIRS[e.key];
+    if((e.key==='"'||e.key==="'") && /[A-Za-z0-9_$]/.test(val[s-1]||'')) return;
+    if(CLOSERS[e.key] && val[en]===e.key && s===en){ e.preventDefault(); codeEl.selectionStart=codeEl.selectionEnd=en+1; updateLines(); return; }
+    e.preventDefault();
+    var selected=val.slice(s,en);
+    codeEl.setRangeText(e.key+selected+closeCh,s,en,'end');
+    codeEl.selectionStart=s+1; codeEl.selectionEnd=s+1+selected.length;
+    codes[current]=codeEl.value; updateLines(); return;
+  }
+  if(CLOSERS[e.key] && s===en && val[en]===e.key && (e.key===')'||e.key===']'||e.key==='}')){
+    e.preventDefault(); codeEl.selectionStart=codeEl.selectionEnd=en+1; updateLines(); return;
+  }
+  if(e.key==='Backspace' && s===en && PAIRS[val[s-1]] && val[s]===PAIRS[val[s-1]]){
+    e.preventDefault(); codeEl.setRangeText('',s-1,s+1,'end'); codeEl.selectionStart=codeEl.selectionEnd=s-1;
+    codes[current]=codeEl.value; updateLines(); return;
+  }
+});
+/* ===== IDE: tim kiem / thay the + co chu + wrap ===== */
+var findBarEl=document.getElementById('findBar');
+var findInEl=document.getElementById('findInput');
+var repInEl=document.getElementById('replaceInput');
+var findCountEl=document.getElementById('findCount');
+function openFind(){ findBarEl.classList.add('open'); var sel=codeEl.value.slice(codeEl.selectionStart,codeEl.selectionEnd); if(sel && sel.indexOf('\n')<0) findInEl.value=sel; findInEl.focus(); findInEl.select(); updateFindCount(); }
+function closeFind(){ findBarEl.classList.remove('open'); findCountEl.textContent=''; codeEl.focus(); }
+function findMatches(){ var q=findInEl.value; if(!q) return []; var v=codeEl.value.toLowerCase(), qq=q.toLowerCase(), r=[], ix=0; while((ix=v.indexOf(qq,ix))>=0){ r.push(ix); ix+=Math.max(1,qq.length); } return r; }
+function updateFindCount(){ var m=findMatches(); findCountEl.textContent= findInEl.value? (m.length? ('Tìm thấy '+m.length) : 'Không thấy') : ''; }
+function jumpFind(dir){
+  var m=findMatches(); updateFindCount(); if(!m.length) return;
+  var pos= dir>0? codeEl.selectionEnd : codeEl.selectionStart; var target=null;
+  if(dir>0){ for(var i=0;i<m.length;i++){ if(m[i]>=pos){target=m[i];break;} } if(target===null)target=m[0]; }
+  else { for(var j=m.length-1;j>=0;j--){ if(m[j]<pos){target=m[j];break;} } if(target===null)target=m[m.length-1]; }
+  codeEl.focus(); codeEl.selectionStart=target; codeEl.selectionEnd=target+findInEl.value.length;
+  var before=codeEl.value.slice(0,target).split('\n').length; codeEl.scrollTop=Math.max(0,(before-6)*Math.round(edFontSize*1.75)); syncScroll(); updateLines();
+}
+findInEl.addEventListener('input',updateFindCount);
+findInEl.addEventListener('keydown',function(e){ if(e.key==='Enter'){e.preventDefault(); jumpFind(e.shiftKey?-1:1);} if(e.key==='Escape') closeFind(); });
+document.getElementById('findBtn').addEventListener('click',function(){ findBarEl.classList.contains('open')? closeFind() : openFind(); });
+document.getElementById('findClose').addEventListener('click',closeFind);
+document.getElementById('findNext').addEventListener('click',function(){jumpFind(1);});
+document.getElementById('findPrev').addEventListener('click',function(){jumpFind(-1);});
+document.getElementById('replaceBtn').addEventListener('click',function(){
+  var q=findInEl.value; if(!q) return;
+  var sel=codeEl.value.slice(codeEl.selectionStart,codeEl.selectionEnd);
+  if(sel.toLowerCase()===q.toLowerCase()){ codeEl.setRangeText(repInEl.value,codeEl.selectionStart,codeEl.selectionEnd,'end'); }
+  else jumpFind(1);
+  codes[current]=codeEl.value; updateLines(); updateFindCount();
+});
+document.getElementById('replaceAllBtn').addEventListener('click',function(){
+  var q=findInEl.value; if(!q) return;
+  var cnt=findMatches().length;
+  codeEl.value=codeEl.value.split(q).join(repInEl.value);
+  codes[current]=codeEl.value; updateLines(); updateFindCount();
+  statusEl.textContent='Đã thay thế '+cnt+' chỗ.';
+});
+/* Co chu mac dinh: 15px tren may tinh, 16px tren thiet bi cam ung / man hep —
+   duoi 16px iPad se tu phong to o nhap khi cham vao, lam lech hai lop. */
+var edFontSize=15;
+try{ if(window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || window.innerWidth<760)) edFontSize=16; }catch(e){}
+function applyFont(){ document.getElementById('editorWrap').style.setProperty('--edfs',edFontSize+'px'); hlEl.style.setProperty('--edfs',edFontSize+'px'); codeEl.style.fontSize=edFontSize+'px'; hlEl.style.fontSize=edFontSize+'px'; linenosEl.style.fontSize=edFontSize+'px'; syncScroll(); }
+document.getElementById('fontPlus').addEventListener('click',function(){ edFontSize=Math.min(20,edFontSize+1); applyFont(); });
+document.getElementById('fontMinus').addEventListener('click',function(){ edFontSize=Math.max(12,edFontSize-1); applyFont(); });
+applyFont();
+var wrapOn=false;
+document.getElementById('wrapBtn').addEventListener('click',function(){
+  wrapOn=!wrapOn; hlEl.classList.toggle('wrap-on',wrapOn); codeEl.classList.toggle('wrap-on',wrapOn);
+  this.textContent= wrapOn? '↩ Wrap: Bật':'↩ Wrap: Tắt'; syncScroll();
+});
+/* Man hep: bat san Wrap de khong phai cuon ngang khi go tren tablet/dien thoai. */
+if(window.innerWidth<760){ wrapOn=true; hlEl.classList.add('wrap-on'); codeEl.classList.add('wrap-on'); document.getElementById('wrapBtn').textContent='↩ Wrap: Bật'; }
+/* Che do chu tron: tat lop to mau, chi con 1 lop textarea — con tro khop tuyet doi. */
+var plainOn=false;
+document.getElementById('plainBtn').addEventListener('click',function(){
+  plainOn=!plainOn;
+  document.getElementById('editorWrap').classList.toggle('plain',plainOn);
+  this.textContent= plainOn? '🎨 Tô màu: Tắt (chữ trơn)' : '🎨 Tô màu: Bật';
+  statusEl.textContent= plainOn? 'Đang ở chế độ chữ trơn: không tô màu nhưng chỉ có một lớp chữ duy nhất — gõ ở đâu sửa đúng ở đó.' : 'Đã bật lại tô màu cú pháp.';
+  codeEl.focus();
+});
+
+function makePill(p,i){
+  var b=document.createElement('button');b.type='button';b.className='pill'+(i===current?' active':'')+(solved[i]?' solved':'');
+  b.innerHTML='<span class="dot"></span>'+esc(p.title)+' <span class="kind">'+esc(p.kind)+'</span> <span class="diff">'+esc(p.diff)+'</span>';
+  b.addEventListener('click',function(){selectProblem(i);});
+  return b;
+}
+function renderNav(){
+  nav1El.innerHTML=''; nav2El.innerHTML='';
+  var lastChapter=null;
+  var total1=0,total2=0,done1=0,done2=0;
+  PROBLEMS.forEach(function(p,i){
+    if(p.phase===1){ total1++; if(solved[i])done1++; nav1El.appendChild(makePill(p,i)); }
+    else{
+      total2++; if(solved[i])done2++;
+      if(p.chapter!==lastChapter){
+        lastChapter=p.chapter;
+        var lab=document.createElement('div');lab.className='chapter-label';lab.textContent=CHAPTERS[p.chapter]||p.chapter;
+        nav2El.appendChild(lab);
+      }
+      nav2El.appendChild(makePill(p,i));
+    }
+  });
+  var doneTotal=Object.keys(solved).length;
+  document.getElementById('solvedCount').textContent=doneTotal+'/'+PROBLEMS.length;
+  document.getElementById('progressBar').style.width=(doneTotal/PROBLEMS.length*100)+'%';
+  document.getElementById('submitCount').textContent=submits;
+  document.getElementById('p1Count').textContent='Đã AC '+done1+'/'+total1+' bài cú pháp';
+  document.getElementById('p2Count').textContent='Đã AC '+done2+'/'+total2+' bài giải quyết vấn đề';
+}
+function renderProblem(){
+  var p=PROBLEMS[current];
+  var rows=p.tests.map(function(t,i){
+    var v=verdicts[current][i];
+    var showData = !t.hidden || revealed[current];
+    var inp = showData ? esc(t.input) : '🔒 ẩn';
+    var exp = showData ? esc(t.expected) : '🔒 ẩn';
+    var vtxt = v ? v : '—';
+    var vcolor = v==='AC' ? 'var(--good)' : (v ? 'var(--bad)' : 'var(--muted)');
+    return '<tr><td>'+(i+1)+(t.hidden?' (ẩn)':'')+'</td><td>'+inp+'</td><td>'+exp+'</td><td class="verdict" style="color:'+vcolor+'">'+vtxt+'</td></tr>';
+  }).join('');
+  var phaseTag = p.phase===1 ? 'Giai đoạn 1 · Luyện cú pháp' : 'Giai đoạn 2 · '+(CHAPTERS[p.chapter]||'');
+  cardEl.innerHTML =
+    '<h2>'+esc(p.title)+'</h2>'+
+    '<div class="meta"><span class="tag">'+esc(phaseTag)+'</span><span class="tag">'+esc(p.kind)+'</span>'+p.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'<span class="tag">☕ Java</span></div>'+
+    p.desc+
+    '<h3>Ví dụ</h3><div class="io-grid"><div><strong style="font-size:13px">Input mẫu</strong><pre class="sample">'+esc(p.sampleIn)+'</pre></div><div><strong style="font-size:13px">Output mẫu</strong><pre class="sample">'+esc(p.sampleOut)+'</pre></div></div>'+
+    '<h3>Testcase ('+p.tests.length+' test)</h3>'+
+    '<table class="tests"><thead><tr><th>#</th><th>Input</th><th>Output mong đợi</th><th>Kết quả</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="hintBtn" type="button">💡 Xem gợi ý (không có code)</button></div>'+
+    '<div class="hintbox" id="hintBox">'+esc(p.hint)+'</div>';
+  document.getElementById('hintBtn').addEventListener('click',function(){document.getElementById('hintBox').classList.toggle('open');});
+}
+function selectProblem(i){
+  codes[current]=codeEl.value;
+  current=i;
+  codeEl.value=codes[i];
+  customInEl.value=PROBLEMS[i].sampleIn;
+  bannerEl.className='verdict-banner';bannerEl.textContent='';
+  outEl.textContent='Chưa chạy lần nào cho bài này. Bấm “Chạy thử” để test với input mẫu.';
+  renderNav();renderProblem();updateLines();
+  cardEl.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ===== May cham: 3 may doc lap — Wandbox + Judge0 CE + Judge0 Extra CE =====
+   May nao loi (mang chan ten mien, qua tai, timeout) se bi danh dau "nghi" 90 giay
+   de cac test sau nhay thang sang may dang song, khong phai cho lai tu dau. */
+function fetchWithTimeout(url, options, ms){
+  var ctrl=new AbortController();
+  var timer=setTimeout(function(){ctrl.abort();}, ms);
+  var opts={}; for(var k in options) opts[k]=options[k];
+  opts.signal=ctrl.signal;
+  return fetch(url, opts).finally(function(){clearTimeout(timer);});
+}
+function shortErr(e){
+  if(!e) return 'lỗi không rõ';
+  if(e.name==='AbortError') return 'quá thời gian chờ (timeout)';
+  var m=String(e.message||e);
+  if(/load failed|failed to fetch|networkerror/i.test(m)) return 'không kết nối được (mạng/VPN/trình chặn nội dung có thể đang chặn tên miền này)';
+  return m.slice(0,90);
+}
+async function runWandbox(code, stdin){
+  // Wandbox luu code thanh prog.java nen phai bo 'public' truoc class Main.
+  var transformed = code.replace(/public\s+final\s+class/g,'final class').replace(/public\s+class/g,'class');
+  var lastErr=null;
+  for(var attempt=0; attempt<2; attempt++){
+    var res;
+    try{
+      res = await fetchWithTimeout('https://wandbox.org/api/compile.json',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({compiler:'openjdk-jdk-21+35',code:transformed,stdin:stdin||''})
+      }, 35000);
+    }catch(e){ lastErr=e; continue; }
+    if(!res.ok){ lastErr=new Error('HTTP '+res.status); if(res.status<500) break; continue; }
+    var data = await res.json();
+    var cerr = (data.compiler_error||'').replace(/prog\.java/g,'Main.java');
+    var pout = data.program_output||'';
+    var perr = (data.program_error||'').replace(/prog\.java/g,'Main.java');
+    if(String(data.status)==='126' || cerr.indexOf('OCI runtime')>=0 || cerr.indexOf('Resource temporarily unavailable')>=0){
+      lastErr=new Error('máy đang quá tải'); continue;
+    }
+    if(cerr && !pout && !perr) return {type:'CE', output:cerr.trim()};
+    if(String(data.status)!=='0') return {type:'RE', output:(perr||cerr||('Chương trình thoát với mã '+data.status)).trim(), stdout:pout};
+    return {type:'OK', output:pout.replace(/\s+$/,''), stdout:pout};
+  }
+  throw lastErr || new Error('Wandbox không phản hồi');
+}
+function judge0Result(data){
+  var st = data.status ? data.status.id : 0;
+  var sout = data.stdout||'';
+  if(data.compile_output) return {type:'CE', output:String(data.compile_output).trim()};
+  if(st===3 || st===4) return {type:'OK', output:sout.replace(/\s+$/,''), stdout:sout};
+  if(st===5) return {type:'RE', output:'Quá thời gian chạy cho phép (Time Limit Exceeded) — chương trình chạy quá lâu, có thể bị vòng lặp vô hạn.', stdout:sout};
+  var msg = data.stderr || data.message || (data.status ? data.status.description : 'Lỗi khi chạy');
+  return {type:'RE', output:String(msg).trim(), stdout:sout};
+}
+function makeJudge0(base, langId){
+  return async function(code, stdin){
+    var res = await fetchWithTimeout(base+'/submissions?base64_encoded=false&wait=true',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({source_code:code, language_id:langId, stdin:stdin||''})
+    }, 60000);
+    if(!res.ok) throw new Error('HTTP '+res.status+(res.status===429?' (quá nhiều yêu cầu, bị giới hạn tạm thời)':''));
+    var data = await res.json();
+    // wait=true doi khi tra ve luc bai con trong hang doi (status 1/2) — poll them bang token.
+    var tries=0;
+    while(data.status && (data.status.id===1 || data.status.id===2) && data.token && tries<8){
+      tries++;
+      await new Promise(function(r){ setTimeout(r,1500); });
+      var r2 = await fetchWithTimeout(base+'/submissions/'+data.token+'?base64_encoded=false',{method:'GET'}, 20000);
+      if(!r2.ok) throw new Error('HTTP '+r2.status+' khi lấy kết quả');
+      data = await r2.json();
+    }
+    if(data.status && (data.status.id===1 || data.status.id===2)) throw new Error('máy chấm xử lý quá lâu');
+    return judge0Result(data);
+  };
+}
+var JUDGES=[
+  {name:'Wandbox (OpenJDK 21)', downUntil:0, run:runWandbox},
+  {name:'Judge0 (OpenJDK 17)', downUntil:0, run:makeJudge0('https://ce.judge0.com',62)},
+  {name:'Judge0 Extra (OpenJDK 14)', downUntil:0, run:makeJudge0('https://extra-ce.judge0.com',4)}
+];
+async function executeJava(code, stdin){
+  var errors=[], attempted=0;
+  for(var pass=0; pass<2; pass++){
+    for(var i=0;i<JUDGES.length;i++){
+      var j=JUDGES[i];
+      if(pass===0 && j.downUntil>Date.now()){ continue; }
+      attempted++;
+      try{ var r=await j.run(code, stdin); j.downUntil=0; return r; }
+      catch(e){ j.downUntil=Date.now()+90000; errors.push(j.name+': '+shortErr(e)); }
+    }
+    if(attempted>0) break;
+    // Ca 3 may deu dang "nghi" tu loi truoc — xoa co, thu lai tu dau ngay lan nay.
+    JUDGES.forEach(function(j){ j.downUntil=0; });
+  }
+  throw new Error('Không gọi được máy chấm nào từ thiết bị/mạng này. Chi tiết — '+errors.join(' · ')+'. Hãy thử: (1) đổi sang mạng khác (wifi ↔ 4G), (2) tắt VPN / trình chặn nội dung (ad blocker) rồi tải lại trang, (3) bấm nút “Kiểm tra máy chấm” để xem máy nào đang sống.');
+}
+function setBusy(busy,msg){
+  document.getElementById('runBtn').disabled=busy;
+  document.getElementById('submitBtn').disabled=busy;
+  document.getElementById('judgeTestBtn').disabled=busy;
+  document.getElementById('formatBtn').disabled=busy;
+  statusEl.textContent=msg||'';
+}
+document.getElementById('runBtn').addEventListener('click',async function(){
+  setBusy(true,'Đang biên dịch & chạy trên máy chấm…');
+  outEl.textContent='⏳ Đang chạy…';
+  try{
+    var r=await executeJava(codeEl.value, customInEl.value);
+    if(r.type==='CE') outEl.textContent='❌ LỖI BIÊN DỊCH (CE)\n\n'+r.output;
+    else if(r.type==='RE') outEl.textContent='❌ LỖI KHI CHẠY (RE)\n\n'+r.output;
+    else outEl.textContent=r.output||'(chương trình không in gì cả)';
+    statusEl.textContent='Chạy xong. So với Output mẫu trong đề xem có khớp không nhé.';
+  }catch(e){
+    outEl.textContent='⚠️ '+e.message;
+    statusEl.textContent='Máy chấm cần internet.';
+  }
+  setBusy(false,statusEl.textContent);
+});
+document.getElementById('submitBtn').addEventListener('click',async function(){
+  var p=PROBLEMS[current];
+  submits++; renderNav();
+  setBusy(true,'Đang chấm…');
+  bannerEl.className='verdict-banner';bannerEl.textContent='';
+  revealed[current]=true;
+  var allAC=true, firstFail=null;
+  try{
+    for(var i=0;i<p.tests.length;i++){
+      statusEl.textContent='Đang chấm test '+(i+1)+'/'+p.tests.length+'…';
+      outEl.textContent='⏳ Đang chạy test '+(i+1)+'/'+p.tests.length+'…';
+      var r=await executeJava(codeEl.value, p.tests[i].input);
+      var v;
+      if(r.type==='CE'){ v='CE'; }
+      else if(r.type==='RE'){ v='RE'; }
+      else v = normalize(r.stdout)===normalize(p.tests[i].expected) ? 'AC' : 'WA';
+      verdicts[current][i]=v;
+      if(v!=='AC'){ allAC=false; if(!firstFail) firstFail={idx:i,v:v,r:r}; if(v==='CE') break; }
+      renderProblem();
+    }
+    if(allAC){
+      solved[current]=true;
+      bannerEl.className='verdict-banner show ac';
+      bannerEl.textContent='🎉 ACCEPTED — Đúng hết '+p.tests.length+'/'+p.tests.length+' test! Bài này xong, qua bài tiếp theo nhé.';
+      outEl.textContent='✅ AC — toàn bộ testcase đều khớp đáp án.';
+    }else{
+      bannerEl.className='verdict-banner show wa';
+      bannerEl.textContent='❌ '+firstFail.v+' ở test '+(firstFail.idx+1)+' — xem bảng testcase để đối chiếu input / output mong đợi / output của bạn.';
+      var detail='Test '+(firstFail.idx+1)+': '+firstFail.v+'\n\n— Input —\n'+p.tests[firstFail.idx].input+'\n\n— Output mong đợi —\n'+p.tests[firstFail.idx].expected+'\n\n— Output của bạn —\n';
+      detail += firstFail.r.type==='OK' ? (firstFail.r.stdout||'(không in gì)') : firstFail.r.output;
+      outEl.textContent=detail;
+    }
+  }catch(e){
+    bannerEl.className='verdict-banner show wa';
+    bannerEl.textContent='⚠️ '+e.message;
+    outEl.textContent='⚠️ Lỗi kết nối máy chấm.';
+  }
+  renderNav();renderProblem();
+  setBusy(false,'Chấm xong lúc '+new Date().toLocaleTimeString('vi-VN')+'.');
+});
+
+document.getElementById('judgeTestBtn').addEventListener('click',async function(){
+  setBusy(true,'Đang kiểm tra 3 máy chấm…');
+  outEl.textContent='⏳ Đang gửi bài Hello World tới từng máy chấm, chờ chút…';
+  var hello='public class Main {\n    public static void main(String[] args) {\n        System.out.println("hello");\n    }\n}';
+  var lines=[];
+  for(var i=0;i<JUDGES.length;i++){
+    var j=JUDGES[i]; var t0=Date.now();
+    try{
+      var r=await j.run(hello,'');
+      var secs=((Date.now()-t0)/1000).toFixed(1);
+      if(r.type==='OK' && normalize(r.stdout)==='hello'){ j.downUntil=0; lines.push('✅ '+j.name+': đang sống — chạy OK trong '+secs+' giây.'); }
+      else lines.push('⚠️ '+j.name+': có phản hồi nhưng kết quả lạ ('+r.type+') sau '+secs+' giây.');
+    }catch(e){
+      j.downUntil=Date.now()+90000;
+      lines.push('❌ '+j.name+': '+shortErr(e));
+    }
+  }
+  lines.push('');
+  lines.push('Chỉ cần 1 máy ✅ là chấm bài được — hệ thống tự chọn máy đang sống. Nếu cả 3 đều ❌ thì mạng/thiết bị đang chặn các tên miền máy chấm: thử đổi wifi/4G hoặc tắt VPN, trình chặn nội dung rồi kiểm tra lại.');
+  outEl.textContent=lines.join('\n');
+  setBusy(false,'Kiểm tra máy chấm xong lúc '+new Date().toLocaleTimeString('vi-VN')+'.');
+});
+
+/* ===== Auto format: thut le lai theo block { } ===== */
+function stripForCount(line){
+  var s='', i, c, inStr=false, inChr=false, escp=false;
+  for(i=0;i<line.length;i++){
+    c=line[i];
+    if(escp){ escp=false; continue; }
+    if(c==='\\' && (inStr||inChr)){ escp=true; continue; }
+    if(inStr){ if(c==='"') inStr=false; continue; }
+    if(inChr){ if(c==="'") inChr=false; continue; }
+    if(c==='"'){ inStr=true; continue; }
+    if(c==="'"){ inChr=true; continue; }
+    if(c==='/' && line[i+1]==='/') break;
+    s+=c;
+  }
+  return s;
+}
+function formatJava(src){
+  var lines=src.replace(/\r\n/g,'\n').split('\n');
+  var out=[], depth=0, blankRun=0, caseBoost=0;
+  lines.forEach(function(raw){
+    var line=raw.replace(/\s+$/,'').trim();
+    if(!line){ blankRun++; if(blankRun<=1 && out.length) out.push(''); return; }
+    blankRun=0;
+    var counted=stripForCount(line);
+    var opens=(counted.match(/\{/g)||[]).length;
+    var closes=(counted.match(/\}/g)||[]).length;
+    var leadClose=0;
+    var m=counted.match(/^\s*(\}+)/);
+    if(m) leadClose=m[1].length;
+    var isCase=/^(case\b.*|default)\s*:/.test(line);
+    var eff=depth-leadClose+(isCase?0:caseBoost);
+    if(eff<0)eff=0;
+    var indent=''; for(var k=0;k<eff;k++) indent+='    ';
+    out.push(indent+line);
+    depth=Math.max(0, depth+opens-closes);
+    if(isCase) caseBoost=1;
+    else if(leadClose>0 && closes>=opens) caseBoost=0;
+  });
+  while(out.length && out[out.length-1]==='') out.pop();
+  return out.join('\n')+'\n';
+}
+document.getElementById('formatBtn').addEventListener('click',function(){
+  codeEl.value=formatJava(codeEl.value);
+  codes[current]=codeEl.value;
+  updateLines();
+  statusEl.textContent='Đã format code: thụt lề lại theo từng block { } (4 dấu cách mỗi cấp).';
+});
+document.getElementById('resetBtn').addEventListener('click',function(){
+  codeEl.value=PROBLEMS[current].template;codes[current]=codeEl.value;updateLines();
+  outEl.textContent='Đã khôi phục khung code mẫu của bài này.';
+});
+document.getElementById('downloadBtn').addEventListener('click',function(){
+  var blob=new Blob([codeEl.value],{type:'text/plain'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Main.java';a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+});
+
+codeEl.value=codes[0];
+customInEl.value=PROBLEMS[0].sampleIn;
+renderNav();renderProblem();updateLines();
+</script>
+</body>
+</html>
