@@ -126,6 +126,8 @@ textarea#code::selection{background:rgba(251,191,36,.38)}
 .ac-item.active{background:var(--accent);color:#fff}
 .ac-item.active .ac-detail{color:rgba(255,255,255,.85)}
 .ide-toolbar .btn:disabled{opacity:.45;cursor:default}
+.bracket-match{background:var(--accent);color:#fff;border-radius:3px;font-weight:700}
+.bracket-unmatched{background:#e5484d;color:#fff;border-radius:3px;font-weight:700}
 @media(pointer:coarse){.ide-toolbar .btn,.findbar .btn{min-height:44px;padding:9px 14px;font-size:13.5px}.actions .btn{min-height:48px}.ide-status{font-size:12.5px}}
 .tok-kw{color:#6d28d9;font-weight:400}.tok-type{color:#0369a1;font-weight:400}.tok-str{color:#15803d;font-weight:400}.tok-chr{color:#15803d;font-weight:400}.tok-num{color:#c2410c;font-weight:400}.tok-com{color:#64748b;font-style:italic;font-weight:400}.tok-ann{color:#b45309;font-weight:400}.tok-fn{color:#1d4ed8;font-weight:400}
 @media (prefers-color-scheme: dark){.tok-kw{color:#d2a8ff}.tok-type{color:#7dd3fc}.tok-str{color:#a5d6a7}.tok-chr{color:#a5d6a7}.tok-num{color:#f78c6c}.tok-com{color:#8fa892}.tok-ann{color:#ffcb6b}.tok-fn{color:#82aaff}}
@@ -429,13 +431,15 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
       <div class="ide-status">
         <span id="cursorPos">Ln 1, Col 1</span>
         <span id="selInfo"></span>
+        <span id="bracketInfo"></span>
         <span class="grow"></span>
         <span id="charCount">0 ký tự</span>
         <span>Spaces: 4</span>
         <span>UTF-8</span>
         <button type="button" id="langBadge" title="Ngôn ngữ hiện tại">Java ☕</button>
+        <button type="button" id="jumpBracketBtn" title="Nhảy tới ngoặc cặp (Ctrl+M)">⤢ Ngoặc cặp</button>
       </div>
-      <p class="note" style="padding:0 14px">Phím tắt kiểu IDE: <strong>Tab / Shift+Tab</strong> thụt lề cả vùng chọn · <strong>Ctrl+/</strong> comment cả dòng · <strong>Ctrl+S</strong> format · <strong>Ctrl+F</strong> tìm kiếm · gõ ngoặc mở sẽ tự đóng ngoặc, nhấn Enter tự thụt lề theo block. Lớp tô màu và ô nhập đã được căn khớp từng pixel; nếu trên tablet vẫn thấy con trỏ lệch, bấm nút <strong>🎨 Tô màu</strong> ở thanh công cụ để chuyển sang chế độ chữ trơn một lớp — gõ ở đâu, sửa đúng ở đó.</p>
+      <p class="note" style="padding:0 14px">Phím tắt kiểu IDE: <strong>Tab / Shift+Tab</strong> thụt lề cả vùng chọn · <strong>Ctrl+/</strong> comment cả dòng · <strong>Ctrl+S</strong> format · <strong>Ctrl+F</strong> tìm kiếm · gõ ngoặc mở sẽ tự đóng ngoặc, nhấn Enter tự thụt lề theo block. Đặt con trỏ ngay trước/sau 1 dấu ngoặc thì cặp ngoặc của nó sẽ sáng lên, thanh trạng thái ghi rõ ngoặc kia ở dòng/cột nào, <strong>Ctrl+M</strong> nhảy tới ngoặc cặp. Lớp tô màu và ô nhập đã được căn khớp từng pixel; nếu trên tablet vẫn thấy con trỏ lệch, bấm nút <strong>🎨 Tô màu</strong> ở thanh công cụ để chuyển sang chế độ chữ trơn một lớp — gõ ở đâu, sửa đúng ở đó.</p>
       <div class="verdict-banner" id="verdictBanner"></div>
       <div class="actions">
         <button class="btn primary" id="runBtn" type="button">▶ Chạy thử</button>
@@ -853,7 +857,7 @@ var charEl=document.getElementById('charCount');
 var tabEl=document.getElementById('fileTab');
 var KW=/^(public|private|protected|class|interface|enum|static|final|void|int|long|double|float|char|boolean|byte|short|if|else|for|while|do|return|new|import|package|this|super|extends|implements|abstract|break|continue|switch|case|default|try|catch|finally|throw|throws|instanceof|var)$/;
 var TYPES=/^(String|Scanner|ArrayList|HashMap|HashSet|TreeMap|LinkedList|Stack|Queue|PriorityQueue|Collections|Integer|Double|Character|Boolean|Math|System|Object|Main|StringBuilder|BufferedReader|List|Map|Set)$/;
-function highlightJava(src){
+function highlightJava(src,br){
   var out='',i=0,n=src.length,ch,nxt;
   function push(cls,txt){ out+= cls? '<span class="'+cls+'">'+esc(txt)+'</span>' : esc(txt); }
   while(i<n){
@@ -866,18 +870,72 @@ function highlightJava(src){
     if(/[A-Za-z_$]/.test(ch)){ var m2=src.slice(i).match(/^[A-Za-z_$][A-Za-z0-9_$]*/); var w=m2[0]; var after=src.slice(i+w.length).match(/^\s*\(/);
       if(KW.test(w)) push('tok-kw',w); else if(TYPES.test(w)||/^[A-Z]/.test(w)) push('tok-type',w); else if(after) push('tok-fn',w); else out+=esc(w);
       i+=w.length; continue; }
-    out+=esc(ch); i++;
+    if(br && (i===br.open||i===br.close)) push('bracket-match',ch);
+    else if(br && br.unmatched===i) push('bracket-unmatched',ch);
+    else out+=esc(ch);
+    i++;
   }
   return out;
 }
+/* ===== Ngoac cap: tim ngoac doi ung voi ngoac o vi tri con tro =====
+   Bo qua ngoac nam trong chuoi / ky tu / comment. Con tro dung truoc hoac
+   ngay sau 1 ngoac thi ca 2 ngoac cua cap do duoc to nen vang trong khung code,
+   dong trang thai ghi ro ngoac kia o dong/cot nao; neu khong co cap thi to do. */
+var BR_OPEN='([{', BR_CLOSE=')]}';
+function codeMask(src){
+  var mask=new Array(src.length), i=0, n=src.length;
+  for(var k=0;k<n;k++) mask[k]=true;
+  while(i<n){
+    if(src[i]==='/'&&src[i+1]==='/'){ var e=src.indexOf('\n',i); if(e<0)e=n; for(var j=i;j<e;j++) mask[j]=false; i=e; continue; }
+    if(src[i]==='/'&&src[i+1]==='*'){ var e2=src.indexOf('*/',i+2); e2=e2<0?n:e2+2; for(var j2=i;j2<e2;j2++) mask[j2]=false; i=e2; continue; }
+    if(src[i]==='"'||src[i]==="'"){ var q=src[i],j3=i+1; while(j3<n){ if(src[j3]==='\\'){j3+=2;continue;} if(src[j3]===q){j3++;break;} if(src[j3]==='\n')break; j3++; } for(var k2=i;k2<j3;k2++) mask[k2]=false; i=j3; continue; }
+    i++;
+  }
+  return mask;
+}
+function findBracketMatch(src,caret){
+  var b1=src[caret-1], b2=src[caret], at=null;
+  if(b1 && (BR_OPEN.indexOf(b1)>=0||BR_CLOSE.indexOf(b1)>=0)) at={ch:b1, idx:caret-1};
+  else if(b2 && (BR_OPEN.indexOf(b2)>=0||BR_CLOSE.indexOf(b2)>=0)) at={ch:b2, idx:caret};
+  if(!at) return null;
+  var mask=codeMask(src);
+  if(!mask[at.idx]) return null;
+  var oi=BR_OPEN.indexOf(at.ch), ci=BR_CLOSE.indexOf(at.ch);
+  if(oi>=0){ var d=0; for(var i=at.idx;i<src.length;i++){ if(!mask[i]) continue; if(src[i]===at.ch) d++; else if(src[i]===BR_CLOSE[oi]){ d--; if(d===0) return {open:at.idx, close:i}; } } return {unmatched:at.idx, ch:at.ch}; }
+  if(ci>=0){ var d2=0; for(var i2=at.idx;i2>=0;i2--){ if(!mask[i2]) continue; if(src[i2]===at.ch) d2++; else if(src[i2]===BR_OPEN[ci]){ d2--; if(d2===0) return {open:i2, close:at.idx}; } } return {unmatched:at.idx, ch:at.ch}; }
+  return null;
+}
+function lineColOf(src,idx){
+  var upto=src.slice(0,idx).split('\n');
+  return 'Ln '+upto.length+', Col '+(upto[upto.length-1].length+1);
+}
+function jumpToBracket(){
+  var src=codeEl.value, m=findBracketMatch(src,codeEl.selectionStart);
+  if(!m||m.unmatched!==undefined) return;
+  var at=src[codeEl.selectionStart-1];
+  var to=(codeEl.selectionStart-1===m.open)? m.close+1 : m.open;
+  codeEl.selectionStart=codeEl.selectionEnd=to;
+  updateLines(); codeEl.focus();
+}
 function curLineNum(){ var upto=codeEl.value.slice(0,codeEl.selectionStart); return upto.split('\n').length; }
-var lastHlVal=null;
+var lastHlVal=null, lastBrKey=null;
+var bracketInfoEl=document.getElementById('bracketInfo');
 function updateLines(){
   var lines=codeEl.value.split('\n'); var cur=curLineNum(); var t='';
   for(var i=1;i<=lines.length;i++){ t+= (i===cur? '▶ ':'')+i+'\n'; }
   linenosInnerEl.textContent=t;
-  // Chi to mau lai khi noi dung thay doi — tranh nhap nhay/lag tren tablet khi chi di chuyen con tro.
-  if(codeEl.value!==lastHlVal){ lastHlVal=codeEl.value; hlCodeEl.innerHTML=highlightJava(codeEl.value)+'\n'; }
+  // Tim ngoac cap o vi tri con tro; chi to mau lai khi noi dung hoac cap ngoac thay doi.
+  var brMatch=findBracketMatch(codeEl.value,codeEl.selectionStart);
+  var brKey=brMatch? (brMatch.unmatched!==undefined? 'u'+brMatch.unmatched : brMatch.open+','+brMatch.close) : '';
+  if(codeEl.value!==lastHlVal || brKey!==lastBrKey){ lastHlVal=codeEl.value; lastBrKey=brKey; hlCodeEl.innerHTML=highlightJava(codeEl.value,brMatch)+'\n'; }
+  if(brMatch && brMatch.unmatched===undefined){
+    var other=(codeEl.selectionStart-1===brMatch.open)? brMatch.close : brMatch.open;
+    bracketInfoEl.textContent='⤢ Cặp '+codeEl.value[brMatch.open]+codeEl.value[brMatch.close]+' · ngoặc kia ở '+lineColOf(codeEl.value,other);
+  } else if(brMatch){
+    bracketInfoEl.textContent='⚠ Ngoặc '+brMatch.ch+' này chưa có ngoặc cặp';
+  } else {
+    bracketInfoEl.textContent='';
+  }
   syncScroll();
   var upto2=codeEl.value.slice(0,codeEl.selectionStart).split('\n');
   cursorEl.textContent='Ln '+upto2.length+', Col '+(upto2[upto2.length-1].length+1);
@@ -904,6 +962,7 @@ var CLOSERS={')':1,']':1,'}':1,'"':1,"'":1};
 codeEl.addEventListener('keydown',function(e){
   var s=codeEl.selectionStart, en=codeEl.selectionEnd, val=codeEl.value;
   if((e.ctrlKey||e.metaKey)&&e.key===' '){ e.preventDefault(); acShow(true); return; }
+  if((e.ctrlKey||e.metaKey)&&(e.key==='m'||e.key==='M')){ e.preventDefault(); jumpToBracket(); return; }
   if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key==='z'||e.key==='Z')){ e.preventDefault(); histUndo(); return; }
   if((e.ctrlKey||e.metaKey)&&((e.shiftKey&&(e.key==='z'||e.key==='Z'))||(e.key==='y'||e.key==='Y'))){ e.preventDefault(); histRedo(); return; }
   if(typeof acOpen!=='undefined'&&acOpen){
@@ -1621,6 +1680,7 @@ document.getElementById('wideBtn').addEventListener('click',function(){
 });
 document.getElementById('importBtn').addEventListener('click',function(){ acImportMissing(); histPush(true); codeEl.focus(); });
 document.getElementById('undoBtn').addEventListener('click',function(){ histUndo(); });
+document.getElementById('jumpBracketBtn').addEventListener('click',function(){ jumpToBracket(); });
 document.getElementById('redoBtn').addEventListener('click',function(){ histRedo(); });
 codeEl.value=codes[0];
 histReset();
