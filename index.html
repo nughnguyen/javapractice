@@ -65,6 +65,32 @@ details.lesson td:first-child{font-family:"JetBrains Mono",monospace;font-size:1
 .chapter-label:first-child{margin-top:2px}
 .layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:20px;align-items:start;margin-top:18px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}}
+/* ===== Kieu web hoc tap: sidebar giao trinh + bai/editor, khong cuon trang ===== */
+html,body{height:100%}
+body{height:100vh;overflow:hidden}
+.wrap{height:100vh;display:flex;flex-direction:column;padding:14px 20px 10px}
+.hero{margin:2px 0 10px}
+.app-shell{flex:1;min-height:0;display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;margin-top:14px}
+.side-nav{min-height:0;overflow-y:auto;padding-right:4px;overscroll-behavior:contain}
+.side-nav .phase{margin:0 0 16px}
+.side-nav .phase-head h2{font-size:16px}
+.side-nav .phase-head p{font-size:13px}
+.side-nav .howto{margin-top:0}
+.app-main{min-height:0;min-width:0;overflow:hidden}
+.app-main .layout{margin-top:0;height:100%;align-items:stretch}
+.app-main .layout .card{min-height:0;max-height:100%;overflow-y:auto}
+.btn.next{background:var(--good);border-color:var(--good);color:#fff}
+.explainbox{margin:12px 0;background:var(--warn-bg);border-radius:10px;padding:10px 14px;font-size:14px}
+.explainbox summary{font-weight:800;cursor:pointer}
+.explain-body{margin-top:8px}
+.explain-body p{margin:6px 0}
+@media(max-width:900px){
+  .app-shell{grid-template-columns:1fr;grid-template-rows:minmax(0,38vh) minmax(0,1fr)}
+  .app-main{overflow-y:auto}
+  .app-main .layout{height:auto}
+  .app-main .layout .card{max-height:none;overflow:visible}
+  .wrap{padding:10px 12px}
+}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
 .card h2{margin:0 0 4px;font-size:22px;line-height:1.25}
 .meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
@@ -513,6 +539,7 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
       <div class="actions">
         <button class="btn primary" id="runBtn" type="button">▶ Chạy thử</button>
         <button class="btn submit" id="submitBtn" type="button">⚖ Chấm bài (tất cả test)</button>
+        <button class="btn next" id="nextBtn" type="button" hidden>Bài tiếp theo →</button>
         <button class="btn" id="judgeTestBtn" type="button">🩺 Kiểm tra máy chấm</button>
         <span class="note" id="runStatus">Chạy thử = chạy với input tự nhập ở dưới. Chấm bài = chạy lần lượt mọi testcase.</span>
       </div>
@@ -535,7 +562,7 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
       <li>Trang có 3 máy chấm độc lập: Wandbox, Judge0 và Judge0 Extra. Máy nào lỗi mạng, quá tải hoặc bị mạng đang dùng chặn thì hệ thống tự chuyển sang máy kế tiếp, bạn không cần làm gì thêm. Bấm nút <strong>Kiểm tra máy chấm</strong> để xem ngay máy nào đang sống từ thiết bị &amp; mạng của bạn.</li>
     </ol>
   </section>
-  <footer>Máy chấm: Wandbox (OpenJDK 21) · Judge0 (OpenJDK 17) · Judge0 Extra (OpenJDK 14) — hệ thống tự chuyển máy khi một máy lỗi; cần có mạng khi bấm chạy/chấm. Tiến độ AC chỉ tính trong phiên đang mở.</footer>
+  <footer>Máy chấm: Wandbox (OpenJDK 21) · Judge0 (OpenJDK 17) · Judge0 Extra (OpenJDK 14) — hệ thống tự chuyển máy khi một máy lỗi; cần có mạng khi bấm chạy/chấm. Tiến trình học (bài đã AC, code đã viết) được lưu tự động trong trình duyệt.</footer>
 </div>
 <script src="exam-q2.js"></script>
 <script src="exam-q4.js"></script>
@@ -910,6 +937,25 @@ if (typeof DSA_LESSONS !== 'undefined') {
     nav.parentNode.insertBefore(d, nav);
   });
 }
+
+/* ===== Giao dien web hoc tap: sidebar giao trinh + khung bai/editor, khong cuon trang ===== */
+(function(){
+  var wrap=document.querySelector('.wrap');
+  var p1=document.getElementById('phase1'), p2=document.getElementById('phase2'), p3=document.getElementById('phase3');
+  var layout=document.querySelector('.layout');
+  var howto=document.querySelector('.howto');
+  var footer=document.querySelector('footer');
+  if(!wrap||!p1||!layout) return;
+  var shell=document.createElement('div'); shell.className='app-shell';
+  var side=document.createElement('aside'); side.className='side-nav'; side.id='sideNav';
+  var main=document.createElement('div'); main.className='app-main';
+  shell.appendChild(side); shell.appendChild(main);
+  wrap.insertBefore(shell, p1);
+  [p1,p2,p3].forEach(function(s){ if(s) side.appendChild(s); });
+  if(howto) side.appendChild(howto);
+  if(layout) main.appendChild(layout);
+  if(footer) side.appendChild(footer);
+})();
 
 var current = 0;
 var codes = {};
@@ -1319,13 +1365,25 @@ function renderProblem(){
     '<h2>'+esc(p.title)+'</h2>'+
     '<div class="meta"><span class="tag">'+esc(phaseTag)+'</span><span class="tag">'+esc(p.kind)+'</span>'+p.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'<span class="tag">☕ Java</span></div>'+
     p.desc+
+    (p.explain ? '<details class="explainbox"><summary>📖 Giải thích cho người mới bắt đầu</summary><div class="explain-body">'+p.explain+'</div></details>' : '')+
     '<h3>Ví dụ</h3><div class="io-grid"><div><strong style="font-size:13px">Input mẫu</strong><pre class="sample">'+esc(p.sampleIn)+'</pre></div><div><strong style="font-size:13px">Output mẫu</strong><pre class="sample">'+esc(p.sampleOut)+'</pre></div></div>'+
     '<h3>Testcase ('+p.tests.length+' test)</h3>'+
     '<table class="tests"><thead><tr><th>#</th><th>Input</th><th>Output mong đợi</th><th>Kết quả</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="hintBtn" type="button">💡 Xem gợi ý (không có code)</button></div>'+
     '<div class="hintbox" id="hintBox">'+esc(p.hint)+'</div>';
   document.getElementById('hintBtn').addEventListener('click',function(){document.getElementById('hintBox').classList.toggle('open');});
+  updateNextBtn();
 }
+
+/* Nut "Bai tiep theo": chi hien khi bai hien tai da AC het test. */
+var nextBtn=document.getElementById('nextBtn');
+function updateNextBtn(){ if(nextBtn) nextBtn.hidden=!solved[current]; }
+if(nextBtn) nextBtn.addEventListener('click',function(){
+  var n=PROBLEMS.length, nxt=-1;
+  for(var k=1;k<=n;k++){ var j=(current+k)%n; if(!solved[j]){ nxt=j; break; } }
+  selectProblem(nxt===-1 ? (current+1)%n : nxt);
+});
+
 function selectProblem(i){
   codes[current]=codeEl.value;
   current=i;
@@ -1336,6 +1394,7 @@ function selectProblem(i){
   outEl.textContent='Chưa chạy lần nào cho bài này. Bấm “Chạy thử” để test với input mẫu.';
   renderNav();renderProblem();updateLines();
   saveProgress(true);
+  cardEl.scrollTop=0;
   cardEl.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
@@ -1478,7 +1537,7 @@ document.getElementById('submitBtn').addEventListener('click',async function(){
     if(allAC){
       solved[current]=true;
       bannerEl.className='verdict-banner show ac';
-      bannerEl.textContent='🎉 ACCEPTED — Đúng hết '+p.tests.length+'/'+p.tests.length+' test! Bài này xong, qua bài tiếp theo nhé.';
+      bannerEl.textContent='🎉 ACCEPTED — Đúng hết '+p.tests.length+'/'+p.tests.length+' test! Bấm “Bài tiếp theo →” để qua bài mới nhé.';
       outEl.textContent='✅ AC — toàn bộ testcase đều khớp đáp án.';
     }else{
       bannerEl.className='verdict-banner show wa';
