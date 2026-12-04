@@ -99,3 +99,8 @@ kèm repo này.
   bảng testcase, gợi ý) và editor bên phải — để vừa đọc đề vừa code
   mà không phải đóng modal. Đổi bài trong lúc modal đang mở thì cột đề
   bài và tiêu đề modal tự cập nhật theo.
+
+- **Sửa Esc trong modal (2026-12-05):** nhấn Esc khi bảng gợi ý code
+  đang mở chỉ tắt bảng gợi ý (không thoát modal nữa); nhấn Esc lần
+  nữa mới đóng modal. Lỗi do phím Esc lan từ ô code lên bộ lắng nghe
+  của modal. Sửa tương tự cho ô Tìm kiếm trong editor.
