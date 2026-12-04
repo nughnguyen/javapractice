@@ -18,38 +18,38 @@ var DSA_LESSONS = [
 },
 {
  id:"DSA-L3", phase:2,
- summary:"Lý thuyết DSA 3 · Two Pointers — hai con trỏ trên mảng đã sắp xếp",
+ summary:"Lý thuyết DSA 8 · Two Pointers — hai con trỏ trên mảng đã sắp xếp",
  body:"<p>Two Pointers dùng hai con trỏ chạy trên mảng (thường đã sắp xếp) thay vì hai vòng for lồng nhau, giảm O(n²) xuống O(n). Ba mẫu hay gặp: cặp có tổng bằng S, hai đầu dồn vào giữa, và cửa sổ trượt.</p><pre class=\"sample\">Arrays.sort(a);\nint l = 0, r = n - 1;\nwhile (l &lt; r) {\n    long sum = (long) a[l] + a[r];\n    if (sum == S) { /* tim thay cap */ l++; r--; }\n    else if (sum &lt; S) l++;   // tong nho qua: tang dau trai\n    else r--;                // tong lon qua: giam dau phai\n}</pre><p>Vì sao đúng: mảng đã sắp xếp nên khi tổng nhỏ hơn S, mọi cặp dùng đầu trái hiện tại đều nhỏ hơn S — tăng l là an toàn; ngược lại giảm r. Muốn cặp có hiệu nhỏ nhất thì ghi lại cặp mỗi lần tổng bằng S rồi dồn cả hai đầu vào trong. Nhớ ép <code>long</code> khi cộng hai số int để khỏi tràn.</p>"
 },
 {
  id:"DSA-L4", phase:2,
- summary:"Lý thuyết DSA 4 · Sliding Window + Prefix Sum — tổng đoạn trong O(1)",
+ summary:"Lý thuyết DSA 9 · Sliding Window + Prefix Sum — tổng đoạn trong O(1)",
  body:"<p><strong>Prefix Sum:</strong> tiền tính mảng tổng dồn pre[i+1] = pre[i] + a[i] để tổng đoạn [l, r] chỉ còn một phép trừ: pre[r+1] - pre[l], O(1) mỗi truy vấn. Cẩn thận tràn int — dùng <code>long</code> cho mảng pre.</p><pre class=\"sample\">long[] pre = new long[n + 1];\nfor (int i = 0; i &lt; n; i++) pre[i + 1] = pre[i] + a[i];\n// tong doan [l, r] = pre[r + 1] - pre[l]\n// cua so co dinh k: tong dau = sum(a[0..k-1])\n// roi tru a[i-k], cong a[i] moi buoc</pre><p><strong>Sliding Window:</strong> khi cần tổng lớn nhất của đoạn dài đúng k, tính tổng cửa sổ đầu tiên rồi “trượt” sang phải — mỗi bước chỉ trừ phần tử rời khỏi cửa sổ và cộng phần tử mới vào, O(n) thay vì O(n·k). Cửa sổ co giãn (độ dài thay đổi) dùng hai con trỏ l, r: mở rộng r, thu hẹp l khi vi phạm điều kiện.</p>"
 },
 {
  id:"DSA-L5", phase:1,
- summary:"Lý thuyết DSA 5 · LinkedList — danh sách liên kết",
+ summary:"Lý thuyết DSA 3 · LinkedList — danh sách liên kết",
  body:"<p>LinkedList là danh sách liên kết: mỗi phần tử (node) giữ giá trị và trỏ tới node tiếp theo. Thêm/xóa ở hai đầu là O(1), nhưng truy cập vị trí i phải đi từng node nên get(i) là O(n) — ngược với ArrayList (get O(1), chèn giữa O(n)).</p><pre class=\"sample\">LinkedList&lt;Integer&gt; ds = new LinkedList&lt;&gt;();\nds.addLast(3); ds.addFirst(1); ds.addLast(5); // [1, 3, 5]\nds.removeFirst();        // [3, 5]\nds.getFirst();           // 3 (peekFirst() khong nem loi khi rong)\nds.size();               // 2</pre><p>LinkedList cài đặt cả List và Deque nên có đủ addFirst/addLast/removeFirst/removeLast. Dùng khi bài toán thêm/xóa nhiều ở hai đầu (hàng đợi hai đầu, mô phỏng); chỉ cần truy cập ngẫu nhiên theo vị trí thì ArrayList nhanh hơn.</p>"
 },
 {
  id:"DSA-L6", phase:1,
- summary:"Lý thuyết DSA 6 · Stack, Queue, Deque — LIFO và FIFO",
+ summary:"Lý thuyết DSA 4 · Stack, Queue, Deque — LIFO và FIFO",
  body:"<p>Ba cấu trúc này khác nhau ở đầu nào được lấy ra: Stack LIFO (vào sau ra trước), Queue FIFO (vào trước ra trước), Deque lấy được cả hai đầu.</p><table><tr><th>Cấu trúc</th><th>Thêm</th><th>Lấy ra</th><th>Xem (không xóa)</th><th>Dùng khi</th></tr><tr><td>Stack</td><td>push(x)</td><td>pop()</td><td>peek()</td><td>khớp ngoặc, đảo ngược, DFS</td></tr><tr><td>Queue</td><td>offer(x)</td><td>poll()</td><td>peek()</td><td>hàng đợi, BFS</td></tr><tr><td>Deque</td><td>offerFirst / offerLast</td><td>pollFirst / pollLast</td><td>peekFirst / peekLast</td><td>cửa sổ trượt cực trị</td></tr></table><pre class=\"sample\">Deque&lt;Integer&gt; dq = new ArrayDeque&lt;&gt;(); // dung ArrayDeque thay Stack cu\ndq.offerLast(1); dq.offerFirst(0); // [0, 1]\ndq.pollFirst();                    // 0\n// nho: offer/poll tra null khi rong, con add/remove thi nem exception</pre><p>Trong Java hiện đại, Stack là class cũ (đồng bộ, chậm) — nên dùng ArrayDeque làm stack (push = offerFirst, pop = pollFirst). Queue thường tạo bằng <code>new LinkedList&lt;&gt;()</code> hoặc ArrayDeque.</p>"
 },
 
 {
  id:"DSA-L7", phase:1,
- summary:"Lý thuyết DSA 7 · PriorityQueue — hàng đợi ưu tiên (heap)",
+ summary:"Lý thuyết DSA 5 · PriorityQueue — hàng đợi ưu tiên (heap)",
  body:"<p>PriorityQueue là hàng đợi ưu tiên: phần tử “nhỏ nhất” (theo thứ tự tự nhiên hoặc Comparator) luôn ở đầu, lấy ra bằng poll(). Bên trong nó là heap nhị phân nên offer và poll đều O(log n), peek là O(1).</p><pre class=\"sample\">PriorityQueue&lt;Integer&gt; pq = new PriorityQueue&lt;&gt;(); // min-heap mac dinh\npq.offer(5); pq.offer(1); pq.offer(3);\npq.poll(); // 1 (nho nhat ra truoc)\nPriorityQueue&lt;Integer&gt; max = new PriorityQueue&lt;&gt;(Collections.reverseOrder());\nmax.offer(5); max.offer(1); max.poll(); // 5</pre><p>Ứng dụng số 1 là Top-K: giữ một min-heap cỡ k chứa k phần tử lớn nhất — phần tử mới lớn hơn đầu heap thì thay vào, cuối cùng heap chính là đáp án, O(n log k). Nhớ: PriorityQueue KHÔNG duyệt theo thứ tự — chỉ poll() mới ra đúng thứ tự, in trực tiếp pq sẽ thấy thứ tự lộn xộn.</p>"
 },
 {
  id:"DSA-L8", phase:1,
- summary:"Lý thuyết DSA 8 · HashMap và HashSet — tra cứu O(1)",
+ summary:"Lý thuyết DSA 6 · HashMap và HashSet — tra cứu O(1)",
  body:"<p>HashMap lưu cặp khóa → giá trị, HashSet chỉ lưu giá trị phân biệt; cả hai tra cứu/add/remove trung bình O(1) nhờ hàm băm. Muốn đếm tần suất thì mẫu getOrDefault là ngắn nhất.</p><pre class=\"sample\">HashMap&lt;String, Integer&gt; dem = new HashMap&lt;&gt;();\ndem.put(x, dem.getOrDefault(x, 0) + 1); // dem tan suat\ndem.containsKey(k); dem.get(k); dem.keySet();\nHashSet&lt;Integer&gt; s = new HashSet&lt;&gt;();\ns.add(5); s.contains(5); // true; s.size() = so phan biet</pre><p>Hai lưu ý quan trọng: (1) thứ tự duyệt HashMap/HashSet là KHÔNG đảm bảo — cần thứ tự thì dùng TreeMap/TreeSet hoặc LinkedHashMap; (2) key phải là kiểu có hashCode/equals đúng (String, Integer dùng được ngay; class tự định nghĩa thì phải tự viết hai hàm này).</p>"
 },
 {
  id:"DSA-L9", phase:1,
- summary:"Lý thuyết DSA 9 · TreeMap và TreeSet — dữ liệu có thứ tự",
+ summary:"Lý thuyết DSA 7 · TreeMap và TreeSet — dữ liệu có thứ tự",
  body:"<p>TreeMap và TreeSet giữ dữ liệu luôn có thứ tự (cây đỏ-đen, Red-Black Tree): mọi thao tác add/remove/contains đều O(log n), duyệt ra là thứ tự tăng dần. Đây là điểm khác lớn nhất với họ Hash (O(1) nhưng không có thứ tự).</p><pre class=\"sample\">TreeMap&lt;Integer, String&gt; m = new TreeMap&lt;&gt;();\nm.put(3, \"c\"); m.put(1, \"a\"); // duyet: 1, 3\nm.firstKey(); m.lastKey(); m.floorKey(2); // 1\nTreeSet&lt;Integer&gt; s = new TreeSet&lt;&gt;();\ns.add(5); s.add(2); s.first(); // 2, s.last(); // 5</pre><p>Khi nào dùng Tree? Cần in ra theo thứ tự, cần khóa nhỏ nhất/lớn nhất, hoặc cần “phần tử lớn nhất mà ≤ x” (floor) — ví dụ đếm tần suất rồi in theo giá trị tăng dần. Chỉ cần tra cứu nhanh mà không cần thứ tự thì Hash nhanh hơn.</p>"
 },
 {
