@@ -150,11 +150,23 @@ details.chapter-group .chapter-count{font-weight:400}
 .side-nav .phase-badge{font-size:11px;padding:6px 10px}
 .side-nav .dash-actions{padding:12px 16px}
 .side-nav .dash-actions .btn{width:100%}
-/* === Kieu bai viet W3Schools cho chi tiet tung bai hoc === */
-/* Mot cot duy nhat: de bai o tren, trinh soan code (Try it Yourself) o duoi, cuon trong cot chinh. */
-.app-main{overflow-y:auto}
-.app-main .layout{grid-template-columns:1fr;height:auto;align-items:start}
-.app-main .layout .card{max-height:none;overflow:visible}
+/* === Bo cuc chinh hop ly: de bai trai, editor phai (luon thay duoc khi code) === */
+.app-main{overflow:hidden}
+.app-main .layout{grid-template-columns:5fr 7fr;height:100%;align-items:stretch}
+.app-main .layout .card{max-height:100%;overflow-y:auto}
+.app-main .layout.lesson-mode{grid-template-columns:1fr}
+/* Tab giai doan trong sidebar: 1 giai doan mot luc, dinh tren khi cuon danh sach. */
+.phase-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:2}
+.phase-tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:700;padding:11px 2px;cursor:pointer;border-bottom:3px solid transparent}
+.phase-tabs button:hover{color:var(--ink)}
+.phase-tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+.phase-tabs button span{font-weight:600;color:var(--muted);font-size:11px}
+.phase-tabs button.on span{color:var(--accent)}
+@media (max-width:900px){
+  .app-main{overflow-y:auto}
+  .app-main .layout{grid-template-columns:1fr;height:auto;align-items:start}
+  .app-main .layout .card{max-height:none;overflow:visible}
+}
 #problemCard{border:0;box-shadow:none}
 #problemCard h2{font-size:34px;line-height:1.2;margin-bottom:6px}
 #problemCard .meta{margin:8px 0 4px}
@@ -308,11 +320,6 @@ details.chapter-group .chapter-count{font-size:12px;color:var(--muted);font-weig
 <div class="wrap">
   <header class="w3-topbar">
     <a class="w3-logo" href="#">☕ Java OJ <span>Lộ trình CSE201</span></a>
-    <nav class="w3-nav">
-      <a href="#phase1">Giai đoạn 1</a>
-      <a href="#phase2">Giai đoạn 2</a>
-      <a href="#phase3">Giai đoạn 3</a>
-    </nav>
     <div class="w3-search"><input id="globalSearch" type="search" placeholder="🔍 Tìm bài học…" aria-label="Tìm bài học"></div>
     <div class="w3-right">
       <span class="w3-progress"><b id="solvedCount">0/76</b> Bài đã AC</span>
@@ -327,6 +334,11 @@ details.chapter-group .chapter-count{font-size:12px;color:var(--muted);font-weig
     <span class="hint" id="continueHint"></span>
   </div>
   <div class="progress"><i id="progressBar"></i></div>
+  <div class="phase-tabs" id="phaseTabs" role="tablist" aria-label="Chọn giai đoạn">
+    <button type="button" data-phase="1" class="on">① Cú pháp <span id="tabCount1"></span></button>
+    <button type="button" data-phase="2">② Vấn đề <span id="tabCount2"></span></button>
+    <button type="button" data-phase="3">③ Đề thi <span id="tabCount3"></span></button>
+  </div>
 
   <section class="phase" id="phase1">
     <div class="phase-head">
@@ -1038,6 +1050,8 @@ function showLesson(idx){
   var L = LESSONS[idx];
   var ed = document.querySelector('.editor-card');
   if(ed) ed.style.display = 'none';
+  var lay = document.querySelector('.app-main .layout');
+  if(lay) lay.classList.add('lesson-mode');
   cardEl.innerHTML = lessonNavHTML() + '<h2>' + esc(L.title) + '</h2>' + '<div class="lesson-article">' + L.body + '</div>' + lessonNavHTML().replace('class="lesson-nav"', 'class="lesson-nav" style="margin:18px 0 0"');
   Array.prototype.forEach.call(document.querySelectorAll('.lesson-link'), function(b){ b.classList.remove('active'); });
   var btn = document.querySelector('.lesson-link[data-li="'+idx+'"]');
@@ -1061,6 +1075,8 @@ function showLesson(idx){
   var dc=document.querySelector('.dash-cards'), da=document.querySelector('.dash-actions');
   if(dc) side.appendChild(dc);
   if(da) side.appendChild(da);
+  var pt=document.getElementById('phaseTabs');
+  if(pt) side.appendChild(pt);
   [p1,p2,p3].forEach(function(s){ if(s) side.appendChild(s); });
   if(howto) side.appendChild(howto);
   if(layout) main.appendChild(layout);
@@ -1407,6 +1423,11 @@ function wireNavControls(){
       if(inp) inp.value=gs.value;
     });
     renderNav();
+    /* Tim thay ket qua o giai doan khac thi tu chuyen tab sang giai doan do. */
+    var counts=[1,2,3].map(function(ph){ return document.querySelectorAll('#navPhase'+ph+' .pill').length; });
+    if(counts[currentPhase-1]===0){
+      for(var k=0;k<3;k++){ if(counts[k]>0){ showPhase(k+1); break; } }
+    }
   });
   var blocks=document.querySelectorAll('.nav-controls');
   Array.prototype.forEach.call(blocks,function(block){
@@ -1498,6 +1519,9 @@ function renderNav(){
   document.getElementById('p1Count').textContent='Đã AC '+done1+'/'+total1+' bài cú pháp';
   document.getElementById('p2Count').textContent='Đã AC '+done2+'/'+total2+' bài giải quyết vấn đề';
   if(document.getElementById('p3Count')) document.getElementById('p3Count').textContent='Đã AC '+done3+'/'+total3+' câu đề thi';
+  var t1=document.getElementById('tabCount1'); if(t1) t1.textContent=done1+'/'+total1;
+  var t2=document.getElementById('tabCount2'); if(t2) t2.textContent=done2+'/'+total2;
+  var t3=document.getElementById('tabCount3'); if(t3) t3.textContent=done3+'/'+total3;
   setPhaseCard(1,done1,total1); setPhaseCard(2,done2,total2); setPhaseCard(3,done3,total3);
   var hintEl=document.getElementById('continueHint');
   if(hintEl){
@@ -1546,12 +1570,32 @@ function updateNextBtn(){
   Array.prototype.forEach.call(document.querySelectorAll('.next-btn'),function(b){ b.hidden=!solved[current]; });
 }
 
+/* Tab giai doan trong sidebar: chi hien 1 giai doan mot luc cho danh sach ngan, de tim. */
+var currentPhase = 1;
+function showPhase(n){
+  currentPhase = n;
+  [1,2,3].forEach(function(k){
+    var s = document.getElementById('phase'+k);
+    if(s) s.style.display = (k===n ? '' : 'none');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#phaseTabs button'), function(b){
+    b.classList.toggle('on', +b.getAttribute('data-phase')===n);
+  });
+  var side = document.getElementById('sideNav');
+  if(side) side.scrollTop = 0;
+}
+Array.prototype.forEach.call(document.querySelectorAll('#phaseTabs button'), function(b){
+  b.addEventListener('click', function(){ showPhase(+b.getAttribute('data-phase')); });
+});
+
 function selectProblem(i){
   codes[current]=codeEl.value;
   current=i;
   currentLesson=-1;
   var ed=document.querySelector('.editor-card'); if(ed) ed.style.display='';
+  var lay=document.querySelector('.app-main .layout'); if(lay) lay.classList.remove('lesson-mode');
   Array.prototype.forEach.call(document.querySelectorAll('.lesson-link'),function(b){ b.classList.remove('active'); });
+  showPhase(PROBLEMS[i].phase);
   codeEl.value=codes[i];
   histReset();
   customInEl.value=PROBLEMS[i].sampleIn;
@@ -2105,7 +2149,7 @@ loadProgress();
 codeEl.value=codes[current];
 histReset();
 customInEl.value=PROBLEMS[current].sampleIn;
-renderNav();renderProblem();updateLines();
+renderNav();renderProblem();updateLines();showPhase(PROBLEMS[current].phase);
 </script>
 </body>
 </html>

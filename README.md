@@ -69,3 +69,13 @@ kèm repo này.
   bấm vào thì nội dung bài hiện ở màn hình chính (có nút Bài trước /
   Bài tiếp theo để lật bài lý thuyết), khung editor ẩn đi vì bài lý
   thuyết không cần chạy code; bấm sang bài tập thì editor hiện lại.
+
+- **Thiết kế lại giao diện cho hợp lý (2026-12-04):** sidebar chỉ hiện 1
+  giai đoạn một lúc qua 3 tab dính trên đầu (① Cú pháp / ② Vấn đề /
+  ③ Đề thi, kèm số bài đã AC từng giai đoạn) thay vì danh sách dài
+  101 mục; bấm bài ở giai đoạn nào thì tab tự chuyển sang giai đoạn đó,
+  tìm kiếm thấy kết quả ở giai đoạn khác cũng tự chuyển tab. Màn hình
+  chính trở lại dạng 2 cột: đề bài bên trái, editor bên phải luôn nhìn
+  thấy khi code (không phải cuộn qua hết đề mới tới chỗ code); xem bài
+  lý thuyết thì đề bài chiếm trọn chiều rộng, editor ẩn đi. Link giai
+  đoạn thừa ở thanh trên cùng đã bỏ.
