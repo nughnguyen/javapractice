@@ -393,6 +393,7 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
       </div>
       <div class="ide-toolbar">
         <button class="btn" id="formatBtn" type="button" title="Tự động thụt lề lại (Ctrl+S)">✨ Format</button>
+        <button class="btn ghost" id="importBtn" type="button" title="Thêm import còn thiếu cho các class đã dùng (Ctrl+Shift+O)">＋ Import</button>
         <button class="btn" id="findBtn" type="button" title="Tìm / thay thế (Ctrl+F)">🔍 Tìm</button>
         <span class="sep"></span>
         <span class="lbl">Cỡ chữ</span>
@@ -924,6 +925,7 @@ codeEl.addEventListener('keydown',function(e){
     codeEl.setRangeText(nl2,ls2,le2,'end'); codeEl.selectionStart=ls2; codeEl.selectionEnd=ls2+nl2.length;
     codes[current]=codeEl.value; updateLines(); return;
   }
+  if((e.ctrlKey||e.metaKey)&&(e.shiftKey)&&(e.key==='O'||e.key==='o')){ e.preventDefault(); acImportMissing(); return; }
   if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S')){ e.preventDefault(); document.getElementById('formatBtn').click(); return; }
   if((e.ctrlKey||e.metaKey)&&(e.key==='f'||e.key==='F')){ e.preventDefault(); openFind(); return; }
   if(e.key==='Enter'){
@@ -1335,30 +1337,94 @@ var acPopupEl=document.getElementById('acPopup');
 var acItems=[], acIndex=0, acOpen=false, acStart=0, acWord='';
 var AC_SNIPPETS=[
  {label:'main', detail:'public static void main(...)', insert:'public static void main(String[] args) {\n    |\n}'},
+ {label:'psvm', detail:'public static void main(...)', insert:'public static void main(String[] args) {\n    |\n}'},
  {label:'sout', detail:'System.out.println(...)', insert:'System.out.println(|);'},
  {label:'soutf', detail:'in so thap phan 1 chu so', insert:'System.out.println(String.format("%.1f", |));'},
+ {label:'print', detail:'System.out.print(...)', insert:'System.out.print(|);'},
  {label:'fori', detail:'for i = 0 .. n-1', insert:'for (int i = 0; i < |; i++) {\n    \n}'},
+ {label:'forj', detail:'for j = 0 .. m-1', insert:'for (int j = 0; j < |; j++) {\n    \n}'},
  {label:'fore', detail:'for-each', insert:'for (int x : |) {\n    \n}'},
  {label:'while', detail:'vong lap while', insert:'while (|) {\n    \n}'},
+ {label:'dowhile', detail:'do { } while', insert:'do {\n    |\n} while ();'},
  {label:'if', detail:'cau lenh if', insert:'if (|) {\n    \n}'},
+ {label:'ife', detail:'if ... else', insert:'if (|) {\n    \n} else {\n    \n}'},
+ {label:'elseif', detail:'else if', insert:'else if (|) {\n    \n}'},
+ {label:'switch', detail:'switch ... case', insert:'switch (|) {\n    case 1:\n        break;\n    default:\n        break;\n}'},
+ {label:'trycatch', detail:'try { } catch', insert:'try {\n    |\n} catch (Exception e) {\n    e.printStackTrace();\n}'},
  {label:'class', detail:'khai bao class', insert:'class | {\n    \n}'},
+ {label:'method', detail:'ham static tra ve int', insert:'static int |(int n) {\n    return 0;\n}'},
+ {label:'constructor', detail:'ham khoi tao', insert:'public |() {\n    \n}'},
+ {label:'getter', detail:'getter cho truong x', insert:'public int getX() {\n    return |;\n}'},
+ {label:'setter', detail:'setter cho truong x', insert:'public void setX(int x) {\n    this.x = |;\n}'},
+ {label:'tostring', detail:'toString()', insert:'@Override\npublic String toString() {\n    return |;\n}'},
  {label:'scanner', detail:'Scanner doc du lieu', insert:'Scanner sc = new Scanner(System.in);\nint n = sc.nextInt();\n|'},
+ {label:'readarray', detail:'doc mang n so', insert:'int n = sc.nextInt();\nint[] a = new int[n];\nfor (int i = 0; i < n; i++) a[i] = sc.nextInt();\n|'},
+ {label:'printarray', detail:'in mang', insert:'for (int x : |) System.out.print(x + " ");\nSystem.out.println();'},
  {label:'arraylist', detail:'ArrayList<Integer>', insert:'ArrayList<Integer> | = new ArrayList<>();'},
  {label:'hashmap', detail:'HashMap<String, Integer>', insert:'HashMap<String, Integer> | = new HashMap<>();'},
+ {label:'hashset', detail:'HashSet<Integer>', insert:'HashSet<Integer> | = new HashSet<>();'},
  {label:'stack', detail:'Stack<Integer>', insert:'Stack<Integer> | = new Stack<>();'},
  {label:'queue', detail:'Queue<String>', insert:'Queue<String> | = new LinkedList<>();'},
  {label:'pq', detail:'PriorityQueue', insert:'PriorityQueue<Integer> | = new PriorityQueue<>();'},
+ {label:'pqmax', detail:'PriorityQueue max (lon nhat truoc)', insert:'PriorityQueue<Integer> | = new PriorityQueue<>(Collections.reverseOrder());'},
+ {label:'stringbuilder', detail:'StringBuilder', insert:'StringBuilder sb = new StringBuilder();\n|'},
  {label:'sort', detail:'sap xep tang dan', insert:'Collections.sort(|);'},
- {label:'binsearch', detail:'binary search co ban', insert:'int lo = 0, hi = n - 1;\nwhile (lo <= hi) {\n    int mid = lo + (hi - lo) / 2;\n    if (a[mid] == |) break;\n    else if (a[mid] < |) lo = mid + 1;\n    else hi = mid - 1;\n}'}
+ {label:'sortdesc', detail:'sap xep giam dan', insert:'Collections.sort(|, Collections.reverseOrder());'},
+ {label:'sortarr', detail:'sap xep mang', insert:'Arrays.sort(|);'},
+ {label:'binsearch', detail:'binary search co ban', insert:'int lo = 0, hi = n - 1;\nwhile (lo <= hi) {\n    int mid = lo + (hi - lo) / 2;\n    if (a[mid] == |) break;\n    else if (a[mid] < |) lo = mid + 1;\n    else hi = mid - 1;\n}'},
+ {label:'gcd', detail:'UCLN (Euclid)', insert:'static int gcd(int a, int b) {\n    return b == 0 ? a : gcd(b, a % b);\n}\n|'},
+ {label:'bfs', detail:'BFS tren do thi (Queue)', insert:'Queue<Integer> q = new LinkedList<>();\nboolean[] vis = new boolean[n];\nq.offer(|);\nvis[0] = true;\nwhile (!q.isEmpty()) {\n    int u = q.poll();\n    for (int v : adj[u]) if (!vis[v]) { vis[v] = true; q.offer(v); }\n}'},
+ {label:'dfs', detail:'DFS de quy', insert:'static void dfs(int u, boolean[] vis, List<Integer>[] adj) {\n    vis[u] = true;\n    for (int v : adj[u]) if (!vis[v]) dfs(v, vis, adj);\n}\n|'},
+ {label:'prefixsum', detail:'mang tong tien to', insert:'long[] pre = new long[n + 1];\nfor (int i = 0; i < n; i++) pre[i + 1] = pre[i] + a[i];\n|'},
+ {label:'slidingwindow', detail:'cua so truot co dinh k', insert:'long sum = 0;\nfor (int i = 0; i < k; i++) sum += a[i];\nlong best = sum;\nfor (int i = k; i < n; i++) {\n    sum += a[i] - a[i - k];\n    best = Math.max(best, sum);\n}\n|'},
+ {label:'import', detail:'import java.util.*', insert:'import java.util.*;\n|'},
+ {label:'importall', detail:'import tat ca thu vien hay dung', insert:'import java.util.*;\nimport java.io.*;\nimport java.math.*;\n|'}
 ];
-var AC_KEYWORDS=['public','private','protected','static','final','void','int','long','double','float','char','boolean','String','return','new','this','true','false','null','class','interface','import','package','extends','implements','if','else','for','while','do','switch','case','break','continue','try','catch','System','Scanner','ArrayList','HashMap','HashSet','TreeMap','LinkedList','Stack','Queue','PriorityQueue','Collections','Math','Arrays','StringBuilder'];
+var AC_KEYWORDS=['public','private','protected','static','final','abstract','void','int','long','double','float','char','boolean','byte','short','String','Object','return','new','this','super','true','false','null','class','interface','enum','import','package','extends','implements','instanceof','if','else','for','while','do','switch','case','default','break','continue','try','catch','finally','throw','throws','synchronized','volatile','transient','native','strictfp','assert','var','record','sealed','permits','System','Scanner','ArrayList','LinkedList','HashMap','TreeMap','LinkedHashMap','HashSet','TreeSet','LinkedHashSet','Stack','Queue','Deque','ArrayDeque','PriorityQueue','List','Map','Set','Collection','Iterator','Comparator','Comparable','Collections','Math','Arrays','StringBuilder','StringBuffer','BigInteger','BigDecimal','LocalDate','LocalDateTime','LocalTime','File','BufferedReader','BufferedWriter','PrintWriter','FileReader','FileWriter','IOException','FileNotFoundException','Exception','RuntimeException','Thread','Runnable','StringJoiner','Optional','Stream','Collectors','Random','Pattern','Matcher','Date','Calendar','Objects','Integer','Long','Double','Character','Boolean','Byte','Short','Float'];
 var AC_DOT={
- 'System':['out','err'],
+ 'System':['out','err','in','exit','currentTimeMillis','nanoTime','gc'],
  'System.out':['println','print','printf'],
- 'sc':['nextInt','nextLong','nextDouble','next','nextLine','hasNext','close'],
- 'scanner':['nextInt','nextLong','nextDouble','next','nextLine','hasNext','close']
+ 'System.err':['println','print'],
+ 'String':['length','charAt','substring','indexOf','lastIndexOf','contains','equals','equalsIgnoreCase','toLowerCase','toUpperCase','trim','strip','split','replace','replaceAll','startsWith','endsWith','isEmpty','isBlank','valueOf','format','join','repeat','compareTo'],
+ 'Math':['abs','max','min','sqrt','pow','cbrt','ceil','floor','round','random','log','log10','exp','sin','cos','tan','PI','E'],
+ 'Arrays':['sort','binarySearch','fill','copyOf','copyOfRange','toString','asList','equals','stream','deepToString'],
+ 'Collections':['sort','reverse','shuffle','max','min','binarySearch','frequency','swap','fill','rotate','unmodifiableList'],modifiableList'],
+ 'Integer':['parseInt','valueOf','toString','MAX_VALUE','MIN_VALUE','compare','sum'],
+ 'Long':['parseLong','valueOf','toString','MAX_VALUE','MIN_VALUE'],
+ 'Double':['parseDouble','valueOf','toString','MAX_VALUE','MIN_VALUE','isNaN'],
+ 'Character':['isDigit','isLetter','isUpperCase','isLowerCase','isWhitespace','toUpperCase','toLowerCase','digit'],
+ 'StringBuilder':['append','toString','length','reverse','insert','delete','deleteCharAt','charAt','setCharAt','setLength'],
+ 'StringBuffer':['append','toString','length','reverse','insert','delete','charAt'],
+ 'Scanner':['nextInt','nextLong','nextDouble','next','nextLine','hasNext','hasNextInt','close','useDelimiter'],
+ 'sc':['nextInt','nextLong','nextDouble','next','nextLine','hasNext','hasNextInt','close'],
+ 'List':['add','get','set','remove','size','contains','indexOf','isEmpty','clear','addAll','removeAll','sort','subList','toArray'],
+ 'ArrayList':['add','get','set','remove','size','contains','indexOf','isEmpty','clear','addAll','sort'],
+ 'LinkedList':['add','get','set','remove','size','contains','isEmpty','clear','addFirst','addLast','removeFirst','removeLast','peekFirst','peekLast'],
+ 'Map':['put','get','remove','containsKey','containsValue','keySet','values','entrySet','size','isEmpty','clear','getOrDefault','putIfAbsent','computeIfAbsent'],
+ 'HashMap':['put','get','remove','containsKey','containsValue','keySet','values','entrySet','size','isEmpty','clear','getOrDefault','putIfAbsent'],
+ 'TreeMap':['put','get','remove','containsKey','keySet','values','entrySet','size','firstKey','lastKey','floorKey','ceilingKey'],
+ 'Set':['add','remove','contains','size','isEmpty','clear','addAll','retainAll'],
+ 'HashSet':['add','remove','contains','size','isEmpty','clear'],
+ 'TreeSet':['add','remove','contains','size','isEmpty','clear','first','last','floor','ceiling'],
+ 'Stack':['push','pop','peek','isEmpty','size','search'],
+ 'Queue':['offer','poll','peek','add','remove','element','size','isEmpty'],
+ 'Deque':['offerFirst','offerLast','pollFirst','pollLast','peekFirst','peekLast','push','pop','size','isEmpty'],
+ 'PriorityQueue':['offer','poll','peek','add','remove','size','isEmpty','contains'],
+ 'BigInteger':['add','subtract','multiply','divide','mod','pow','gcd','compareTo','toString','valueOf','ZERO','ONE','TEN'],
+ 'BigDecimal':['add','subtract','multiply','divide','compareTo','toString','valueOf','setScale','ZERO','ONE'],
+ 'LocalDate':['now','of','parse','plusDays','minusDays','getYear','getMonth','getDayOfMonth','isBefore','isAfter','toString'],
+ 'File':['exists','isFile','isDirectory','list','listFiles','getName','getPath','length','delete','mkdir'],
+ 'BufferedReader':['readLine','read','close','ready'],
+ 'PrintWriter':['println','print','printf','close','flush'],
+ 'Random':['nextInt','nextLong','nextDouble','nextBoolean','nextFloat'],
+ 'Pattern':['compile','matcher','matches','split'],
+ 'Matcher':['find','matches','group','replaceAll'],
+ 'Objects':['equals','hash','toString','requireNonNull','isNull','nonNull'],
+ 'Stream':['map','filter','sorted','collect','forEach','count','reduce','findFirst','toArray']
 };
-var AC_DOT_DEFAULT=['add','get','set','remove','size','contains','isEmpty','clear','sort','push','pop','peek','offer','poll'];
+var AC_DOT_DEFAULT=['add','get','set','remove','size','contains','isEmpty','clear','sort','push','pop','peek','offer','poll','toString','length','append'];
+/* class -> import tu dong them khi chen goi y / bam nut + Import */
+var AC_IMPORTS={'ArrayList':'java.util.ArrayList','LinkedList':'java.util.LinkedList','HashMap':'java.util.HashMap','TreeMap':'java.util.TreeMap','LinkedHashMap':'java.util.LinkedHashMap','HashSet':'java.util.HashSet','TreeSet':'java.util.TreeSet','LinkedHashSet':'java.util.LinkedHashSet','Stack':'java.util.Stack','Queue':'java.util.Queue','Deque':'java.util.Deque','ArrayDeque':'java.util.ArrayDeque','PriorityQueue':'java.util.PriorityQueue','List':'java.util.List','Map':'java.util.Map','Set':'java.util.Set','Collection':'java.util.Collection','Iterator':'java.util.Iterator','Comparator':'java.util.Comparator','Comparable':'java.lang.Comparable','Collections':'java.util.Collections','Arrays':'java.util.Arrays','Scanner':'java.util.Scanner','StringBuilder':'java.lang.StringBuilder','StringBuffer':'java.lang.StringBuffer','BigInteger':'java.math.BigInteger','BigDecimal':'java.math.BigDecimal','LocalDate':'java.time.LocalDate','LocalDateTime':'java.time.LocalDateTime','LocalTime':'java.time.LocalTime','File':'java.io.File','BufferedReader':'java.io.BufferedReader','BufferedWriter':'java.io.BufferedWriter','PrintWriter':'java.io.PrintWriter','FileReader':'java.io.FileReader','FileWriter':'java.io.FileWriter','IOException':'java.io.IOException','FileNotFoundException':'java.io.FileNotFoundException','InputStreamReader':'java.io.InputStreamReader','Random':'java.util.Random','Pattern':'java.util.regex.Pattern','Matcher':'java.util.regex.Matcher','StringJoiner':'java.util.StringJoiner','Optional':'java.util.Optional','Stream':'java.util.stream.Stream','Collectors':'java.util.stream.Collectors','Date':'java.util.Date','Calendar':'java.util.Calendar','Objects':'java.util.Objects'};
 function acWordInfo(){
   var before=codeEl.value.slice(0,codeEl.selectionStart);
   var m=before.match(/([A-Za-z_][A-Za-z0-9_$.]*)\.([A-Za-z_][A-Za-z0-9_$]*)?$/);
@@ -1366,6 +1432,69 @@ function acWordInfo(){
   var m2=before.match(/[A-Za-z_][A-Za-z0-9_$]*$/);
   if(!m2) return {dot:null, word:'', start:codeEl.selectionStart};
   return {dot:null, word:m2[0], start:codeEl.selectionStart-m2[0].length};
+}
+/* Doan kieu cua bien tu dong khai bao trong file, vd: ArrayList<Integer> ds = ... -> ds la ArrayList */
+function acVarType(name){
+  if(!name) return null;
+  var code=codeEl.value;
+  var re=new RegExp('([A-Za-z_][A-Za-z0-9_$.]*)\\s*(?:<[^>]*>)?\\s*(?:\\[\\])?\\s+'+name.replace(/\$/g,'\\$')+'\\s*(?:=|;|,)');
+  var m=code.match(re);
+  if(m) return m[1].replace(/<.*>/,'');
+  return null;
+}
+/* Bien + ham da khai bao trong file (de goi y ten bien/ham cua chinh anh) */
+function acDeclaredNames(){
+  var code=codeEl.value, out=[], seen={};
+  var add=function(n,kind){ if(n && !seen[n] && AC_KEYWORDS.indexOf(n)<0){ seen[n]=1; out.push({name:n, kind:kind}); } };
+  var re1=/\b(?:int|long|double|float|char|boolean|byte|short|String|var|[A-Z][A-Za-z0-9_]*(?:<[^>]*>)?(?:\[\])?)\s+([A-Za-z_][A-Za-z0-9_$]*)\s*(?:=|;|,|\))/g, m;
+  while((m=re1.exec(code))) add(m[1],'bien');
+  var re2=/(?:public|private|protected|static|final|synchronized|native|\s)+(?:void|int|long|double|float|char|boolean|String|[A-Z][A-Za-z0-9_]*(?:<[^>]*>)?(?:\[\])?)\s+([A-Za-z_][A-Za-z0-9_$]*)\s*\(/g;
+  while((m=re2.exec(code))) add(m[1],'ham');
+  var re3=/for\s*\(\s*(?:int|long|double|String|var)\s+([A-Za-z_][A-Za-z0-9_$]*)\s*:/g;
+  while((m=re3.exec(code))) add(m[1],'bien');
+  return out;
+}
+/* ---- Import nhanh ---- */
+function acImportPos(){
+  var lines=codeEl.value.split('\n'), pos=0, lastImportEnd=-1;
+  for(var i=0;i<lines.length;i++){
+    if(/^\s*package\s+[\w.]+\s*;/.test(lines[i])) pos+=lines[i].length+1;
+    else if(/^\s*import\s+[\w.*]+\s*;/.test(lines[i])){ pos+=lines[i].length+1; lastImportEnd=pos; }
+    else break;
+  }
+  return lastImportEnd>=0?lastImportEnd:pos;
+}
+function acMissingImports(text){
+  var code=codeEl.value, missing=[];
+  Object.keys(AC_IMPORTS).forEach(function(cls){
+    if(!new RegExp('\\b'+cls+'\\b').test(text)) return;
+    if(new RegExp('import\\s+'+AC_IMPORTS[cls].replace(/\./g,'\\.')+'\\s*;').test(code)) return;
+    if(/import\s+java\.util\.\*\s*;/.test(code) && AC_IMPORTS[cls].indexOf('java.util.')===0) return;
+    if(/import\s+java\.io\.\*\s*;/.test(code) && AC_IMPORTS[cls].indexOf('java.io.')===0) return;
+    if(/import\s+java\.math\.\*\s*;/.test(code) && AC_IMPORTS[cls].indexOf('java.math.')===0) return;
+    if(missing.indexOf(AC_IMPORTS[cls])<0) missing.push(AC_IMPORTS[cls]);
+  });
+  return missing;
+}
+function acInsertImports(list){
+  if(!list.length) return 0;
+  var pos=acImportPos();
+  var text=list.map(function(s){return 'import '+s+';';}).join('\n')+'\n';
+  codeEl.value=codeEl.value.slice(0,pos)+text+codeEl.value.slice(pos);
+  codes[current]=codeEl.value;
+  return text.length;
+}
+function acImportMissing(){
+  var missing=acMissingImports(codeEl.value);
+  var added=acInsertImports(missing);
+  updateLines();
+  var btn=document.getElementById('importBtn');
+  if(btn){
+    var old=btn.textContent;
+    btn.textContent= missing.length? ('Đã thêm '+missing.length+' import ✓') : 'Đã đủ import ✓';
+    setTimeout(function(){ btn.textContent=old; },1800);
+  }
+  return added;
 }
 function acCaretPos(){
   var mirror=document.createElement('div');
@@ -1385,19 +1514,27 @@ function acShow(force){
   if(!force && prefix.length<2){ acHide(); return; }
   var cands=[];
   if(info.dot){
-    var methods=AC_DOT[info.dot]||AC_DOT_DEFAULT;
+    var dotType=AC_DOT[info.dot]?info.dot:acVarType(info.dot);
+    var methods=AC_DOT[info.dot]||(dotType&&AC_DOT[dotType])||AC_DOT_DEFAULT;
     methods.forEach(function(m){
-      if(m.toLowerCase().indexOf(prefix)===0) cands.push({label:m, detail:info.dot+'.'+m+'()', insert:m});
+      if(m.toLowerCase().indexOf(prefix)===0) cands.push({label:m, detail:(dotType||info.dot)+'.'+m+'()', insert:m});
     });
   } else {
     AC_SNIPPETS.forEach(function(s){
       if(s.label.indexOf(prefix)===0) cands.push({label:s.label, detail:s.detail, insert:s.insert, snippet:true});
     });
     AC_KEYWORDS.forEach(function(k){
-      if(k.toLowerCase().indexOf(prefix)===0 && cands.every(function(c){return c.label!==k;})) cands.push({label:k, detail:'tu khoa / kieu', insert:k});
+      if(k.toLowerCase().indexOf(prefix)===0 && cands.every(function(c){return c.label!==k;})){
+        var imp=AC_IMPORTS[k]?(' · import '+AC_IMPORTS[k]):'';
+        cands.push({label:k, detail:'tu khoa / kieu'+imp, insert:k});
+      }
+    });
+    acDeclaredNames().forEach(function(d){
+      if(d.name.toLowerCase().indexOf(prefix)===0 && cands.every(function(c){return c.label!==d.name;}))
+        cands.push({label:d.name, detail:d.kind+' da khai bao trong file', insert:d.name});
     });
   }
-  cands=cands.slice(0,8);
+  cands=cands.slice(0,10);
   if(!cands.length){ acHide(); return; }
   acItems=cands; acIndex=0; acOpen=true; acStart=info.start; acWord=info.word||'';
   acPopupEl.innerHTML=cands.map(function(c,i){
@@ -1430,7 +1567,9 @@ function acAccept(){
   var caretOff=insert.indexOf('|');
   if(caretOff<0) caretOff=insert.length;
   insert=insert.replace('|','');
-  var s=acStart, e=codeEl.selectionStart;
+  /* Import nhanh: tu dong them import cho class trong doan chen vao */
+  var shift=acInsertImports(acMissingImports(insert+' '+c.label));
+  var s=acStart+shift, e=codeEl.selectionStart+shift;
   codeEl.setRangeText(insert,s,e,'end');
   var caretPos=s+caretOff;
   codeEl.selectionStart=codeEl.selectionEnd=caretPos;
@@ -1446,6 +1585,7 @@ document.getElementById('wideBtn').addEventListener('click',function(){
   var narrow=document.body.classList.toggle('narrow');
   this.textContent= narrow ? '⛶ Mở rộng' : '⛶ Thu hẹp';
 });
+document.getElementById('importBtn').addEventListener('click',function(){ acImportMissing(); codeEl.focus(); });
 codeEl.value=codes[0];
 customInEl.value=PROBLEMS[0].sampleIn;
 renderNav();renderProblem();updateLines();
