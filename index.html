@@ -149,8 +149,8 @@ footer{margin-top:22px;color:var(--muted);font-size:12.5px;text-align:center}
 <div class="wrap">
   <header class="hero">
     <div>
-      <h1>Java Online Judge<br><em>Lộ trình CSE201</em> theo 2 giai đoạn</h1>
-      <p>Trước hết <strong>giai đoạn 1</strong> luyện cú pháp cho chắc tay: viết code theo mẫu, điền chỗ trống, sửa lỗi cú pháp. Sau đó <strong>giai đoạn 2</strong> mới làm bài tập giải quyết vấn đề, xếp theo đúng thứ tự chương của giáo trình CSE201. Mọi bài đều được biên dịch và chạy thật trên máy chấm, đối chiếu toàn bộ testcase — đúng hết mới được AC.</p>
+      <h1>Java Online Judge<br><em>Lộ trình CSE201</em> theo 3 giai đoạn</h1>
+      <p>Trước hết <strong>giai đoạn 1</strong> luyện cú pháp cho chắc tay: viết code theo mẫu, điền chỗ trống, sửa lỗi cú pháp. Sau đó <strong>giai đoạn 2</strong> mới làm bài tập giải quyết vấn đề, xếp theo đúng thứ tự chương của giáo trình CSE201. Cuối cùng <strong>giai đoạn 3</strong> giải đề thi cuối kì thật (Quý 2 &amp; Quý 4, 2025–2026). Mọi bài đều được biên dịch và chạy thật trên máy chấm, đối chiếu toàn bộ testcase — đúng hết mới được AC.</p>
     </div>
     <div class="scoreboard">
       <div class="stat"><b id="solvedCount">0/24</b><span>Bài đã AC</span></div>
@@ -161,6 +161,7 @@ footer{margin-top:22px;color:var(--muted);font-size:12.5px;text-align:center}
   <div class="jumpbar">
     <a href="#phase1">⬇ Giai đoạn 1 · Luyện cú pháp</a>
     <a href="#phase2">⬇ Giai đoạn 2 · Giải quyết vấn đề (theo giáo trình)</a>
+    <a href="#phase3">⬇ Giai đoạn 3 · Giải đề thi (Cuối kì Quý 2 &amp; Quý 4)</a>
   </div>
 
   <section class="phase" id="phase1">
@@ -353,6 +354,27 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
     <nav class="problem-nav" id="navPhase2" aria-label="Bài giải quyết vấn đề"></nav>
   </section>
 
+  <section class="phase" id="phase3">
+    <div class="phase-head">
+      <span class="phase-badge p2">GIAI ĐOẠN 3</span>
+      <div>
+        <h2>Giải đề thi — Cuối kì CSE201</h2>
+        <p>Hai đề cuối kì thật (Quý 2 và Quý 4, năm học 2025–2026), mỗi đề 4 câu, 100 điểm, 120 phút. Làm từng câu như đi thi: đọc kỹ input/output, chú ý luật hòa (tie) ở câu Top-K — nếu điểm/GPA/lợi nhuận của người ở vị trí cắt còn có người khác cùng giá trị đó thì lấy tất cả. Phần <strong>Giữa kì</strong> đang để trống, chờ đề giữa kì rồi thêm vào.</p>
+      </div>
+      <span class="phase-count" id="p3Count"></span>
+    </div>
+
+    <details class="lesson">
+      <summary>Cách làm đề thi trên web này</summary>
+      <div class="lesson-body">
+        <p>Mỗi đề có 4 câu theo đúng thứ tự đề gốc: Câu 1 (30đ) thuật toán theo yêu cầu, Câu 2 (30đ) sắp xếp / Top-K, Câu 3 (20đ) sửa code có sẵn — chỉ sửa tối thiểu, đừng viết lại hết, Câu 4 (20đ) thiết kế cấu trúc dữ liệu. Bấm “Chấm bài” để chạy toàn bộ testcase của câu đó, test ẩn chỉ hiện sau khi chấm.</p>
+        <p>Hai bẫy hay mất điểm nhất: (1) tổng có thể tràn <code>int</code> — dùng <code>long</code>; (2) điểm thưởng / GPA phải tính theo đúng định nghĩa trong đề (điểm thưởng tính riêng từng giao dịch rồi mới cộng; GPA chỉ tính môn ≥ 50, xếp theo GPA gốc chưa làm tròn).</p>
+      </div>
+    </details>
+
+    <nav class="problem-nav" id="navPhase3" aria-label="Bài giải đề thi"></nav>
+  </section>
+
   <div class="layout">
     <section class="card" id="problemCard" aria-live="polite"></section>
 
@@ -429,6 +451,8 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
   </section>
   <footer>Máy chấm: Wandbox (OpenJDK 21) · Judge0 (OpenJDK 17) · Judge0 Extra (OpenJDK 14) — hệ thống tự chuyển máy khi một máy lỗi; cần có mạng khi bấm chạy/chấm. Tiến độ AC chỉ tính trong phiên đang mở.</footer>
 </div>
+<script src="exam-q2.js"></script>
+<script src="exam-q4.js"></script>
 <script>
 var CHAPTERS = {
   CH02:"Chương 2 · Java Toolkit for Algorithmic Problem Solving",
@@ -439,7 +463,9 @@ var CHAPTERS = {
   CH07:"Chương 7 · Sorting, Ordering and Selection",
   CH08:"Chương 8 · Searching",
   CH09:"Chương 9 · Nested & Composite Data Structures",
-  TONGHOP:"Tổng hợp cuối lộ trình"
+  TONGHOP:"Tổng hợp cuối lộ trình",
+  DE_Q2:"Đề cuối kì Quý 2 · CSE201 (2025–2026)",
+  DE_Q4:"Đề cuối kì Quý 4 · CSE201 (2025–2026)"
 };
 var PROBLEMS = [
 {
@@ -779,6 +805,10 @@ var PROBLEMS = [
 }
 ];
 
+/* Giai doan 3: 8 cau de thi cuoi ki (exam-q2.js, exam-q4.js). */
+if (typeof EXAM_Q2 !== 'undefined') PROBLEMS.push.apply(PROBLEMS, EXAM_Q2);
+if (typeof EXAM_Q4 !== 'undefined') PROBLEMS.push.apply(PROBLEMS, EXAM_Q4);
+
 var current = 0;
 var codes = {};
 var verdicts = {}; // problemIdx -> array of 'AC'|'WA'|'CE'|'RE'|null
@@ -789,6 +819,7 @@ PROBLEMS.forEach(function(p,i){ codes[i]=p.template; verdicts[i]=p.tests.map(fun
 
 var nav1El=document.getElementById('navPhase1');
 var nav2El=document.getElementById('navPhase2');
+var nav3El=document.getElementById('navPhase3');
 var cardEl=document.getElementById('problemCard');
 var codeEl=document.getElementById('code');
 var linenosEl=document.getElementById('linenos');
@@ -976,11 +1007,20 @@ function makePill(p,i){
   return b;
 }
 function renderNav(){
-  nav1El.innerHTML=''; nav2El.innerHTML='';
+  nav1El.innerHTML=''; nav2El.innerHTML=''; if(nav3El) nav3El.innerHTML='';
   var lastChapter=null;
-  var total1=0,total2=0,done1=0,done2=0;
+  var total1=0,total2=0,total3=0,done1=0,done2=0,done3=0;
   PROBLEMS.forEach(function(p,i){
     if(p.phase===1){ total1++; if(solved[i])done1++; nav1El.appendChild(makePill(p,i)); }
+    else if(p.phase===3){
+      total3++; if(solved[i])done3++;
+      if(p.chapter!==lastChapter){
+        lastChapter=p.chapter;
+        var lab3=document.createElement('div');lab3.className='chapter-label';lab3.textContent=CHAPTERS[p.chapter]||p.chapter;
+        nav3El.appendChild(lab3);
+      }
+      nav3El.appendChild(makePill(p,i));
+    }
     else{
       total2++; if(solved[i])done2++;
       if(p.chapter!==lastChapter){
@@ -997,6 +1037,7 @@ function renderNav(){
   document.getElementById('submitCount').textContent=submits;
   document.getElementById('p1Count').textContent='Đã AC '+done1+'/'+total1+' bài cú pháp';
   document.getElementById('p2Count').textContent='Đã AC '+done2+'/'+total2+' bài giải quyết vấn đề';
+  if(document.getElementById('p3Count')) document.getElementById('p3Count').textContent='Đã AC '+done3+'/'+total3+' câu đề thi';
 }
 function renderProblem(){
   var p=PROBLEMS[current];
@@ -1009,7 +1050,7 @@ function renderProblem(){
     var vcolor = v==='AC' ? 'var(--good)' : (v ? 'var(--bad)' : 'var(--muted)');
     return '<tr><td>'+(i+1)+(t.hidden?' (ẩn)':'')+'</td><td>'+inp+'</td><td>'+exp+'</td><td class="verdict" style="color:'+vcolor+'">'+vtxt+'</td></tr>';
   }).join('');
-  var phaseTag = p.phase===1 ? 'Giai đoạn 1 · Luyện cú pháp' : 'Giai đoạn 2 · '+(CHAPTERS[p.chapter]||'');
+  var phaseTag = p.phase===1 ? 'Giai đoạn 1 · Luyện cú pháp' : p.phase===3 ? 'Giai đoạn 3 · Giải đề thi · '+(CHAPTERS[p.chapter]||'') : 'Giai đoạn 2 · '+(CHAPTERS[p.chapter]||'');
   cardEl.innerHTML =
     '<h2>'+esc(p.title)+'</h2>'+
     '<div class="meta"><span class="tag">'+esc(phaseTag)+'</span><span class="tag">'+esc(p.kind)+'</span>'+p.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'<span class="tag">☕ Java</span></div>'+
