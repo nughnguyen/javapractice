@@ -61,3 +61,11 @@ kèm repo này.
   #f1f1f1), trình soạn code ở dưới như mục "Try it Yourself", cuộn trong
   cột chính. Nút "❮ Bài trước / Bài tiếp theo ❯" có ở cả đầu và cuối đề
   bài (nút "Bài tiếp theo" vẫn chỉ hiện sau khi AC hết testcase).
+
+- **Sidebar không còn dropdown (2026-12-04):** mọi nhóm chương (Giai đoạn 2)
+  và nhóm đề thi (Giai đoạn 3) giờ là tiêu đề chữ đậm, các bài liệt kê
+  phẳng bên dưới, bấm tên bài là màn hình chính hiện đề ngay. 25 bài lý
+  thuyết (13 bài viết sẵn + 12 bài DSA) cũng thành link trong sidebar —
+  bấm vào thì nội dung bài hiện ở màn hình chính (có nút Bài trước /
+  Bài tiếp theo để lật bài lý thuyết), khung editor ẩn đi vì bài lý
+  thuyết không cần chạy code; bấm sang bài tập thì editor hiện lại.

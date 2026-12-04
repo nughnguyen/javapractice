@@ -166,6 +166,15 @@ details.chapter-group .chapter-count{font-weight:400}
 .lesson-nav .btn{min-height:40px}
 .lesson-nav .btn.next{background:var(--accent);border-color:var(--accent);color:#fff}
 .lesson-nav .btn.next:hover{background:#059862}
+/* Bai ly thuyet: link trong sidebar, noi dung hien o man hinh chinh. */
+.side-nav .lesson-link{text-align:left;white-space:normal}
+.chapter-head{font-weight:800;font-size:14px;color:var(--ink);padding:12px 16px 4px}
+#problemCard .lesson-article table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+#problemCard .lesson-article th,#problemCard .lesson-article td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+#problemCard .lesson-article th{background:var(--surface2)}
+#problemCard .lesson-article pre{background:var(--surface2);border:0;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.5}
+#problemCard .lesson-article code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;background:var(--surface2);padding:1px 5px;border-radius:4px}
+#problemCard .lesson-article pre code{background:transparent;padding:0}
 .actions .btn.submit{background:#059862;border-color:#059862}
 .actions .btn.submit:hover{background:#048a56}
 .card{box-shadow:none}
@@ -987,15 +996,53 @@ if (typeof EXAM_2025 !== 'undefined') PROBLEMS.push.apply(PROBLEMS, EXAM_2025);
 if (typeof SYNTAX_EXTRA !== 'undefined') PROBLEMS.push.apply(PROBLEMS, SYNTAX_EXTRA);
 /* DSA bo sung: 12 bai cu phap + 12 bai ly thuyet (dsa-extra.js). */
 if (typeof DSA_PROBLEMS !== 'undefined') PROBLEMS.push.apply(PROBLEMS, DSA_PROBLEMS);
+/* Bai ly thuyet: KHONG dropdown trong sidebar — bam ten bai thi noi dung hien o man hinh chinh. */
+var LESSONS = [];
+function lessonLink(title, body){
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'pill lesson-link';
+  b.textContent = '📖 ' + title;
+  b._lt = {title: title, body: body};
+  b.addEventListener('click', function(){ showLesson(+b.getAttribute('data-li')); });
+  return b;
+}
 if (typeof DSA_LESSONS !== 'undefined') {
   DSA_LESSONS.forEach(function(L){
     var nav = document.getElementById(L.phase===1 ? 'navPhase1' : 'navPhase2');
     if(!nav) return;
-    var d = document.createElement('details');
-    d.className = 'lesson';
-    d.innerHTML = '<summary>'+L.summary+'</summary><div class="lesson-body">'+L.body+'</div>';
-    nav.parentNode.insertBefore(d, nav);
+    nav.parentNode.insertBefore(lessonLink(L.summary, L.body), nav);
   });
+}
+/* Cac bai ly thuyet viet san trong HTML (details.lesson) cung doi thanh link. */
+Array.prototype.forEach.call(document.querySelectorAll('details.lesson'), function(d){
+  var s = d.querySelector('summary');
+  var bd = d.querySelector('.lesson-body');
+  if(!s || !bd) return;
+  d.parentNode.replaceChild(lessonLink(s.textContent.trim(), bd.innerHTML), d);
+});
+/* Sap lai LESSONS theo thu tu hien thi trong sidebar (Giai doan 1 truoc, Giai doan 2 sau). */
+Array.prototype.forEach.call(document.querySelectorAll('.lesson-link'), function(b, i){
+  b.setAttribute('data-li', i);
+  LESSONS.push(b._lt);
+  delete b._lt;
+});
+/* Hien bai ly thuyet o man hinh chinh (an khung editor vi bai ly thuyet khong can chay code). */
+var currentLesson = -1;
+function lessonNavHTML(){
+  var prev = (currentLesson-1+LESSONS.length)%LESSONS.length, next = (currentLesson+1)%LESSONS.length;
+  return '<div class="lesson-nav"><button class="btn" type="button" onclick="showLesson('+prev+')">❮ Bài trước</button><button class="btn next" type="button" onclick="showLesson('+next+')">Bài tiếp theo ❯</button></div>';
+}
+function showLesson(idx){
+  currentLesson = idx;
+  var L = LESSONS[idx];
+  var ed = document.querySelector('.editor-card');
+  if(ed) ed.style.display = 'none';
+  cardEl.innerHTML = lessonNavHTML() + '<h2>' + esc(L.title) + '</h2>' + '<div class="lesson-article">' + L.body + '</div>' + lessonNavHTML().replace('class="lesson-nav"', 'class="lesson-nav" style="margin:18px 0 0"');
+  Array.prototype.forEach.call(document.querySelectorAll('.lesson-link'), function(b){ b.classList.remove('active'); });
+  var btn = document.querySelector('.lesson-link[data-li="'+idx+'"]');
+  if(btn) btn.classList.add('active');
+  cardEl.scrollIntoView({block:'start'});
 }
 
 /* ===== Giao dien web hoc tap: sidebar giao trinh + khung bai/editor, khong cuon trang ===== */
@@ -1415,15 +1462,13 @@ function renderNav(){
       chapters[ch].push(i);
     }
   });
-  chapterOrder.forEach(function(ch,ci){
-    var det=document.createElement('details'); det.className='chapter-group';
-    det.open = chapters[ch].indexOf(current)>=0 || ci===0;
-    var sum=document.createElement('summary');
+  chapterOrder.forEach(function(ch){
+    var lab=document.createElement('div');
+    lab.className='chapter-head';
     var cd=0; chapters[ch].forEach(function(i){ if(solved[i]) cd++; });
-    sum.innerHTML=esc(CHAPTERS[ch]||ch)+' <span class="chapter-count">'+cd+'/'+chapters[ch].length+' AC</span>';
-    det.appendChild(sum);
-    chapters[ch].forEach(function(i){ det.appendChild(makePill(PROBLEMS[i],i)); });
-    nav2El.appendChild(det);
+    lab.textContent=(CHAPTERS[ch]||ch)+' · '+cd+'/'+chapters[ch].length+' AC';
+    nav2El.appendChild(lab);
+    chapters[ch].forEach(function(i){ nav2El.appendChild(makePill(PROBLEMS[i],i)); });
   });
   /* Giai doan 3: gom de thi theo nam hoc, trong moi nam gom theo tung de (quy). */
   ['2024–2025','2025–2026'].forEach(function(yr){
@@ -1435,14 +1480,12 @@ function renderNav(){
     ylab.textContent='📅 Đề thi năm học '+yr+' · '+yd+'/'+yt+' AC';
     nav3El.appendChild(ylab);
     Object.keys(years[yr]).sort(function(a,b){ var qa=/Q(\d)/.exec(a), qb=/Q(\d)/.exec(b); return (qa?+qa[1]:99)-(qb?+qb[1]:99); }).forEach(function(ch){
-      var det3=document.createElement('details'); det3.className='chapter-group';
-      det3.open = years[yr][ch].indexOf(current)>=0;
-      var sum3=document.createElement('summary');
+      var lab3=document.createElement('div');
+      lab3.className='chapter-head';
       var cd3=0; years[yr][ch].forEach(function(i){ if(solved[i]) cd3++; });
-      sum3.innerHTML=esc(CHAPTERS[ch]||ch)+' <span class="chapter-count">'+cd3+'/'+years[yr][ch].length+' AC</span>';
-      det3.appendChild(sum3);
-      years[yr][ch].forEach(function(i){ det3.appendChild(makePill(PROBLEMS[i],i)); });
-      nav3El.appendChild(det3);
+      lab3.textContent=(CHAPTERS[ch]||ch)+' · '+cd3+'/'+years[yr][ch].length+' AC';
+      nav3El.appendChild(lab3);
+      years[yr][ch].forEach(function(i){ nav3El.appendChild(makePill(PROBLEMS[i],i)); });
     });
   });
   if(!shown1) navEmptyMsg(nav1El);
@@ -1506,6 +1549,9 @@ function updateNextBtn(){
 function selectProblem(i){
   codes[current]=codeEl.value;
   current=i;
+  currentLesson=-1;
+  var ed=document.querySelector('.editor-card'); if(ed) ed.style.display='';
+  Array.prototype.forEach.call(document.querySelectorAll('.lesson-link'),function(b){ b.classList.remove('active'); });
   codeEl.value=codes[i];
   histReset();
   customInEl.value=PROBLEMS[i].sampleIn;
