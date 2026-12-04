@@ -47,3 +47,17 @@ Dữ liệu 8 câu đề thi nằm ở `exam-q2.js` và `exam-q4.js`, được n
 `index.html` (mảng `PROBLEMS`). Lời giải tham khảo và ghi chú về các
 ví dụ đã tính lại nằm trong thư mục làm việc của tác giả, không commit
 kèm repo này.
+
+## 2026-12-04 — Bố cục bài học kiểu W3Schools (danh sách + chi tiết từng bài)
+
+- **Danh sách bài học (sidebar):** giống mục lục W3Schools — mỗi bài chỉ là
+  1 dòng link (✓ đã AC / ○ chưa làm + tên bài), không còn ô tìm kiếm riêng
+  từng giai đoạn, không còn chip lọc độ khó/trạng thái, không còn badge
+  loại bài/độ khó trên từng dòng. Tìm kiếm chung vẫn ở thanh topbar.
+  Bỏ luôn 3 thẻ tổng kết giai đoạn ở đầu sidebar (tiến độ từng giai đoạn
+  vẫn hiện ở tiêu đề mục + số liệu trên topbar).
+- **Chi tiết từng bài học:** giống trang bài viết W3Schools — 1 cột duy
+  nhất: đề bài ở trên (tiêu đề lớn 34px, chữ 16px, hộp ví dụ nền xám
+  #f1f1f1), trình soạn code ở dưới như mục "Try it Yourself", cuộn trong
+  cột chính. Nút "❮ Bài trước / Bài tiếp theo ❯" có ở cả đầu và cuối đề
+  bài (nút "Bài tiếp theo" vẫn chỉ hiện sau khi AC hết testcase).

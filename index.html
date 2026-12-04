@@ -128,6 +128,44 @@ body{height:100vh;overflow:hidden}
 .side-nav .pill:hover{background:var(--surface2)}
 .side-nav .pill.active{background:var(--accent);color:#fff}
 .side-nav .pill.active .kind{background:rgba(255,255,255,.22)}
+/* === Kieu muc luc W3Schools cho danh sach bai hoc === */
+/* Sidebar: link don, khong chip, khong badge, khong o tim kiem rieng. */
+.side-nav .problem-nav{display:block;margin:6px 0}
+.side-nav .pill{font-weight:400;font-size:15px;padding:8px 16px;gap:6px;line-height:1.35}
+.side-nav .pill .dot{display:none}
+.side-nav .pill .st-ok{color:var(--good)}
+.side-nav .pill.active .st-ok{color:#fff}
+.side-nav .pill .st-todo{color:var(--muted)}
+.side-nav .pill.active .st-todo{color:#fff}
+details.chapter-group{border:0;background:transparent;border-radius:0;margin:4px 0;padding:0;display:block}
+details.chapter-group summary{font-size:15px;font-weight:700;padding:8px 16px;min-height:0}
+details.chapter-group .chapter-count{font-weight:400}
+.side-nav .chapter-label{padding:10px 16px 2px;font-size:13px}
+.side-nav .lesson{margin:2px 0}
+.side-nav .lesson summary{padding:8px 16px}
+.side-nav .lesson-body{padding:0 16px 10px}
+.side-nav .phase-head{padding:0 16px}
+.side-nav .phase-head h2{font-size:20px}
+.side-nav .phase-head p{font-size:13px}
+.side-nav .phase-badge{font-size:11px;padding:6px 10px}
+.side-nav .dash-actions{padding:12px 16px}
+.side-nav .dash-actions .btn{width:100%}
+/* === Kieu bai viet W3Schools cho chi tiet tung bai hoc === */
+/* Mot cot duy nhat: de bai o tren, trinh soan code (Try it Yourself) o duoi, cuon trong cot chinh. */
+.app-main{overflow-y:auto}
+.app-main .layout{grid-template-columns:1fr;height:auto;align-items:start}
+.app-main .layout .card{max-height:none;overflow:visible}
+#problemCard{border:0;box-shadow:none}
+#problemCard h2{font-size:34px;line-height:1.2;margin-bottom:6px}
+#problemCard .meta{margin:8px 0 4px}
+#problemCard .tag{background:transparent;border:0;padding:0;font-size:13px;color:var(--muted);font-weight:600}
+#problemCard .tag + .tag::before{content:"· "}
+#problemCard p,#problemCard li{font-size:16px;line-height:1.6}
+#problemCard pre.sample{background:var(--surface2);border:0}
+.lesson-nav{display:flex;justify-content:space-between;gap:10px;margin:0 0 14px}
+.lesson-nav .btn{min-height:40px}
+.lesson-nav .btn.next{background:var(--accent);border-color:var(--accent);color:#fff}
+.lesson-nav .btn.next:hover{background:#059862}
 .actions .btn.submit{background:#059862;border-color:#059862}
 .actions .btn.submit:hover{background:#048a56}
 .card{box-shadow:none}
@@ -274,26 +312,6 @@ details.chapter-group .chapter-count{font-size:12px;color:var(--muted);font-weig
       <button class="btn" id="themeBtn" type="button" title="Chế độ tối/sáng">🌙 Tối</button>
     </div>
   </header>
-  <div class="dash-cards">
-    <button class="phase-card" id="cardPhase1" type="button">
-      <h3>① Giai đoạn 1 · Luyện cú pháp</h3>
-      <p>Viết theo mẫu · Điền chỗ trống · Sửa lỗi</p>
-      <span class="card-count" id="cardCount1">0/0 AC</span>
-      <span class="mini-progress"><i id="cardBar1"></i></span>
-    </button>
-    <button class="phase-card" id="cardPhase2" type="button">
-      <h3>② Giai đoạn 2 · Giải quyết vấn đề</h3>
-      <p>Theo chương giáo trình CSE201 (Ch.2 → Ch.9)</p>
-      <span class="card-count" id="cardCount2">0/0 AC</span>
-      <span class="mini-progress"><i id="cardBar2"></i></span>
-    </button>
-    <button class="phase-card" id="cardPhase3" type="button">
-      <h3>③ Giai đoạn 3 · Giải đề thi</h3>
-      <p>Đề cuối kì thật Quý 1–4 · 2 năm học (2024–2026)</p>
-      <span class="card-count" id="cardCount3">0/0 AC</span>
-      <span class="mini-progress"><i id="cardBar3"></i></span>
-    </button>
-  </div>
   <div class="dash-actions">
     <button class="btn primary" id="continueBtn" type="button">▶ Học tiếp</button>
     <button class="btn" id="resetProgressBtn" type="button">↺ Đặt lại tiến trình</button>
@@ -393,11 +411,6 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
       </div>
     </details>
 
-    <div class="nav-controls" data-phase="1">
-      <input type="search" class="nav-search" placeholder="🔍 Tìm bài: gõ tên bài, từ khóa (vd: ArrayList, HashMap)…" aria-label="Tìm bài Giai đoạn 1">
-      <div class="chip-row" data-kind="diff"><span class="lbl">Độ khó:</span><button class="chip on" type="button" data-v="">Tất cả</button><button class="chip" type="button" data-v="Dễ">Dễ</button><button class="chip" type="button" data-v="Trung bình">Trung bình</button><button class="chip" type="button" data-v="Khó">Khó</button></div>
-      <div class="chip-row" data-kind="status"><span class="lbl">Trạng thái:</span><button class="chip on" type="button" data-v="">Tất cả</button><button class="chip" type="button" data-v="todo">Chưa làm</button><button class="chip" type="button" data-v="done">Đã AC</button></div>
-    </div>
     <nav class="problem-nav" id="navPhase1" aria-label="Bài luyện cú pháp"></nav>
   </section>
 
@@ -493,11 +506,6 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
       </div>
     </details>
 
-    <div class="nav-controls" data-phase="2">
-      <input type="search" class="nav-search" placeholder="🔍 Tìm bài: gõ tên bài, từ khóa (vd: sort, binary search)…" aria-label="Tìm bài Giai đoạn 2">
-      <div class="chip-row" data-kind="diff"><span class="lbl">Độ khó:</span><button class="chip on" type="button" data-v="">Tất cả</button><button class="chip" type="button" data-v="Dễ">Dễ</button><button class="chip" type="button" data-v="Trung bình">Trung bình</button><button class="chip" type="button" data-v="Khó">Khó</button></div>
-      <div class="chip-row" data-kind="status"><span class="lbl">Trạng thái:</span><button class="chip on" type="button" data-v="">Tất cả</button><button class="chip" type="button" data-v="todo">Chưa làm</button><button class="chip" type="button" data-v="done">Đã AC</button></div>
-    </div>
     <nav class="problem-nav" id="navPhase2" aria-label="Bài giải quyết vấn đề"></nav>
   </section>
 
@@ -519,11 +527,6 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
       </div>
     </details>
 
-    <div class="nav-controls" data-phase="3">
-      <input type="search" class="nav-search" placeholder="🔍 Tìm câu: gõ tên câu, từ khóa (vd: GPA, Top K)…" aria-label="Tìm bài Giai đoạn 3">
-      <div class="chip-row" data-kind="diff"><span class="lbl">Độ khó:</span><button class="chip on" type="button" data-v="">Tất cả</button><button class="chip" type="button" data-v="Dễ">Dễ</button><button class="chip" type="button" data-v="Trung bình">Trung bình</button><button class="chip" type="button" data-v="Khó">Khó</button></div>
-      <div class="chip-row" data-kind="status"><span class="lbl">Trạng thái:</span><button class="chip on" type="button" data-v="">Tất cả</button><button class="chip" type="button" data-v="todo">Chưa làm</button><button class="chip" type="button" data-v="done">Đã AC</button></div>
-    </div>
     <nav class="problem-nav" id="navPhase3" aria-label="Bài giải đề thi"></nav>
   </section>
 
@@ -585,8 +588,6 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
       <div class="actions">
         <button class="btn primary" id="runBtn" type="button">▶ Chạy thử</button>
         <button class="btn submit" id="submitBtn" type="button">⚖ Chấm bài (tất cả test)</button>
-        <button class="btn" id="prevBtn" type="button">← Bài trước</button>
-        <button class="btn next" id="nextBtn" type="button" hidden>Bài tiếp theo →</button>
         <button class="btn" id="judgeTestBtn" type="button">🩺 Kiểm tra máy chấm</button>
         <span class="note" id="runStatus">Chạy thử = chạy với input tự nhập ở dưới. Chấm bài = chạy lần lượt mọi testcase.</span>
       </div>
@@ -1322,7 +1323,7 @@ document.getElementById('plainBtn').addEventListener('click',function(){
 
 function makePill(p,i){
   var b=document.createElement('button');b.type='button';b.className='pill'+(i===current?' active':'')+(solved[i]?' solved':'');
-  b.innerHTML='<span class="dot"></span>'+(solved[i]?'<span class="st-ok">✓</span>':'<span class="st-todo">○</span>')+esc(p.title)+' <span class="kind">'+esc(p.kind)+'</span> <span class="diff">'+esc(p.diff)+'</span>';
+  b.innerHTML=(solved[i]?'<span class="st-ok">✓</span>':'<span class="st-todo">○</span>')+esc(p.title);
   b.addEventListener('click',function(){selectProblem(i);});
   return b;
 }
@@ -1475,6 +1476,7 @@ function renderProblem(){
   }).join('');
   var phaseTag = p.phase===1 ? 'Giai đoạn 1 · Luyện cú pháp' : p.phase===3 ? 'Giai đoạn 3 · Giải đề thi · '+(CHAPTERS[p.chapter]||'') : 'Giai đoạn 2 · '+(CHAPTERS[p.chapter]||'');
   cardEl.innerHTML =
+    '<div class="lesson-nav"><button class="btn" type="button" onclick="goPrev()">❮ Bài trước</button><button class="btn next next-btn" type="button" onclick="goNext()"'+(solved[current]?'':' hidden')+'>Bài tiếp theo ❯</button></div>'+
     '<h2>'+esc(p.title)+'</h2>'+
     '<div class="meta"><span class="tag">'+esc(phaseTag)+'</span><span class="tag">'+esc(p.kind)+'</span>'+p.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'<span class="tag">☕ Java</span></div>'+
     p.desc+
@@ -1483,23 +1485,23 @@ function renderProblem(){
     '<h3>Testcase ('+p.tests.length+' test)</h3>'+
     '<table class="tests"><thead><tr><th>#</th><th>Input</th><th>Output mong đợi</th><th>Kết quả</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="hintBtn" type="button">💡 Xem gợi ý (không có code)</button></div>'+
-    '<div class="hintbox" id="hintBox">'+esc(p.hint)+'</div>';
+    '<div class="hintbox" id="hintBox">'+esc(p.hint)+'</div>'+
+    '<div class="lesson-nav" style="margin:18px 0 0"><button class="btn" type="button" onclick="goPrev()">❮ Bài trước</button><button class="btn next next-btn" type="button" onclick="goNext()"'+(solved[current]?'':' hidden')+'>Bài tiếp theo ❯</button></div>';
   document.getElementById('hintBtn').addEventListener('click',function(){document.getElementById('hintBox').classList.toggle('open');});
   updateNextBtn();
 }
 
-/* Nut "Bai tiep theo": chi hien khi bai hien tai da AC het test. */
-var nextBtn=document.getElementById('nextBtn');
-function updateNextBtn(){ if(nextBtn) nextBtn.hidden=!solved[current]; }
-if(nextBtn) nextBtn.addEventListener('click',function(){
+/* Dieu huong bai truoc / bai tiep theo kieu Previous/Next cua W3Schools.
+   Nut "Bai tiep theo" chi hien khi bai hien tai da AC het test. */
+function goPrev(){ selectProblem((current-1+PROBLEMS.length)%PROBLEMS.length); }
+function goNext(){
   var n=PROBLEMS.length, nxt=-1;
   for(var k=1;k<=n;k++){ var j=(current+k)%n; if(!solved[j]){ nxt=j; break; } }
   selectProblem(nxt===-1 ? (current+1)%n : nxt);
-});
-var prevBtn=document.getElementById('prevBtn');
-if(prevBtn) prevBtn.addEventListener('click',function(){
-  selectProblem((current-1+PROBLEMS.length)%PROBLEMS.length);
-});
+}
+function updateNextBtn(){
+  Array.prototype.forEach.call(document.querySelectorAll('.next-btn'),function(b){ b.hidden=!solved[current]; });
+}
 
 function selectProblem(i){
   codes[current]=codeEl.value;
