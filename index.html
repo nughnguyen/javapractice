@@ -470,6 +470,7 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
 </div>
 <script src="exam-q2.js"></script>
 <script src="exam-q4.js"></script>
+<script src="syntax-extra.js"></script>
 <script>
 var CHAPTERS = {
   CH02:"Chương 2 · Java Toolkit for Algorithmic Problem Solving",
@@ -825,6 +826,8 @@ var PROBLEMS = [
 /* Giai doan 3: 8 cau de thi cuoi ki (exam-q2.js, exam-q4.js). */
 if (typeof EXAM_Q2 !== 'undefined') PROBLEMS.push.apply(PROBLEMS, EXAM_Q2);
 if (typeof EXAM_Q4 !== 'undefined') PROBLEMS.push.apply(PROBLEMS, EXAM_Q4);
+/* Giai doan 1 bo sung: 8 bai cu phap ArrayList / Map / Queue / user-defined type (syntax-extra.js). */
+if (typeof SYNTAX_EXTRA !== 'undefined') PROBLEMS.push.apply(PROBLEMS, SYNTAX_EXTRA);
 
 var current = 0;
 var codes = {};
