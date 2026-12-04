@@ -1371,12 +1371,6 @@ var AC_SNIPPETS=[
  {label:'sort', detail:'sap xep tang dan', insert:'Collections.sort(|);'},
  {label:'sortdesc', detail:'sap xep giam dan', insert:'Collections.sort(|, Collections.reverseOrder());'},
  {label:'sortarr', detail:'sap xep mang', insert:'Arrays.sort(|);'},
- {label:'binsearch', detail:'binary search co ban', insert:'int lo = 0, hi = n - 1;\nwhile (lo <= hi) {\n    int mid = lo + (hi - lo) / 2;\n    if (a[mid] == |) break;\n    else if (a[mid] < |) lo = mid + 1;\n    else hi = mid - 1;\n}'},
- {label:'gcd', detail:'UCLN (Euclid)', insert:'static int gcd(int a, int b) {\n    return b == 0 ? a : gcd(b, a % b);\n}\n|'},
- {label:'bfs', detail:'BFS tren do thi (Queue)', insert:'Queue<Integer> q = new LinkedList<>();\nboolean[] vis = new boolean[n];\nq.offer(|);\nvis[0] = true;\nwhile (!q.isEmpty()) {\n    int u = q.poll();\n    for (int v : adj[u]) if (!vis[v]) { vis[v] = true; q.offer(v); }\n}'},
- {label:'dfs', detail:'DFS de quy', insert:'static void dfs(int u, boolean[] vis, List<Integer>[] adj) {\n    vis[u] = true;\n    for (int v : adj[u]) if (!vis[v]) dfs(v, vis, adj);\n}\n|'},
- {label:'prefixsum', detail:'mang tong tien to', insert:'long[] pre = new long[n + 1];\nfor (int i = 0; i < n; i++) pre[i + 1] = pre[i] + a[i];\n|'},
- {label:'slidingwindow', detail:'cua so truot co dinh k', insert:'long sum = 0;\nfor (int i = 0; i < k; i++) sum += a[i];\nlong best = sum;\nfor (int i = k; i < n; i++) {\n    sum += a[i] - a[i - k];\n    best = Math.max(best, sum);\n}\n|'},
  {label:'import', detail:'import java.util.*', insert:'import java.util.*;\n|'},
  {label:'importall', detail:'import tat ca thu vien hay dung', insert:'import java.util.*;\nimport java.io.*;\nimport java.math.*;\n|'}
 ];
