@@ -24,11 +24,14 @@ Mở `index.html` là làm bài được ngay, không cần cài đặt gì.
   đề bài). Lưu ý: đề 2025–2026 Quý 2 và Quý 4 trùng với đề Quý 2/Quý 4 đã
   có nên không tạo lại.
 
-Giao diện kiểu web học tập: sidebar trái là giáo trình (3 giai đoạn, lý
-thuyết, tìm kiếm/lọc bài), khung bài + editor bên phải, trang không cuộn.
-Nút “Bài tiếp theo” chỉ hiện khi bài hiện tại đã AC hết testcase. Tiến
-trình học (bài đã AC, code đã viết, bài đang làm) được lưu vào
-localStorage nên tải lại trang không mất.
+Giao diện kiểu W3Schools: topbar trắng (logo xanh, link 3 giai đoạn, ô tìm
+kiếm chung lọc cả 3 giai đoạn, tiến trình AC, nút đổi chế độ tối/sáng),
+sidebar trái 260px kiểu mục lục (thẻ tiến trình từng giai đoạn + nút Học
+tiếp ở trên, bài đang chọn nền xanh #04AA6D), khung bài + editor bên phải,
+trang không cuộn. Nút “Bài trước / Bài tiếp theo” kiểu Previous/Next của
+W3Schools; nút “Bài tiếp theo” chỉ hiện khi bài hiện tại đã AC hết
+testcase. Tiến trình học (bài đã AC, code đã viết, bài đang làm) được lưu
+vào localStorage nên tải lại trang không mất.
 - **Giai đoạn 2 — Giải quyết vấn đề:** theo đúng thứ tự chương của giáo trình
   CSE201 (Chương 2 → Chương 9 + bài tổng hợp).
 - **Giai đoạn 3 — Giải đề thi:** 2 đề cuối kì thật, năm học 2025–2026,
