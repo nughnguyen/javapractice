@@ -7,7 +7,12 @@ Mở `index.html` là làm bài được ngay, không cần cài đặt gì.
 
 ## Các giai đoạn
 
-- **Giai đoạn 1 — Luyện cú pháp:** viết theo mẫu, điền chỗ trống, sửa lỗi.
+- **Giai đoạn 1 — Luyện cú pháp:** viết theo mẫu, điền chỗ trống, sửa lỗi —
+  14 bài: cú pháp cơ bản, ArrayList (add/get/size/remove/indexOf/set),
+  Stack, HashMap (đếm tần suất, tra cứu), Queue (offer/poll/peek, FIFO),
+  class tự định nghĩa (SinhVien, SanPham, HinhVuong).
+  Dữ liệu 8 bài bổ sung nằm ở `syntax-extra.js`, được nạp vào
+  `index.html` (mảng `PROBLEMS`).
 - **Giai đoạn 2 — Giải quyết vấn đề:** theo đúng thứ tự chương của giáo trình
   CSE201 (Chương 2 → Chương 9 + bài tổng hợp).
 - **Giai đoạn 3 — Giải đề thi:** 2 đề cuối kì thật, năm học 2025–2026,
