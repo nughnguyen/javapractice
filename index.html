@@ -1388,7 +1388,7 @@ var AC_DOT={
  'String':['length','charAt','substring','indexOf','lastIndexOf','contains','equals','equalsIgnoreCase','toLowerCase','toUpperCase','trim','strip','split','replace','replaceAll','startsWith','endsWith','isEmpty','isBlank','valueOf','format','join','repeat','compareTo'],
  'Math':['abs','max','min','sqrt','pow','cbrt','ceil','floor','round','random','log','log10','exp','sin','cos','tan','PI','E'],
  'Arrays':['sort','binarySearch','fill','copyOf','copyOfRange','toString','asList','equals','stream','deepToString'],
- 'Collections':['sort','reverse','shuffle','max','min','binarySearch','frequency','swap','fill','rotate','unmodifiableList'],modifiableList'],
+ 'Collections':['sort','reverse','shuffle','max','min','binarySearch','frequency','swap','fill','rotate','unmodifiableList'],
  'Integer':['parseInt','valueOf','toString','MAX_VALUE','MIN_VALUE','compare','sum'],
  'Long':['parseLong','valueOf','toString','MAX_VALUE','MIN_VALUE'],
  'Double':['parseDouble','valueOf','toString','MAX_VALUE','MIN_VALUE','isNaN'],
@@ -1511,7 +1511,7 @@ function acCaretPos(){
 function acShow(force){
   var info=acWordInfo();
   var prefix=(info.word||'').toLowerCase();
-  if(!force && prefix.length<2){ acHide(); return; }
+  if(!force && prefix.length<1 && !info.dot){ acHide(); return; }
   var cands=[];
   if(info.dot){
     var dotType=AC_DOT[info.dot]?info.dot:acVarType(info.dot);
