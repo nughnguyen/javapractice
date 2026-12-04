@@ -572,6 +572,8 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
 </div>
 <script src="exam-q2.js"></script>
 <script src="exam-q4.js"></script>
+<script src="exam-2024.js"></script>
+<script src="exam-2025.js"></script>
 <script src="syntax-extra.js"></script>
 <script src="dsa-extra.js"></script>
 <script>
@@ -586,7 +588,13 @@ var CHAPTERS = {
   CH09:"Chương 9 · Nested & Composite Data Structures",
   TONGHOP:"Tổng hợp cuối lộ trình",
   DE_Q2:"Đề cuối kì Quý 2 · CSE201 (2025–2026)",
-  DE_Q4:"Đề cuối kì Quý 4 · CSE201 (2025–2026)"
+  DE_Q4:"Đề cuối kì Quý 4 · CSE201 (2025–2026)",
+  DE_2024_Q1:"Đề cuối kì Quý 1 · CSE201 (2024–2025)",
+  DE_2024_Q2:"Đề cuối kì Quý 2 · CSE201 (2024–2025)",
+  DE_2024_Q3:"Đề cuối kì Quý 3 · CSE201 (2024–2025)",
+  DE_2024_Q4:"Đề cuối kì Quý 4 · CSE201 (2024–2025)",
+  DE_2025_Q1:"Đề cuối kì Quý 1 · CSE201 (2025–2026)",
+  DE_2025_Q3:"Đề cuối kì Quý 3 · CSE201 (2025–2026)"
 };
 var PROBLEMS = [
 {
@@ -929,6 +937,10 @@ var PROBLEMS = [
 /* Giai doan 3: 8 cau de thi cuoi ki (exam-q2.js, exam-q4.js). */
 if (typeof EXAM_Q2 !== 'undefined') PROBLEMS.push.apply(PROBLEMS, EXAM_Q2);
 if (typeof EXAM_Q4 !== 'undefined') PROBLEMS.push.apply(PROBLEMS, EXAM_Q4);
+/* Giai doan 3 bo sung: 24 cau de thi cuoi ki 2024-2025 (Q1-Q4) + 2025-2026 (Q1, Q3) (exam-2024.js, exam-2025.js).
+   F252 (2025-2026 Q2) trung 100% voi exam-q2.js va F254 (Q4) trung 100% voi exam-q4.js nen khong tao lai. */
+if (typeof EXAM_2024 !== 'undefined') PROBLEMS.push.apply(PROBLEMS, EXAM_2024);
+if (typeof EXAM_2025 !== 'undefined') PROBLEMS.push.apply(PROBLEMS, EXAM_2025);
 /* Giai doan 1 bo sung: 8 bai cu phap ArrayList / Map / Queue / user-defined type (syntax-extra.js). */
 if (typeof SYNTAX_EXTRA !== 'undefined') PROBLEMS.push.apply(PROBLEMS, SYNTAX_EXTRA);
 /* DSA bo sung: 12 bai cu phap + 12 bai ly thuyet (dsa-extra.js). */
@@ -1310,6 +1322,7 @@ function renderNav(){
   var total1=0,total2=0,total3=0,done1=0,done2=0,done3=0;
   var shown1=0,shown3=0;
   var chapters={}, chapterOrder=[];
+  var years={};
   PROBLEMS.forEach(function(p,i){
     if(p.phase===1){
       total1++; if(solved[i])done1++;
@@ -1317,7 +1330,13 @@ function renderNav(){
     }
     else if(p.phase===3){
       total3++; if(solved[i])done3++;
-      if(navMatch(p,i,3)){ shown3++; nav3El.appendChild(makePill(p,i)); }
+      if(!navMatch(p,i,3)) return;
+      shown3++;
+      var yr = p.chapter && p.chapter.indexOf('DE_2024')===0 ? '2024–2025' : '2025–2026';
+      if(!years[yr]) years[yr]={};
+      var ch3=p.chapter||'CHUNG';
+      if(!years[yr][ch3]) years[yr][ch3]=[];
+      years[yr][ch3].push(i);
     }
     else{
       total2++; if(solved[i])done2++;
@@ -1336,6 +1355,26 @@ function renderNav(){
     det.appendChild(sum);
     chapters[ch].forEach(function(i){ det.appendChild(makePill(PROBLEMS[i],i)); });
     nav2El.appendChild(det);
+  });
+  /* Giai doan 3: gom de thi theo nam hoc, trong moi nam gom theo tung de (quy). */
+  ['2024–2025','2025–2026'].forEach(function(yr){
+    if(!years[yr]) return;
+    var ylab=document.createElement('div');
+    ylab.className='chapter-label';
+    var yd=0, yt=0;
+    Object.keys(years[yr]).forEach(function(ch){ years[yr][ch].forEach(function(i){ yt++; if(solved[i]) yd++; }); });
+    ylab.textContent='📅 Đề thi năm học '+yr+' · '+yd+'/'+yt+' AC';
+    nav3El.appendChild(ylab);
+    Object.keys(years[yr]).forEach(function(ch){
+      var det3=document.createElement('details'); det3.className='chapter-group';
+      det3.open = years[yr][ch].indexOf(current)>=0;
+      var sum3=document.createElement('summary');
+      var cd3=0; years[yr][ch].forEach(function(i){ if(solved[i]) cd3++; });
+      sum3.innerHTML=esc(CHAPTERS[ch]||ch)+' <span class="chapter-count">'+cd3+'/'+years[yr][ch].length+' AC</span>';
+      det3.appendChild(sum3);
+      years[yr][ch].forEach(function(i){ det3.appendChild(makePill(PROBLEMS[i],i)); });
+      nav3El.appendChild(det3);
+    });
   });
   if(!shown1) navEmptyMsg(nav1El);
   if(nav2El.children.length===0) navEmptyMsg(nav2El);
