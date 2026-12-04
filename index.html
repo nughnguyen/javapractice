@@ -7,18 +7,19 @@
 <link rel="icon" href="data:,"/>
 <title>Java Online Judge — Lộ trình CSE201: Luyện cú pháp & Giải quyết vấn đề</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#ffffff; --surface:#ffffff; --surface2:#f1f1f1; --ink:#000000; --muted:#555555; --line:#e7e9eb;
+  --side-bg:#e7e9eb; --side-line:#d8dce0;
   --accent:#04AA6D; --accent2:#282A35; --accent-ink:#fff;
   --code-bg:transparent; --code-ink:#000000; --good:#04AA6D; --good-bg:#d9eee3; --bad:#b91c1c; --bad-bg:#fde8e8; --warn-bg:#fff4a3;
   --radius:8px;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#1d2a35; --surface:#282A35; --surface2:#38444d; --ink:#dddddd; --muted:#a9b4bc; --line:#38444d; --code-bg:transparent; --code-ink:#e8f0e9; --good-bg:#14301d; --bad-bg:#3a1717; --warn-bg:#332a10; }
+  :root{ --bg:#1d2a35; --surface:#282A35; --surface2:#38444d; --ink:#dddddd; --muted:#a9b4bc; --line:#38444d; --side-bg:#15202b; --code-bg:transparent; --code-ink:#e8f0e9; --good-bg:#14301d; --bad-bg:#3a1717; --warn-bg:#332a10; }
 }
-body.dark{ --bg:#1d2a35; --surface:#282A35; --surface2:#38444d; --ink:#dddddd; --muted:#a9b4bc; --line:#38444d; --code-bg:transparent; --code-ink:#e8f0e9; --good-bg:#14301d; --bad-bg:#3a1717; --warn-bg:#332a10; }
+body.dark{ --bg:#1d2a35; --surface:#282A35; --surface2:#38444d; --ink:#dddddd; --muted:#a9b4bc; --line:#38444d; --side-bg:#15202b; --code-bg:transparent; --code-ink:#e8f0e9; --good-bg:#14301d; --bad-bg:#3a1717; --warn-bg:#332a10; }
 body.dark .tok-kw{color:#d2a8ff} body.dark .tok-type{color:#7dd3fc} body.dark .tok-str{color:#a5d6a7} body.dark .tok-chr{color:#a5d6a7} body.dark .tok-num{color:#f78c6c} body.dark .tok-com{color:#8fa892} body.dark .tok-ann{color:#ffcb6b} body.dark .tok-fn{color:#82aaff}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
@@ -197,6 +198,103 @@ details.chapter-group .chapter-count{font-weight:400}
   .w3-search{max-width:none}
   .w3-progress,.w3-submits{display:none}
 }
+/* === Mau W3Schools (file mau anh gui): topbar 60px, sidebar 290px xam, bai viet 920px, editor modal === */
+body{font-family:"Inter","Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,h3{font-family:"Plus Jakarta Sans","Be Vietnam Pro",system-ui,sans-serif}
+.wrap{padding:0}
+.w3-topbar{min-height:60px;padding:0 20px;gap:16px}
+.w3-logo{display:flex;align-items:center;gap:10px;font-size:20px}
+.logo-mark{width:36px;height:36px;border-radius:8px;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.logo-mark svg{width:20px;height:20px}
+.logo-text{font-family:"Plus Jakarta Sans","Be Vietnam Pro",sans-serif;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.logo-text b{color:var(--accent);font-weight:800}
+.logo-badge{font-size:11px;font-weight:700;background:var(--good-bg);color:#047857;border-radius:6px;padding:3px 8px;white-space:nowrap}
+body.dark .logo-badge{background:rgba(4,170,109,.2);color:#56d364}
+.stage-tabs-top{display:flex;align-items:stretch;height:60px;margin-left:4px}
+.stage-tab{border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:600;padding:0 14px;cursor:pointer;border-bottom:3px solid transparent;min-height:0}
+.stage-tab:hover{background:var(--surface2)}
+.stage-tab.on{color:var(--accent);border-bottom-color:var(--accent);background:rgba(4,170,109,.07)}
+.w3-search{position:relative;display:flex;align-items:center}
+.w3-search input{border-radius:999px;background:var(--surface2);border:1px solid var(--line);padding-left:36px;padding-right:32px}
+.w3-search input:focus{border-color:var(--accent);outline:2px solid rgba(4,170,109,.25)}
+.search-icon{position:absolute;left:12px;font-size:13px;pointer-events:none}
+.search-clear{position:absolute;right:8px;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;min-height:0;padding:4px 6px}
+.w3-right .w3-progress{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12px}
+.dot-green{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.w3-progress .sep{color:var(--muted)}
+.m-stage-bar{display:none}
+.app-shell{grid-template-columns:290px minmax(0,1fr);gap:0;margin-top:0}
+.side-nav{background:var(--side-bg);border-right:1px solid var(--side-line);padding-right:0}
+.side-nav .dash-actions{background:#f3f4f6;border-bottom:1px solid var(--side-line);padding:14px}
+body.dark .side-nav .dash-actions{background:#192633}
+.side-nav .dash-actions .btn{width:100%}
+.side-nav #resetProgressBtn{border:0;background:transparent;box-shadow:none;color:var(--muted);font-size:12px;font-weight:600;min-height:0;padding:2px 0;width:auto}
+.side-nav #resetProgressBtn:hover{color:#e11d48}
+.side-nav .dash-actions .hint{display:block;border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:12px}
+.side-nav .phase-head{display:none}
+.stage-card{padding:14px;border-bottom:1px solid var(--side-line);background:var(--surface)}
+.stage-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.stage-badge{display:inline-block;padding:3px 8px;border-radius:4px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.05em}
+.stage-ac{font-size:12px;font-weight:600;color:var(--muted)}
+.stage-ac b{color:var(--accent)}
+.stage-title{font-size:14px;font-weight:700;line-height:1.35;margin:0 0 8px}
+.stage-progress{height:8px;border-radius:999px;background:var(--surface2);overflow:hidden}
+.stage-progress i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s}
+.stage-desc-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;padding:8px 0 0;min-height:0}
+.stage-desc-toggle:hover{color:var(--accent)}
+.stage-desc{margin-top:8px;padding:10px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.55}
+.stage-desc p{margin:0}
+.list-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.list-head span:last-child{font-weight:600;text-transform:none;letter-spacing:0}
+.side-nav .pill{font-size:13.5px;padding:10px 16px}
+.side-nav .pill:hover{background:#d8dce0}
+body.dark .side-nav .pill:hover{background:#38444d}
+.app-main{overflow-y:auto}
+.app-main .layout{display:block;max-width:920px;margin:0 auto;padding:24px 32px 48px;height:auto}
+.app-main .layout .card{max-height:none;overflow:visible}
+#problemCard h2{font-size:32px}
+.lesson-badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:600;background:var(--surface2);color:var(--muted)}
+.badge-type{background:var(--good-bg);color:#047857}
+body.dark .badge-type{background:rgba(4,170,109,.2);color:#56d364}
+.badge-ac{margin-left:auto}
+.badge-ac.done{background:var(--good-bg);color:#047857;font-weight:700}
+.example-card{background:#e7e9eb;border:1px solid var(--side-line);border-radius:12px;padding:16px 20px;margin:18px 0}
+body.dark .example-card{background:#38444d;border-color:#2c3945}
+.example-card h3{margin:0 0 12px;font-size:18px}
+.example-code{background:#fff;border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto}
+body.dark .example-code{background:#192530}
+.example-card pre.sample{background:transparent;border:0;padding:0}
+.example-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.example-cta span{font-size:12px;color:var(--muted)}
+@media (min-width:901px){
+  body.sidebar-collapsed .side-nav{display:none}
+  body.sidebar-collapsed .app-shell{grid-template-columns:minmax(0,1fr)}
+}
+.tryit-modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px}
+.tryit-modal[hidden]{display:none}
+.tryit-box{background:var(--surface);width:100%;max-width:1152px;height:86vh;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.35)}
+.tryit-head{flex:none;height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--surface2);border-bottom:1px solid var(--line)}
+.tryit-tag{flex:none;padding:4px 10px;border-radius:6px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.03em}
+.tryit-head h3{flex:1;min-width:0;margin:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tryit-close{flex:none;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:14px;font-weight:700;min-height:0}
+.tryit-close:hover{background:var(--surface);color:var(--ink)}
+.tryit-box .editor-card{flex:1;min-height:0;overflow-y:auto;border:0;border-radius:0}
+.tryit-modal .editor-wrap{height:min(52vh,520px);min-height:380px}
+@media (max-width:1100px){.w3-progress{display:none}}
+@media (max-width:900px){
+  .stage-tabs-top{display:none}
+  .m-stage-bar{display:flex;gap:6px;background:var(--surface2);border-bottom:1px solid var(--line);padding:6px 8px;overflow-x:auto}
+  .m-stage-bar button{flex:1;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:12px;font-weight:600;padding:7px 4px;min-height:0;white-space:nowrap}
+  .m-stage-bar button.on{background:var(--accent);color:#fff}
+  .logo-badge{display:none}
+  #collapseBtn{display:none}
+  .wrap{padding:10px 12px}
+  .app-shell{grid-template-columns:1fr;grid-template-rows:minmax(0,38vh) minmax(0,1fr)}
+  .app-main{overflow-y:auto}
+  .app-main .layout{height:auto;padding:16px 16px 32px}
+  .app-main .layout .card{max-height:none;overflow:visible}
+}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
 .card h2{margin:0 0 4px;font-size:22px;line-height:1.25}
 .meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
@@ -319,26 +417,49 @@ details.chapter-group .chapter-count{font-size:12px;color:var(--muted);font-weig
 <body>
 <div class="wrap">
   <header class="w3-topbar">
-    <a class="w3-logo" href="#">☕ Java OJ <span>Lộ trình CSE201</span></a>
-    <div class="w3-search"><input id="globalSearch" type="search" placeholder="🔍 Tìm bài học…" aria-label="Tìm bài học"></div>
+    <a class="w3-logo" href="#" id="logoHome">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span>
+      <span class="logo-text">Java <b>OJ</b></span>
+      <span class="logo-badge">Lộ trình CSE201</span>
+    </a>
+    <nav class="stage-tabs-top" aria-label="Giai đoạn học">
+      <button type="button" data-phase="1" class="stage-tab on">Giai đoạn 1</button>
+      <button type="button" data-phase="2" class="stage-tab">Giai đoạn 2</button>
+      <button type="button" data-phase="3" class="stage-tab">Giai đoạn 3</button>
+    </nav>
+    <div class="w3-search">
+      <span class="search-icon">🔍</span>
+      <input id="globalSearch" type="search" placeholder="Tìm bài học…" aria-label="Tìm bài học">
+      <button class="search-clear" id="searchClear" type="button" hidden aria-label="Xóa tìm kiếm">✕</button>
+    </div>
     <div class="w3-right">
-      <span class="w3-progress"><b id="solvedCount">0/76</b> Bài đã AC</span>
-      <span class="w3-submits"><b id="submitCount">0</b> lượt chấm</span>
-      <button class="pill" id="wideBtn" type="button" title="Chuyển giữa giao diện rộng full màn hình và hẹp như cũ">⛶ Thu hẹp</button>
+      <span class="w3-progress"><span class="dot-green"></span><b id="solvedCount">0/76</b>&nbsp;Bài đã AC <span class="sep">|</span> <b id="submitCount">0</b>&nbsp;lượt chấm</span>
+      <button class="btn" id="collapseBtn" type="button" title="Thu hẹp / Mở rộng thanh bên">⛶ Thu hẹp</button>
       <button class="btn" id="themeBtn" type="button" title="Chế độ tối/sáng">🌙 Tối</button>
     </div>
   </header>
+  <div class="m-stage-bar" id="mStageBar">
+    <button type="button" data-phase="1" class="on">Giai đoạn 1</button>
+    <button type="button" data-phase="2">Giai đoạn 2</button>
+    <button type="button" data-phase="3">Giai đoạn 3</button>
+  </div>
   <div class="dash-actions">
     <button class="btn primary" id="continueBtn" type="button">▶ Học tiếp</button>
     <button class="btn" id="resetProgressBtn" type="button">↺ Đặt lại tiến trình</button>
     <span class="hint" id="continueHint"></span>
   </div>
   <div class="progress"><i id="progressBar"></i></div>
-  <div class="phase-tabs" id="phaseTabs" role="tablist" aria-label="Chọn giai đoạn">
-    <button type="button" data-phase="1" class="on">① Cú pháp <span id="tabCount1"></span></button>
-    <button type="button" data-phase="2">② Vấn đề <span id="tabCount2"></span></button>
-    <button type="button" data-phase="3">③ Đề thi <span id="tabCount3"></span></button>
+  <div class="stage-card" id="stageCard">
+    <div class="stage-card-top">
+      <span class="stage-badge" id="stageBadge">GIAI ĐOẠN 1</span>
+      <span class="stage-ac">Đã AC <b id="stageAcCount">0</b>/<span id="stageTotal">26</span> bài</span>
+    </div>
+    <h2 class="stage-title" id="stageTitle">Luyện cú pháp — chắc tay trước đã</h2>
+    <div class="stage-progress"><i id="stageProgressBar"></i></div>
+    <button class="stage-desc-toggle" id="stageDescToggle" type="button"><span>Xem mô tả giai đoạn</span><span class="chev">▾</span></button>
+    <div class="stage-desc" id="stageDesc" hidden></div>
   </div>
+  <div class="list-head" id="listHead"><span>Danh sách bài học</span><span id="lessonCountLabel"></span></div>
 
   <section class="phase" id="phase1">
     <div class="phase-head">
@@ -632,6 +753,15 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
     </ol>
   </section>
   <footer>Máy chấm: Wandbox (OpenJDK 21) · Judge0 (OpenJDK 17) · Judge0 Extra (OpenJDK 14) — hệ thống tự chuyển máy khi một máy lỗi; cần có mạng khi bấm chạy/chấm. Tiến trình học (bài đã AC, code đã viết) được lưu tự động trong trình duyệt.</footer>
+</div>
+<div class="tryit-modal" id="tryitModal" hidden>
+  <div class="tryit-box" id="tryitBox">
+    <div class="tryit-head">
+      <span class="tryit-tag">Java OJ Runner</span>
+      <h3 id="tryitTitle">Main.java — Chạy thử &amp; Chấm bài</h3>
+      <button class="tryit-close" id="tryitClose" type="button" aria-label="Đóng trình chạy code">✕</button>
+    </div>
+  </div>
 </div>
 <script src="exam-q2.js"></script>
 <script src="exam-q4.js"></script>
@@ -1048,10 +1178,6 @@ function lessonNavHTML(){
 function showLesson(idx){
   currentLesson = idx;
   var L = LESSONS[idx];
-  var ed = document.querySelector('.editor-card');
-  if(ed) ed.style.display = 'none';
-  var lay = document.querySelector('.app-main .layout');
-  if(lay) lay.classList.add('lesson-mode');
   cardEl.innerHTML = lessonNavHTML() + '<h2>' + esc(L.title) + '</h2>' + '<div class="lesson-article">' + L.body + '</div>' + lessonNavHTML().replace('class="lesson-nav"', 'class="lesson-nav" style="margin:18px 0 0"');
   Array.prototype.forEach.call(document.querySelectorAll('.lesson-link'), function(b){ b.classList.remove('active'); });
   var btn = document.querySelector('.lesson-link[data-li="'+idx+'"]');
@@ -1075,12 +1201,21 @@ function showLesson(idx){
   var dc=document.querySelector('.dash-cards'), da=document.querySelector('.dash-actions');
   if(dc) side.appendChild(dc);
   if(da) side.appendChild(da);
-  var pt=document.getElementById('phaseTabs');
-  if(pt) side.appendChild(pt);
+  var sc=document.getElementById('stageCard');
+  if(sc) side.appendChild(sc);
+  var lh=document.getElementById('listHead');
+  if(lh) side.appendChild(lh);
   [p1,p2,p3].forEach(function(s){ if(s) side.appendChild(s); });
   if(howto) side.appendChild(howto);
   if(layout) main.appendChild(layout);
   if(footer) side.appendChild(footer);
+})();
+
+/* Editor chuyen vao modal "Try it Yourself" kieu W3Schools (theo mau). */
+(function(){
+  var box=document.getElementById('tryitBox');
+  var ed=document.querySelector('.editor-card');
+  if(box && ed) box.appendChild(ed);
 })();
 
 /* Che do toi/sang kieu W3Schools, luu lua chon vao trinh duyet. */
@@ -1415,8 +1550,13 @@ function setPhaseCard(n,done,total){
 }
 function wireNavControls(){
   var gs=document.getElementById('globalSearch');
+  var scb=document.getElementById('searchClear');
+  if(scb) scb.addEventListener('click',function(){
+    if(gs){ gs.value=''; gs.dispatchEvent(new Event('input')); gs.focus(); }
+  });
   if(gs) gs.addEventListener('input',function(){
     var v=gs.value.trim().toLowerCase();
+    if(scb) scb.hidden = !gs.value;
     [1,2,3].forEach(function(ph){
       navFilter[ph].q=v;
       var inp=document.querySelector('.nav-controls[data-phase="'+ph+'"] .nav-search');
@@ -1519,9 +1659,9 @@ function renderNav(){
   document.getElementById('p1Count').textContent='Đã AC '+done1+'/'+total1+' bài cú pháp';
   document.getElementById('p2Count').textContent='Đã AC '+done2+'/'+total2+' bài giải quyết vấn đề';
   if(document.getElementById('p3Count')) document.getElementById('p3Count').textContent='Đã AC '+done3+'/'+total3+' câu đề thi';
-  var t1=document.getElementById('tabCount1'); if(t1) t1.textContent=done1+'/'+total1;
-  var t2=document.getElementById('tabCount2'); if(t2) t2.textContent=done2+'/'+total2;
-  var t3=document.getElementById('tabCount3'); if(t3) t3.textContent=done3+'/'+total3;
+  var lc=document.getElementById('lessonCountLabel');
+  if(lc){ var n=document.querySelectorAll('#phase'+currentPhase+' .pill').length; lc.textContent=n+' bài'; }
+  updateStageCard(currentPhase);
   setPhaseCard(1,done1,total1); setPhaseCard(2,done2,total2); setPhaseCard(3,done3,total3);
   var hintEl=document.getElementById('continueHint');
   if(hintEl){
@@ -1545,15 +1685,16 @@ function renderProblem(){
   cardEl.innerHTML =
     '<div class="lesson-nav"><button class="btn" type="button" onclick="goPrev()">❮ Bài trước</button><button class="btn next next-btn" type="button" onclick="goNext()"'+(solved[current]?'':' hidden')+'>Bài tiếp theo ❯</button></div>'+
     '<h2>'+esc(p.title)+'</h2>'+
-    '<div class="meta"><span class="tag">'+esc(phaseTag)+'</span><span class="tag">'+esc(p.kind)+'</span>'+p.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'<span class="tag">☕ Java</span></div>'+
+    '<div class="lesson-badges"><span class="badge badge-type">'+esc(p.kind)+'</span><span class="badge">'+esc(phaseTag)+'</span><span class="badge">'+esc(p.diff)+'</span>'+(solved[current]?'<span class="badge badge-ac done">✓ Đã hoàn thành (AC)</span>':'<span class="badge badge-ac">Chưa hoàn thành</span>')+'</div>'+
     p.desc+
     (p.explain ? '<details class="explainbox"><summary>📖 Giải thích cho người mới bắt đầu</summary><div class="explain-body">'+p.explain+'</div></details>' : '')+
-    '<h3>Ví dụ</h3><div class="io-grid"><div><strong style="font-size:13px">Input mẫu</strong><pre class="sample">'+esc(p.sampleIn)+'</pre></div><div><strong style="font-size:13px">Output mẫu</strong><pre class="sample">'+esc(p.sampleOut)+'</pre></div></div>'+
+    '<section class="example-card"><h3>Ví dụ</h3><div class="example-code"><div class="io-grid"><div><strong style="font-size:13px">Input mẫu</strong><pre class="sample">'+esc(p.sampleIn)+'</pre></div><div><strong style="font-size:13px">Output mẫu</strong><pre class="sample">'+esc(p.sampleOut)+'</pre></div></div></div><div class="example-cta"><button class="btn primary" type="button" onclick="openTryIt()">▶ Chạy thử code »</button><span>Nhấn để chạy biên dịch &amp; chấm AC trực tiếp</span></div></section>'+
     '<h3>Testcase ('+p.tests.length+' test)</h3>'+
     '<table class="tests"><thead><tr><th>#</th><th>Input</th><th>Output mong đợi</th><th>Kết quả</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="hintBtn" type="button">💡 Xem gợi ý (không có code)</button></div>'+
     '<div class="hintbox" id="hintBox">'+esc(p.hint)+'</div>'+
     '<div class="lesson-nav" style="margin:18px 0 0"><button class="btn" type="button" onclick="goPrev()">❮ Bài trước</button><button class="btn next next-btn" type="button" onclick="goNext()"'+(solved[current]?'':' hidden')+'>Bài tiếp theo ❯</button></div>';
+  var tt=document.getElementById('tryitTitle'); if(tt) tt.textContent=p.title+' — Main.java';
   document.getElementById('hintBtn').addEventListener('click',function(){document.getElementById('hintBox').classList.toggle('open');});
   updateNextBtn();
 }
@@ -1570,7 +1711,7 @@ function updateNextBtn(){
   Array.prototype.forEach.call(document.querySelectorAll('.next-btn'),function(b){ b.hidden=!solved[current]; });
 }
 
-/* Tab giai doan trong sidebar: chi hien 1 giai doan mot luc cho danh sach ngan, de tim. */
+/* Tab giai doan (topbar + thanh mobile): chi hien 1 giai doan mot luc cho danh sach ngan, de tim. */
 var currentPhase = 1;
 function showPhase(n){
   currentPhase = n;
@@ -1578,22 +1719,70 @@ function showPhase(n){
     var s = document.getElementById('phase'+k);
     if(s) s.style.display = (k===n ? '' : 'none');
   });
-  Array.prototype.forEach.call(document.querySelectorAll('#phaseTabs button'), function(b){
+  Array.prototype.forEach.call(document.querySelectorAll('.stage-tab, .m-stage-bar button'), function(b){
     b.classList.toggle('on', +b.getAttribute('data-phase')===n);
   });
+  updateStageCard(n);
+  renderNav();
   var side = document.getElementById('sideNav');
   if(side) side.scrollTop = 0;
 }
-Array.prototype.forEach.call(document.querySelectorAll('#phaseTabs button'), function(b){
+/* The giai doan (mau W3Schools): huy hieu + so bai AC + tieu de + thanh tien trinh + mo ta. */
+function updateStageCard(n){
+  var head = document.querySelector('#phase'+n+' .phase-head');
+  if(!head) return;
+  var badge = document.getElementById('stageBadge');
+  var title = document.getElementById('stageTitle');
+  var desc = document.getElementById('stageDesc');
+  if(badge) badge.textContent = 'GIAI ĐOẠN ' + n;
+  if(title){ var h = head.querySelector('h2'); if(h) title.textContent = h.textContent; }
+  if(desc){ var p = head.querySelector('p:not(.src-note)'); if(p) desc.innerHTML = p.innerHTML; }
+  var done = 0, total = 0;
+  PROBLEMS.forEach(function(pp, i){ if(pp.phase===n){ total++; if(solved[i]) done++; } });
+  var ac = document.getElementById('stageAcCount'); if(ac) ac.textContent = done;
+  var tt = document.getElementById('stageTotal'); if(tt) tt.textContent = total;
+  var bar = document.getElementById('stageProgressBar'); if(bar) bar.style.width = (total ? Math.round(done/total*100) : 0) + '%';
+}
+Array.prototype.forEach.call(document.querySelectorAll('.stage-tab, .m-stage-bar button'), function(b){
   b.addEventListener('click', function(){ showPhase(+b.getAttribute('data-phase')); });
+});
+var sdt=document.getElementById('stageDescToggle');
+if(sdt) sdt.addEventListener('click',function(){
+  var d=document.getElementById('stageDesc');
+  if(!d) return;
+  d.hidden = !d.hidden;
+  var ch=this.querySelector('.chev');
+  if(ch) ch.textContent = d.hidden ? '▾' : '▴';
+});
+
+/* Modal "Try it Yourself" kieu W3Schools: mo editor, dong bang ✕ / bam nen / Esc. */
+function openTryIt(){
+  var m=document.getElementById('tryitModal');
+  if(!m) return;
+  var tt=document.getElementById('tryitTitle');
+  if(tt && PROBLEMS[current]) tt.textContent=PROBLEMS[current].title+' — Main.java';
+  m.hidden=false;
+}
+function closeTryIt(){
+  var m=document.getElementById('tryitModal');
+  if(m) m.hidden=true;
+}
+var tc=document.getElementById('tryitClose');
+if(tc) tc.addEventListener('click',closeTryIt);
+var tm=document.getElementById('tryitModal');
+if(tm) tm.addEventListener('click',function(e){ if(e.target===tm) closeTryIt(); });
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape') return;
+  var m=document.getElementById('tryitModal');
+  if(!m || m.hidden) return;
+  if(typeof acPopupEl!=='undefined' && acPopupEl && !acPopupEl.hidden) return;
+  closeTryIt();
 });
 
 function selectProblem(i){
   codes[current]=codeEl.value;
   current=i;
   currentLesson=-1;
-  var ed=document.querySelector('.editor-card'); if(ed) ed.style.display='';
-  var lay=document.querySelector('.app-main .layout'); if(lay) lay.classList.remove('lesson-mode');
   Array.prototype.forEach.call(document.querySelectorAll('.lesson-link'),function(b){ b.classList.remove('active'); });
   showPhase(PROBLEMS[i].phase);
   codeEl.value=codes[i];
@@ -2124,10 +2313,11 @@ function histApply(){
 function histUndo(){ if(undoIndex>0){ undoIndex--; histApply(); } }
 function histRedo(){ if(undoIndex>=0 && undoIndex<undoStack.length-1){ undoIndex++; histApply(); } }
 
-/* Nut Rong / Hep: mac dinh rong full man hinh, bam de ve hep nhu cu. */
-document.getElementById('wideBtn').addEventListener('click',function(){
-  var narrow=document.body.classList.toggle('narrow');
-  this.textContent= narrow ? '⛶ Mở rộng' : '⛶ Thu hẹp';
+/* Nut Thu hep / Mo rong sidebar kieu mau W3Schools. */
+var collapseBtn=document.getElementById('collapseBtn');
+if(collapseBtn) collapseBtn.addEventListener('click',function(){
+  var c=document.body.classList.toggle('sidebar-collapsed');
+  this.textContent = c ? '⛶ Mở rộng' : '⛶ Thu hẹp';
 });
 document.getElementById('importBtn').addEventListener('click',function(){ acImportMissing(); histPush(true); codeEl.focus(); });
 document.getElementById('undoBtn').addEventListener('click',function(){ histUndo(); });

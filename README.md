@@ -79,3 +79,17 @@ kèm repo này.
   thấy khi code (không phải cuộn qua hết đề mới tới chỗ code); xem bài
   lý thuyết thì đề bài chiếm trọn chiều rộng, editor ẩn đi. Link giai
   đoạn thừa ở thanh trên cùng đã bỏ.
+
+- **Theo đúng file mẫu W3Schools anh gửi (2026-12-04):** topbar 60px
+  (logo ô vuông xanh + tab Giai đoạn 1/2/3 gạch chân, ô tìm kiếm bo tròn
+  có nút xóa ✕, viên thống kê "0/76 Bài đã AC | 0 lượt chấm", nút Thu
+  hẹp sidebar, đổi theme); sidebar 290px nền xám #E7E9EB với thẻ
+  "Học tiếp", thẻ tóm tắt giai đoạn (huy hiệu, số bài AC, thanh tiến
+  trình, mô tả bấm để mở) và tiêu đề "Danh sách bài học" + số bài;
+  nội dung chính là bài viết căn giữa rộng tối đa 920px với hàng badge
+  (loại bài / chương / độ khó / trạng thái AC), thẻ Ví dụ nền xám có
+  viền xanh lá bên trái và nút "▶ Chạy thử code »". Trình soạn code
+  chuyển vào modal "Try it Yourself" (mở bằng nút Chạy thử code, đóng
+  bằng ✕ / bấm nền / Esc), mọi tính năng IDE (gợi ý, hoàn tác, tô màu,
+  chấm bài 3 máy) giữ nguyên trong modal. Trên mobile tab giai đoạn
+  hiện thành thanh riêng dưới topbar.
