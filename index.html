@@ -10,14 +10,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f1ea; --surface:#fffdf8; --surface2:#ece7db; --ink:#1c2320; --muted:#68706a; --line:#ddd5c3;
-  --accent:#0f766e; --accent2:#b45309; --accent-ink:#fff;
-  --code-bg:transparent; --code-ink:#1c2320; --good:#15803d; --good-bg:#dcfce7; --bad:#b91c1c; --bad-bg:#fee2e2; --warn-bg:#fef3c7;
-  --radius:14px;
+  --bg:#ffffff; --surface:#ffffff; --surface2:#f1f1f1; --ink:#000000; --muted:#555555; --line:#e7e9eb;
+  --accent:#04AA6D; --accent2:#282A35; --accent-ink:#fff;
+  --code-bg:transparent; --code-ink:#000000; --good:#04AA6D; --good-bg:#d9eee3; --bad:#b91c1c; --bad-bg:#fde8e8; --warn-bg:#fff4a3;
+  --radius:8px;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#101412; --surface:#1a1f1c; --surface2:#242a26; --ink:#eef2ee; --muted:#a7b0a8; --line:#333a35; --code-bg:transparent; --code-ink:#e8f0e9; --good-bg:#14301d; --bad-bg:#3a1717; --warn-bg:#332a10; }
+  :root{ --bg:#1d2a35; --surface:#282A35; --surface2:#38444d; --ink:#dddddd; --muted:#a9b4bc; --line:#38444d; --code-bg:transparent; --code-ink:#e8f0e9; --good-bg:#14301d; --bad-bg:#3a1717; --warn-bg:#332a10; }
 }
+body.dark{ --bg:#1d2a35; --surface:#282A35; --surface2:#38444d; --ink:#dddddd; --muted:#a9b4bc; --line:#38444d; --code-bg:transparent; --code-ink:#e8f0e9; --good-bg:#14301d; --bad-bg:#3a1717; --warn-bg:#332a10; }
+body.dark .tok-kw{color:#d2a8ff} body.dark .tok-type{color:#7dd3fc} body.dark .tok-str{color:#a5d6a7} body.dark .tok-chr{color:#a5d6a7} body.dark .tok-num{color:#f78c6c} body.dark .tok-com{color:#8fa892} body.dark .tok-ann{color:#ffcb6b} body.dark .tok-fn{color:#82aaff}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
 button,input,select,textarea{font:inherit}
@@ -96,6 +98,45 @@ body{height:100vh;overflow:hidden}
   .app-main .layout{height:auto}
   .app-main .layout .card{max-height:none;overflow:visible}
   .wrap{padding:10px 12px}
+}
+/* ===== Kieu W3Schools: topbar + sidebar muc luc + nut xanh ===== */
+.w3-topbar{display:flex;align-items:center;gap:18px;background:var(--surface);border-bottom:1px solid var(--line);padding:0 16px;min-height:56px;flex:none}
+.w3-logo{font-size:22px;font-weight:900;color:var(--accent);text-decoration:none;white-space:nowrap}
+.w3-logo span{font-size:14px;font-weight:700;color:var(--muted);margin-left:6px}
+.w3-nav{display:flex;gap:2px}
+.w3-nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:6px;white-space:nowrap}
+.w3-nav a:hover{background:var(--surface2);color:var(--accent)}
+.w3-search{flex:1;max-width:360px;margin-left:auto}
+.w3-search input{width:100%;min-height:38px;border:1.5px solid var(--line);border-radius:20px;padding:6px 14px;background:var(--surface);color:var(--ink);font-size:14px}
+.w3-right{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.w3-progress,.w3-submits{font-size:13.5px;color:var(--muted);font-weight:700}
+.w3-progress b,.w3-submits b{color:var(--ink);font-size:15px}
+.w3-topbar .btn{min-height:38px}
+.w3-topbar .pill{min-height:38px}
+.app-shell{grid-template-columns:260px minmax(0,1fr)}
+.side-nav{background:var(--surface);border-right:1px solid var(--line)}
+.side-nav .dash-cards{display:block;margin:0}
+.side-nav .phase-card{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 16px;min-height:0}
+.side-nav .phase-card h3{font-size:15px}
+.side-nav .phase-card p{font-size:12.5px}
+.side-nav .dash-actions{padding:12px 16px;border-bottom:1px solid var(--line);margin:0}
+.side-nav .phase{margin:0;padding:8px 0}
+.side-nav .phase-head{padding:0 12px}
+.side-nav .phase-head h2{font-size:19px}
+.side-nav .problem-nav{margin:8px 0}
+.side-nav .pill{width:100%;justify-content:flex-start;border:0;border-radius:0;padding:9px 14px;font-size:14.5px;font-weight:600;min-height:0}
+.side-nav .pill:hover{background:var(--surface2)}
+.side-nav .pill.active{background:var(--accent);color:#fff}
+.side-nav .pill.active .kind{background:rgba(255,255,255,.22)}
+.actions .btn.submit{background:#059862;border-color:#059862}
+.actions .btn.submit:hover{background:#048a56}
+.card{box-shadow:none}
+.progress{margin:0}
+@media(max-width:900px){
+  .w3-nav{display:none}
+  .w3-logo span{display:none}
+  .w3-search{max-width:none}
+  .w3-progress,.w3-submits{display:none}
 }
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
 .card h2{margin:0 0 4px;font-size:22px;line-height:1.25}
@@ -218,14 +259,19 @@ details.chapter-group .chapter-count{font-size:12px;color:var(--muted);font-weig
 </head>
 <body>
 <div class="wrap">
-  <header class="hero dash">
-    <div class="dash-title">
-      <h1>Java Online Judge<br><em>Lộ trình CSE201</em></h1>
-      <p>Luyện Java theo 3 giai đoạn: chắc cú pháp → giải quyết vấn đề theo giáo trình → giải đề thi thật. Làm đúng hết testcase mới được AC. Tiến trình được lưu tự động trên máy này.</p>
-    </div>
-    <div class="scoreboard">
-      <div class="stat"><b id="solvedCount">0/40</b><span>Bài đã AC</span></div>
-      <div class="stat"><b id="submitCount">0</b><span>Lượt chấm</span></div>
+  <header class="w3-topbar">
+    <a class="w3-logo" href="#">☕ Java OJ <span>Lộ trình CSE201</span></a>
+    <nav class="w3-nav">
+      <a href="#phase1">Giai đoạn 1</a>
+      <a href="#phase2">Giai đoạn 2</a>
+      <a href="#phase3">Giai đoạn 3</a>
+    </nav>
+    <div class="w3-search"><input id="globalSearch" type="search" placeholder="🔍 Tìm bài học…" aria-label="Tìm bài học"></div>
+    <div class="w3-right">
+      <span class="w3-progress"><b id="solvedCount">0/76</b> Bài đã AC</span>
+      <span class="w3-submits"><b id="submitCount">0</b> lượt chấm</span>
+      <button class="pill" id="wideBtn" type="button" title="Chuyển giữa giao diện rộng full màn hình và hẹp như cũ">⛶ Thu hẹp</button>
+      <button class="btn" id="themeBtn" type="button" title="Chế độ tối/sáng">🌙 Tối</button>
     </div>
   </header>
   <div class="dash-cards">
@@ -254,12 +300,6 @@ details.chapter-group .chapter-count{font-size:12px;color:var(--muted);font-weig
     <span class="hint" id="continueHint"></span>
   </div>
   <div class="progress"><i id="progressBar"></i></div>
-  <div class="jumpbar">
-    <a href="#phase1">⬇ Giai đoạn 1 · Luyện cú pháp</a>
-    <a href="#phase2">⬇ Giai đoạn 2 · Giải quyết vấn đề (theo giáo trình)</a>
-    <a href="#phase3">⬇ Giai đoạn 3 · Giải đề thi (Cuối kì Quý 2 &amp; Quý 4)</a>
-    <button class="pill" id="wideBtn" type="button" title="Chuyển giữa giao diện rộng full màn hình và hẹp như cũ">⛶ Thu hẹp</button>
-  </div>
 
   <section class="phase" id="phase1">
     <div class="phase-head">
@@ -545,6 +585,7 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
       <div class="actions">
         <button class="btn primary" id="runBtn" type="button">▶ Chạy thử</button>
         <button class="btn submit" id="submitBtn" type="button">⚖ Chấm bài (tất cả test)</button>
+        <button class="btn" id="prevBtn" type="button">← Bài trước</button>
         <button class="btn next" id="nextBtn" type="button" hidden>Bài tiếp theo →</button>
         <button class="btn" id="judgeTestBtn" type="button">🩺 Kiểm tra máy chấm</button>
         <span class="note" id="runStatus">Chạy thử = chạy với input tự nhập ở dưới. Chấm bài = chạy lần lượt mọi testcase.</span>
@@ -969,11 +1010,28 @@ if (typeof DSA_LESSONS !== 'undefined') {
   var main=document.createElement('div'); main.className='app-main';
   shell.appendChild(side); shell.appendChild(main);
   wrap.insertBefore(shell, p1);
+  var dc=document.querySelector('.dash-cards'), da=document.querySelector('.dash-actions');
+  if(dc) side.appendChild(dc);
+  if(da) side.appendChild(da);
   [p1,p2,p3].forEach(function(s){ if(s) side.appendChild(s); });
   if(howto) side.appendChild(howto);
   if(layout) main.appendChild(layout);
   if(footer) side.appendChild(footer);
 })();
+
+/* Che do toi/sang kieu W3Schools, luu lua chon vao trinh duyet. */
+var themeBtn=document.getElementById('themeBtn');
+function applyTheme(dark){
+  document.body.classList.toggle('dark', !!dark);
+  if(themeBtn) themeBtn.textContent = dark ? '☀️ Sáng' : '🌙 Tối';
+  try{ localStorage.setItem('javapractice-theme', dark?'dark':'light'); }catch(e){}
+}
+(function(){
+  var saved=null; try{ saved=localStorage.getItem('javapractice-theme'); }catch(e){}
+  var dark = saved==='dark' ? true : (saved==='light' ? false : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
+  applyTheme(dark);
+})();
+if(themeBtn) themeBtn.addEventListener('click',function(){ applyTheme(!document.body.classList.contains('dark')); });
 
 var current = 0;
 var codes = {};
@@ -1292,6 +1350,16 @@ function setPhaseCard(n,done,total){
   if(b) b.style.width=(total? (done/total*100):0)+'%';
 }
 function wireNavControls(){
+  var gs=document.getElementById('globalSearch');
+  if(gs) gs.addEventListener('input',function(){
+    var v=gs.value.trim().toLowerCase();
+    [1,2,3].forEach(function(ph){
+      navFilter[ph].q=v;
+      var inp=document.querySelector('.nav-controls[data-phase="'+ph+'"] .nav-search');
+      if(inp) inp.value=gs.value;
+    });
+    renderNav();
+  });
   var blocks=document.querySelectorAll('.nav-controls');
   Array.prototype.forEach.call(blocks,function(block){
     var ph=parseInt(block.getAttribute('data-phase'),10)||1;
@@ -1427,6 +1495,10 @@ if(nextBtn) nextBtn.addEventListener('click',function(){
   var n=PROBLEMS.length, nxt=-1;
   for(var k=1;k<=n;k++){ var j=(current+k)%n; if(!solved[j]){ nxt=j; break; } }
   selectProblem(nxt===-1 ? (current+1)%n : nxt);
+});
+var prevBtn=document.getElementById('prevBtn');
+if(prevBtn) prevBtn.addEventListener('click',function(){
+  selectProblem((current-1+PROBLEMS.length)%PROBLEMS.length);
 });
 
 function selectProblem(i){
