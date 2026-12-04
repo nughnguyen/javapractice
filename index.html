@@ -119,6 +119,12 @@ textarea#code.wrap-on{white-space:pre-wrap;word-break:break-word}
 .editor-wrap.plain pre#hl{display:none}
 .editor-wrap.plain textarea#code{color:var(--code-ink);-webkit-text-fill-color:var(--code-ink)}
 textarea#code::selection{background:rgba(251,191,36,.38)}
+.ac-popup{position:absolute;z-index:30;min-width:260px;max-width:420px;max-height:240px;overflow:auto;background:var(--surface);border:1.5px solid var(--accent);border-radius:10px;box-shadow:0 10px 28px var(--hatch-widget-shadow,rgba(0,0,0,.25));padding:4px}
+.ac-item{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:7px;cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap}
+.ac-item .ac-label{font-weight:700}
+.ac-item .ac-detail{font-family:"Be Vietnam Pro",sans-serif;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.ac-item.active{background:var(--accent);color:#fff}
+.ac-item.active .ac-detail{color:rgba(255,255,255,.85)}
 @media(pointer:coarse){.ide-toolbar .btn,.findbar .btn{min-height:44px;padding:9px 14px;font-size:13.5px}.actions .btn{min-height:48px}.ide-status{font-size:12.5px}}
 .tok-kw{color:#6d28d9;font-weight:400}.tok-type{color:#0369a1;font-weight:400}.tok-str{color:#15803d;font-weight:400}.tok-chr{color:#15803d;font-weight:400}.tok-num{color:#c2410c;font-weight:400}.tok-com{color:#64748b;font-style:italic;font-weight:400}.tok-ann{color:#b45309;font-weight:400}.tok-fn{color:#1d4ed8;font-weight:400}
 @media (prefers-color-scheme: dark){.tok-kw{color:#d2a8ff}.tok-type{color:#7dd3fc}.tok-str{color:#a5d6a7}.tok-chr{color:#a5d6a7}.tok-num{color:#f78c6c}.tok-com{color:#8fa892}.tok-ann{color:#ffcb6b}.tok-fn{color:#82aaff}}
@@ -413,6 +419,7 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
         <div class="code-stack">
           <pre id="hl" aria-hidden="true"><code id="hlCode"></code></pre>
           <textarea id="code" spellcheck="false" aria-label="Trình soạn code Java" autocomplete="off" autocapitalize="off"></textarea>
+          <div class="ac-popup" id="acPopup" hidden></div>
         </div>
       </div>
       <div class="ide-status">
@@ -883,7 +890,7 @@ function syncScroll(){
   hlCodeEl.style.transform='translate('+(-x)+'px,'+(-y)+'px)';
   linenosInnerEl.style.transform='translateY('+(-y)+'px)';
 }
-codeEl.addEventListener('input',function(){codes[current]=codeEl.value;updateLines();});
+codeEl.addEventListener('input',function(){codes[current]=codeEl.value;updateLines();acShow();});
 codeEl.addEventListener('scroll',syncScroll);
 codeEl.addEventListener('click',updateLines);
 codeEl.addEventListener('keyup',updateLines);
@@ -892,6 +899,13 @@ var PAIRS={'(' : ')','[':']','{':'}','"':'"',"'":"'"};
 var CLOSERS={')':1,']':1,'}':1,'"':1,"'":1};
 codeEl.addEventListener('keydown',function(e){
   var s=codeEl.selectionStart, en=codeEl.selectionEnd, val=codeEl.value;
+  if((e.ctrlKey||e.metaKey)&&e.key===' '){ e.preventDefault(); acShow(true); return; }
+  if(typeof acOpen!=='undefined'&&acOpen){
+    if(e.key==='ArrowDown'){ e.preventDefault(); acMove(1); return; }
+    if(e.key==='ArrowUp'){ e.preventDefault(); acMove(-1); return; }
+    if(e.key==='Escape'){ e.preventDefault(); acHide(); return; }
+    if(e.key==='Enter'||e.key==='Tab'){ e.preventDefault(); acAccept(); return; }
+  }
   if(e.key==='Tab'){
     e.preventDefault();
     var ls=val.lastIndexOf('\n',s-1)+1; var le=val.indexOf('\n',en); if(le<0)le=val.length;
@@ -1310,6 +1324,121 @@ document.getElementById('downloadBtn').addEventListener('click',function(){
   var blob=new Blob([codeEl.value],{type:'text/plain'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Main.java';a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+});
+
+/* ===== Goi y code (autocomplete kieu IDE) =====
+   Go "ma" -> goi y "main" (chen ca ham main), go "sout" -> System.out.println(),
+   go "fori" -> vong for, ... Bam Ctrl+Space de goi y bat cu luc nao.
+   Mui ten len/xuong de chon, Enter/Tab de chen, Esc de tat. Sau dau cham
+   (System. , sc. , ds.) thi goi y cac phuong thuc phu hop. */
+var acPopupEl=document.getElementById('acPopup');
+var acItems=[], acIndex=0, acOpen=false, acStart=0, acWord='';
+var AC_SNIPPETS=[
+ {label:'main', detail:'public static void main(...)', insert:'public static void main(String[] args) {\n    |\n}'},
+ {label:'sout', detail:'System.out.println(...)', insert:'System.out.println(|);'},
+ {label:'soutf', detail:'in so thap phan 1 chu so', insert:'System.out.println(String.format("%.1f", |));'},
+ {label:'fori', detail:'for i = 0 .. n-1', insert:'for (int i = 0; i < |; i++) {\n    \n}'},
+ {label:'fore', detail:'for-each', insert:'for (int x : |) {\n    \n}'},
+ {label:'while', detail:'vong lap while', insert:'while (|) {\n    \n}'},
+ {label:'if', detail:'cau lenh if', insert:'if (|) {\n    \n}'},
+ {label:'class', detail:'khai bao class', insert:'class | {\n    \n}'},
+ {label:'scanner', detail:'Scanner doc du lieu', insert:'Scanner sc = new Scanner(System.in);\nint n = sc.nextInt();\n|'},
+ {label:'arraylist', detail:'ArrayList<Integer>', insert:'ArrayList<Integer> | = new ArrayList<>();'},
+ {label:'hashmap', detail:'HashMap<String, Integer>', insert:'HashMap<String, Integer> | = new HashMap<>();'},
+ {label:'stack', detail:'Stack<Integer>', insert:'Stack<Integer> | = new Stack<>();'},
+ {label:'queue', detail:'Queue<String>', insert:'Queue<String> | = new LinkedList<>();'},
+ {label:'pq', detail:'PriorityQueue', insert:'PriorityQueue<Integer> | = new PriorityQueue<>();'},
+ {label:'sort', detail:'sap xep tang dan', insert:'Collections.sort(|);'},
+ {label:'binsearch', detail:'binary search co ban', insert:'int lo = 0, hi = n - 1;\nwhile (lo <= hi) {\n    int mid = lo + (hi - lo) / 2;\n    if (a[mid] == |) break;\n    else if (a[mid] < |) lo = mid + 1;\n    else hi = mid - 1;\n}'}
+];
+var AC_KEYWORDS=['public','private','protected','static','final','void','int','long','double','float','char','boolean','String','return','new','this','true','false','null','class','interface','import','package','extends','implements','if','else','for','while','do','switch','case','break','continue','try','catch','System','Scanner','ArrayList','HashMap','HashSet','TreeMap','LinkedList','Stack','Queue','PriorityQueue','Collections','Math','Arrays','StringBuilder'];
+var AC_DOT={
+ 'System':['out','err'],
+ 'System.out':['println','print','printf'],
+ 'sc':['nextInt','nextLong','nextDouble','next','nextLine','hasNext','close'],
+ 'scanner':['nextInt','nextLong','nextDouble','next','nextLine','hasNext','close']
+};
+var AC_DOT_DEFAULT=['add','get','set','remove','size','contains','isEmpty','clear','sort','push','pop','peek','offer','poll'];
+function acWordInfo(){
+  var before=codeEl.value.slice(0,codeEl.selectionStart);
+  var m=before.match(/([A-Za-z_][A-Za-z0-9_$.]*)\.([A-Za-z_][A-Za-z0-9_$]*)?$/);
+  if(m) return {dot:m[1], word:m[2]||'', start:codeEl.selectionStart-(m[2]||'').length};
+  var m2=before.match(/[A-Za-z_][A-Za-z0-9_$]*$/);
+  if(!m2) return {dot:null, word:'', start:codeEl.selectionStart};
+  return {dot:null, word:m2[0], start:codeEl.selectionStart-m2[0].length};
+}
+function acCaretPos(){
+  var mirror=document.createElement('div');
+  var cs=getComputedStyle(codeEl);
+  mirror.style.cssText='position:absolute;visibility:hidden;white-space:pre;word-wrap:break-word;overflow-wrap:break-word;font-family:'+cs.fontFamily+';font-size:'+cs.fontSize+';line-height:'+cs.lineHeight+';padding:'+cs.padding+';width:'+codeEl.clientWidth+'px;';
+  if(codeEl.classList.contains('wrap-on')) mirror.style.whiteSpace='pre-wrap';
+  mirror.textContent=codeEl.value.slice(0,codeEl.selectionStart);
+  var span=document.createElement('span'); span.textContent='\u200b'; mirror.appendChild(span);
+  document.body.appendChild(mirror);
+  var x=span.offsetLeft-codeEl.scrollLeft, y=span.offsetTop-codeEl.scrollTop;
+  document.body.removeChild(mirror);
+  return {x:x, y:y};
+}
+function acShow(force){
+  var info=acWordInfo();
+  var prefix=(info.word||'').toLowerCase();
+  if(!force && prefix.length<2){ acHide(); return; }
+  var cands=[];
+  if(info.dot){
+    var methods=AC_DOT[info.dot]||AC_DOT_DEFAULT;
+    methods.forEach(function(m){
+      if(m.toLowerCase().indexOf(prefix)===0) cands.push({label:m, detail:info.dot+'.'+m+'()', insert:m});
+    });
+  } else {
+    AC_SNIPPETS.forEach(function(s){
+      if(s.label.indexOf(prefix)===0) cands.push({label:s.label, detail:s.detail, insert:s.insert, snippet:true});
+    });
+    AC_KEYWORDS.forEach(function(k){
+      if(k.toLowerCase().indexOf(prefix)===0 && cands.every(function(c){return c.label!==k;})) cands.push({label:k, detail:'tu khoa / kieu', insert:k});
+    });
+  }
+  cands=cands.slice(0,8);
+  if(!cands.length){ acHide(); return; }
+  acItems=cands; acIndex=0; acOpen=true; acStart=info.start; acWord=info.word||'';
+  acPopupEl.innerHTML=cands.map(function(c,i){
+    return '<div class="ac-item'+(i===0?' active':'')+'" data-i="'+i+'"><span class="ac-label">'+esc(c.label)+'</span><span class="ac-detail">'+esc(c.detail)+'</span></div>';
+  }).join('');
+  acPopupEl.hidden=false;
+  var pos=acCaretPos();
+  var top=pos.y+28;
+  if(top+220>codeEl.clientHeight) top=Math.max(4,pos.y-220);
+  acPopupEl.style.left=Math.max(0,Math.min(pos.x,Math.max(0,codeEl.clientWidth-280)))+'px';
+  acPopupEl.style.top=top+'px';
+  Array.prototype.forEach.call(acPopupEl.children,function(el){
+    el.addEventListener('mousedown',function(e){
+      e.preventDefault(); acIndex=parseInt(el.getAttribute('data-i'),10); acAccept();
+    });
+  });
+}
+function acHide(){ acOpen=false; acPopupEl.hidden=true; }
+function acMove(d){
+  if(!acItems.length) return;
+  acIndex=(acIndex+d+acItems.length)%acItems.length;
+  Array.prototype.forEach.call(acPopupEl.children,function(el,i){
+    el.classList.toggle('active',i===acIndex);
+  });
+}
+function acAccept(){
+  if(!acOpen||!acItems.length) return;
+  var c=acItems[acIndex];
+  var insert=c.insert;
+  var caretOff=insert.indexOf('|');
+  if(caretOff<0) caretOff=insert.length;
+  insert=insert.replace('|','');
+  var s=acStart, e=codeEl.selectionStart;
+  codeEl.setRangeText(insert,s,e,'end');
+  var caretPos=s+caretOff;
+  codeEl.selectionStart=codeEl.selectionEnd=caretPos;
+  codes[current]=codeEl.value;
+  acHide(); updateLines(); codeEl.focus();
+}
+document.addEventListener('click',function(e){
+  if(acOpen && e.target!==acPopupEl && !acPopupEl.contains(e.target) && e.target!==codeEl) acHide();
 });
 
 /* Nut Rong / Hep: mac dinh rong full man hinh, bam de ve hep nhu cu. */
