@@ -22,7 +22,8 @@
 body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
 button,input,select,textarea{font:inherit}
 button{min-height:40px;cursor:pointer}
-.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 56px}
+.wrap{max-width:1920px;margin:0 auto;padding:20px 28px 56px}
+body.narrow .wrap{max-width:1240px}
 .hero{display:flex;gap:20px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;margin:6px 0 18px}
 .hero h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 8px;font-weight:900;letter-spacing:-.02em}
 .hero h1 em{font-style:normal;color:var(--accent)}
@@ -62,7 +63,7 @@ details.lesson td:first-child{font-family:"JetBrains Mono",monospace;font-size:1
 .pill.active .kind{background:rgba(255,255,255,.22);color:#fff}
 .chapter-label{width:100%;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent2);margin:12px 0 0}
 .chapter-label:first-child{margin-top:2px}
-.layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start;margin-top:18px}
+.layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:20px;align-items:start;margin-top:18px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
 .card h2{margin:0 0 4px;font-size:22px;line-height:1.25}
@@ -104,7 +105,7 @@ table.tests td.verdict{font-family:"Be Vietnam Pro",sans-serif;font-weight:800}
 .findbar .btn{min-height:36px;padding:6px 11px;font-size:12.5px}
 .findbar .fcount{font-size:12px;color:var(--muted);font-weight:700;min-width:64px}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.editor-wrap{display:flex;background:transparent;height:540px;position:relative;touch-action:manipulation}
+.editor-wrap{display:flex;background:transparent;height:min(72vh,760px);min-height:560px;position:relative;touch-action:manipulation}
 @media(max-width:640px){.editor-wrap{height:min(64vh,560px);min-height:460px}}
 .linenos{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:400;font-size:var(--edfs,15px);line-height:1.75;color:var(--muted);text-align:right;user-select:none;-webkit-user-select:none;overflow:hidden;background:transparent;border-right:1px solid var(--line);min-width:56px;flex:none}
 #linenosInner{white-space:pre;padding:16px 10px 16px 14px;will-change:transform}
@@ -162,6 +163,7 @@ footer{margin-top:22px;color:var(--muted);font-size:12.5px;text-align:center}
     <a href="#phase1">⬇ Giai đoạn 1 · Luyện cú pháp</a>
     <a href="#phase2">⬇ Giai đoạn 2 · Giải quyết vấn đề (theo giáo trình)</a>
     <a href="#phase3">⬇ Giai đoạn 3 · Giải đề thi (Cuối kì Quý 2 &amp; Quý 4)</a>
+    <button class="pill" id="wideBtn" type="button" title="Chuyển giữa giao diện rộng full màn hình và hẹp như cũ">⛶ Thu hẹp</button>
   </div>
 
   <section class="phase" id="phase1">
@@ -1310,6 +1312,11 @@ document.getElementById('downloadBtn').addEventListener('click',function(){
   setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
 });
 
+/* Nut Rong / Hep: mac dinh rong full man hinh, bam de ve hep nhu cu. */
+document.getElementById('wideBtn').addEventListener('click',function(){
+  var narrow=document.body.classList.toggle('narrow');
+  this.textContent= narrow ? '⛶ Mở rộng' : '⛶ Thu hẹp';
+});
 codeEl.value=codes[0];
 customInEl.value=PROBLEMS[0].sampleIn;
 renderNav();renderProblem();updateLines();
