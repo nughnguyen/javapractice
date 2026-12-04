@@ -16,11 +16,19 @@ Mở `index.html` là làm bài được ngay, không cần cài đặt gì.
   sliding window + prefix sum, cây/BST, đồ thị BFS/DFS, quy hoạch động…).
   Dữ liệu bài bổ sung nằm ở `syntax-extra.js` và `dsa-extra.js`,
   được nạp vào `index.html` (mảng `PROBLEMS`).
+- **Giai đoạn 3 — Giải đề thi:** 32 câu đề cuối kì CSE201 thật, chia theo
+  năm học (2024–2025: Quý 1–4; 2025–2026: Quý 1–4), mỗi đề 4 câu / 100
+  điểm / 120 phút, dữ liệu ở `exam-q2.js`, `exam-q4.js`, `exam-2024.js`,
+  `exam-2025.js`. Mỗi câu có phần giải thích tiếng Việt đơn giản cho người
+  học lại Java từ gốc (hiện ở khối “Giải thích cho người mới bắt đầu” dưới
+  đề bài). Lưu ý: đề 2025–2026 Quý 2 và Quý 4 trùng với đề Quý 2/Quý 4 đã
+  có nên không tạo lại.
 
-Giao diện có bảng điều khiển 3 giai đoạn với thanh tiến trình, nút
-“Học tiếp”, tìm kiếm và lọc bài theo độ khó/trạng thái. Tiến trình học
-(bài đã AC, code đã viết, bài đang làm) được lưu vào localStorage nên
-tải lại trang không mất.
+Giao diện kiểu web học tập: sidebar trái là giáo trình (3 giai đoạn, lý
+thuyết, tìm kiếm/lọc bài), khung bài + editor bên phải, trang không cuộn.
+Nút “Bài tiếp theo” chỉ hiện khi bài hiện tại đã AC hết testcase. Tiến
+trình học (bài đã AC, code đã viết, bài đang làm) được lưu vào
+localStorage nên tải lại trang không mất.
 - **Giai đoạn 2 — Giải quyết vấn đề:** theo đúng thứ tự chương của giáo trình
   CSE201 (Chương 2 → Chương 9 + bài tổng hợp).
 - **Giai đoạn 3 — Giải đề thi:** 2 đề cuối kì thật, năm học 2025–2026,
