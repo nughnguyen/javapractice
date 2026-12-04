@@ -93,3 +93,9 @@ kèm repo này.
   bằng ✕ / bấm nền / Esc), mọi tính năng IDE (gợi ý, hoàn tác, tô màu,
   chấm bài 3 máy) giữ nguyên trong modal. Trên mobile tab giai đoạn
   hiện thành thanh riêng dưới topbar.
+
+- **Đề bài hiện trong modal Chạy thử (2026-12-04):** modal "Try it
+  Yourself" giờ chia 2 cột — đề bài bên trái (tiêu đề, mô tả, ví dụ,
+  bảng testcase, gợi ý) và editor bên phải — để vừa đọc đề vừa code
+  mà không phải đóng modal. Đổi bài trong lúc modal đang mở thì cột đề
+  bài và tiêu đề modal tự cập nhật theo.

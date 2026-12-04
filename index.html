@@ -273,7 +273,14 @@ body.dark .example-code{background:#192530}
 }
 .tryit-modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px}
 .tryit-modal[hidden]{display:none}
-.tryit-box{background:var(--surface);width:100%;max-width:1152px;height:86vh;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.35)}
+.tryit-box{background:var(--surface);width:100%;max-width:1440px;height:92vh;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.35)}
+.tryit-body{flex:1;min-height:0;display:grid;grid-template-columns:5fr 7fr}
+.tryit-problem{min-height:0;overflow-y:auto;padding:20px 24px;border-right:1px solid var(--line)}
+.tryit-problem h2{font-size:24px;margin:0 0 8px}
+.tryit-problem p,.tryit-problem li{font-size:15px;line-height:1.6}
+.tryit-problem pre.sample{background:var(--surface2);border:0}
+.tryit-problem .example-card{margin:14px 0}
+.tryit-problem .tests{font-size:13px}
 .tryit-head{flex:none;height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--surface2);border-bottom:1px solid var(--line)}
 .tryit-tag{flex:none;padding:4px 10px;border-radius:6px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.03em}
 .tryit-head h3{flex:1;min-width:0;margin:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -294,6 +301,8 @@ body.dark .example-code{background:#192530}
   .app-main{overflow-y:auto}
   .app-main .layout{height:auto;padding:16px 16px 32px}
   .app-main .layout .card{max-height:none;overflow:visible}
+  .tryit-body{grid-template-columns:1fr;grid-template-rows:minmax(0,36vh) minmax(0,1fr)}
+  .tryit-problem{border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}
 }
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
 .card h2{margin:0 0 4px;font-size:22px;line-height:1.25}
@@ -761,6 +770,9 @@ System.out.println(sv.ten + " " + sv.dau());</pre>
       <h3 id="tryitTitle">Main.java — Chạy thử &amp; Chấm bài</h3>
       <button class="tryit-close" id="tryitClose" type="button" aria-label="Đóng trình chạy code">✕</button>
     </div>
+    <div class="tryit-body" id="tryitBody">
+      <div class="tryit-problem" id="tryitProblem"></div>
+    </div>
   </div>
 </div>
 <script src="exam-q2.js"></script>
@@ -1213,7 +1225,7 @@ function showLesson(idx){
 
 /* Editor chuyen vao modal "Try it Yourself" kieu W3Schools (theo mau). */
 (function(){
-  var box=document.getElementById('tryitBox');
+  var box=document.getElementById('tryitBody');
   var ed=document.querySelector('.editor-card');
   if(box && ed) box.appendChild(ed);
 })();
@@ -1695,6 +1707,7 @@ function renderProblem(){
     '<div class="hintbox" id="hintBox">'+esc(p.hint)+'</div>'+
     '<div class="lesson-nav" style="margin:18px 0 0"><button class="btn" type="button" onclick="goPrev()">❮ Bài trước</button><button class="btn next next-btn" type="button" onclick="goNext()"'+(solved[current]?'':' hidden')+'>Bài tiếp theo ❯</button></div>';
   var tt=document.getElementById('tryitTitle'); if(tt) tt.textContent=p.title+' — Main.java';
+  renderTryitProblem();
   document.getElementById('hintBtn').addEventListener('click',function(){document.getElementById('hintBox').classList.toggle('open');});
   updateNextBtn();
 }
@@ -1756,12 +1769,26 @@ if(sdt) sdt.addEventListener('click',function(){
 });
 
 /* Modal "Try it Yourself" kieu W3Schools: mo editor, dong bang ✕ / bam nen / Esc. */
+/* Cot de bai trong modal: sao chep noi dung bai dang xem sang ben trai de vua doc de vua code. */
+function renderTryitProblem(){
+  var el=document.getElementById('tryitProblem');
+  var card=document.getElementById('problemCard');
+  var m=document.getElementById('tryitModal');
+  if(!el || !card || !m || m.hidden) return;
+  el.innerHTML = card.innerHTML;
+  Array.prototype.forEach.call(el.querySelectorAll('.lesson-nav'), function(n){ n.remove(); });
+  var cta=el.querySelector('.example-cta'); if(cta) cta.remove();
+  var hb=el.querySelector('#hintBtn');
+  if(hb){ hb.removeAttribute('id'); hb.addEventListener('click',function(){ var h=el.querySelector('.hintbox'); if(h) h.classList.toggle('open'); }); }
+  var hbox=el.querySelector('#hintBox'); if(hbox) hbox.removeAttribute('id');
+}
 function openTryIt(){
   var m=document.getElementById('tryitModal');
   if(!m) return;
   var tt=document.getElementById('tryitTitle');
   if(tt && PROBLEMS[current]) tt.textContent=PROBLEMS[current].title+' — Main.java';
   m.hidden=false;
+  renderTryitProblem();
 }
 function closeTryIt(){
   var m=document.getElementById('tryitModal');
